@@ -54,7 +54,7 @@ export async function POST() {
       }, { status: 500 });
     }
 
-    // Get the first available payment method (typically "all payment methods" option)
+    // Get available payment methods
     const paymentMethods = initiateData.Data?.PaymentMethods;
     if (!paymentMethods || paymentMethods.length === 0) {
       console.error("[CreateInvoice] No payment methods available");
@@ -64,9 +64,30 @@ export async function POST() {
       }, { status: 500 });
     }
 
-    // Use the first payment method (usually ID 1 or 2 for "all methods")
-    const paymentMethodId = paymentMethods[0].PaymentMethodId;
-    console.log("[CreateInvoice] Using PaymentMethodId:", paymentMethodId);
+    // Log all available payment methods for debugging
+    console.log("[CreateInvoice] Available payment methods:", 
+      paymentMethods.map((pm: any) => ({ 
+        id: pm.PaymentMethodId, 
+        name: pm.PaymentMethodEn,
+        nameAr: pm.PaymentMethodAr
+      }))
+    );
+
+    // Look for "All Payment Methods" option (usually ID 20, 1, or 2)
+    // This shows all available payment methods including Apple Pay, Google Pay, etc.
+    let paymentMethodId = paymentMethods.find((pm: any) => 
+      pm.PaymentMethodEn?.toLowerCase().includes("all") || 
+      pm.PaymentMethodAr?.includes("جميع") ||
+      pm.IsDirectPayment === false
+    )?.PaymentMethodId;
+
+    // If "All Payment Methods" not found, use the first available
+    if (!paymentMethodId) {
+      paymentMethodId = paymentMethods[0].PaymentMethodId;
+    }
+
+    console.log("[CreateInvoice] Using PaymentMethodId:", paymentMethodId, 
+      "- This should show all payment options including Apple Pay");
 
     // Step 2: ExecutePayment to get the payment URL
     const executePayload = {
