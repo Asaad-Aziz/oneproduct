@@ -29,6 +29,14 @@ export default function Page() {
       try {
         const r = await fetch("/api/mf/initiate", { method: "POST" });
         const data = await r.json();
+        
+        // Check if there's an error response
+        if (!r.ok || data.error) {
+          console.error("API Error:", data);
+          setError(`حدث خطأ أثناء تهيئة الدفع: ${data.details || data.error || "Unknown error"}`);
+          return;
+        }
+        
         setSession(data);
         window.myfatoorah?.init({
           sessionId: data.sessionId,
@@ -41,7 +49,8 @@ export default function Page() {
           callback: paymentCallback,
         });
       } catch (e: any) {
-        setError("حدث خطأ أثناء تهيئة الدفع.");
+        console.error("Initiate error:", e);
+        setError(`حدث خطأ أثناء تهيئة الدفع: ${e.message}`);
       }
     })();
   }, [isReady]);
