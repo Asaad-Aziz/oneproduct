@@ -1,4 +1,4 @@
-const BASE = process.env.MF_BASE || "https://api.myfatoorah.com";
+const BASE = process.env.MF_BASE || "https://api-sa.myfatoorah.com";
 const KEY = process.env.MF_TOKEN!; // LIVE Bearer token
 
 async function mfFetch(path: string, body: any) {
