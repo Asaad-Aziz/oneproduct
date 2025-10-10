@@ -11,3 +11,9 @@ framework = "next"
 [functions]
 node_bundler = "esbuild"
 
+# Serve Apple Pay domain verification file
+[[headers]]
+for = "/.well-known/apple-developer-merchantid-domain-association"
+[headers.values]
+Content-Type = "text/plain"
+

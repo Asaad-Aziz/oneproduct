@@ -50,6 +50,39 @@ export default function Page() {
           paymentOptions: ["Card", "ApplePay", "GooglePay", "STCPay"],
           supportedNetworks: ["visa", "masterCard", "mada", "amex"],
           language: "ar", // Arabic language
+          settings: {
+            applePay: {
+              style: {
+                frameHeight: "50px",
+                frameWidth: "100%",
+                button: {
+                  height: "40px",
+                  type: "pay", // ["plain", "buy", "pay", "checkout", "continue", "book", "donate", "subscribe", "reload", "add", "topup", "order", "rent", "support", "contribute", "setup", "tip"]
+                  borderRadius: "8px"
+                }
+              },
+              sessionStarted: (data: any) => {
+                console.log("Apple Pay Session Started:", data);
+              },
+              sessionCanceled: () => {
+                console.log("Apple Pay Session Canceled by user");
+                setError("تم إلغاء الدفع عبر Apple Pay");
+              },
+            },
+            googlePay: {
+              style: {
+                frameHeight: "70px",
+                frameWidth: "100%",
+                button: {
+                  height: "40px",
+                  type: "pay",
+                  borderRadius: "8px",
+                  color: "black",
+                  language: "ar"
+                }
+              }
+            }
+          }
         };
         
         console.log("Initializing MyFatoorah with config:", config);
