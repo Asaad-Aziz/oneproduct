@@ -14,50 +14,109 @@ export async function POST() {
 
     console.log("[CreateInvoice] Creating invoice with amount:", PRICE);
 
-    // Call ExecutePayment directly (redirect method doesn't need InitiateSession)
-    const response = await fetch(`${BASE}/v2/ExecutePayment`, {
+    // Step 1: InitiatePayment to get payment methods and invoice ID
+    const initiatePayload = {
+      InvoiceAmount: PRICE,
+      CurrencyIso: "SAR",
+    };
+
+    console.log("[CreateInvoice] InitiatePayment Payload:", JSON.stringify(initiatePayload, null, 2));
+
+    const initiateResponse = await fetch(`${BASE}/v2/InitiatePayment`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${TOKEN}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        InvoiceValue: PRICE,
-        CallBackUrl: `${PUBLIC_URL}/success`,
-        ErrorUrl: `${PUBLIC_URL}/success?error=1`,
-        Language: "ar",
-        DisplayCurrencyIso: "SAR",
-      }),
+      body: JSON.stringify(initiatePayload),
     });
 
-    const responseText = await response.text();
-    console.log("[CreateInvoice] Response status:", response.status);
-    console.log("[CreateInvoice] Response body:", responseText.substring(0, 500));
+    const initiateText = await initiateResponse.text();
+    console.log("[CreateInvoice] InitiatePayment Response status:", initiateResponse.status);
+    console.log("[CreateInvoice] InitiatePayment Response:", initiateText.substring(0, 500));
 
-    let data;
+    let initiateData;
     try {
-      data = JSON.parse(responseText);
+      initiateData = JSON.parse(initiateText);
     } catch (e) {
-      console.error("[CreateInvoice] Failed to parse response as JSON");
+      console.error("[CreateInvoice] Failed to parse InitiatePayment response");
       return NextResponse.json({
         error: "Invalid response from payment gateway",
-        details: responseText.substring(0, 200),
+        details: initiateText.substring(0, 200),
       }, { status: 500 });
     }
 
-    if (!response.ok || data?.IsSuccess === false) {
-      console.error("[CreateInvoice] Payment gateway error:", data);
+    if (!initiateResponse.ok || initiateData?.IsSuccess === false) {
+      console.error("[CreateInvoice] InitiatePayment error:", initiateData);
       return NextResponse.json({
         error: "Payment gateway error",
-        details: data?.Message || data?.Data || "Unknown error",
+        details: initiateData?.Message || initiateData?.Data || "Unknown error",
       }, { status: 500 });
     }
 
-    console.log("[CreateInvoice] Success! InvoiceId:", data.Data?.InvoiceId);
+    // Get the first available payment method (typically "all payment methods" option)
+    const paymentMethods = initiateData.Data?.PaymentMethods;
+    if (!paymentMethods || paymentMethods.length === 0) {
+      console.error("[CreateInvoice] No payment methods available");
+      return NextResponse.json({
+        error: "No payment methods available",
+        details: "Please check your MyFatoorah account configuration",
+      }, { status: 500 });
+    }
+
+    // Use the first payment method (usually ID 1 or 2 for "all methods")
+    const paymentMethodId = paymentMethods[0].PaymentMethodId;
+    console.log("[CreateInvoice] Using PaymentMethodId:", paymentMethodId);
+
+    // Step 2: ExecutePayment to get the payment URL
+    const executePayload = {
+      PaymentMethodId: paymentMethodId,
+      InvoiceValue: PRICE,
+      CallBackUrl: `${PUBLIC_URL}/success`,
+      ErrorUrl: `${PUBLIC_URL}/success?error=1`,
+      Language: "ar",
+      DisplayCurrencyIso: "SAR",
+    };
+
+    console.log("[CreateInvoice] ExecutePayment Payload:", JSON.stringify(executePayload, null, 2));
+
+    const executeResponse = await fetch(`${BASE}/v2/ExecutePayment`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(executePayload),
+    });
+
+    const executeText = await executeResponse.text();
+    console.log("[CreateInvoice] ExecutePayment Response status:", executeResponse.status);
+    console.log("[CreateInvoice] ExecutePayment Response:", executeText.substring(0, 500));
+
+    let executeData;
+    try {
+      executeData = JSON.parse(executeText);
+    } catch (e) {
+      console.error("[CreateInvoice] Failed to parse ExecutePayment response");
+      return NextResponse.json({
+        error: "Invalid response from payment gateway",
+        details: executeText.substring(0, 200),
+      }, { status: 500 });
+    }
+
+    if (!executeResponse.ok || executeData?.IsSuccess === false) {
+      console.error("[CreateInvoice] ExecutePayment error:", executeData);
+      return NextResponse.json({
+        error: "Payment gateway error",
+        details: executeData?.Message || executeData?.Data || "Unknown error",
+      }, { status: 500 });
+    }
+
+    console.log("[CreateInvoice] Success! InvoiceId:", executeData.Data?.InvoiceId);
 
     return NextResponse.json({
-      paymentUrl: data.Data?.PaymentURL,
-      invoiceId: data.Data?.InvoiceId,
+      paymentUrl: executeData.Data?.PaymentURL,
+      invoiceId: executeData.Data?.InvoiceId,
     });
   } catch (error: any) {
     console.error("[CreateInvoice] Exception:", error);
