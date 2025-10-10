@@ -61,12 +61,16 @@ export async function getCurrencyCode(invoiceValue: number) {
 }
 
 export async function executePayment(sessionId: string, invoiceValue: number, callbackUrl: string, errorUrl: string) {
-  const res = await mfFetch("ExecutePayment", {
+  const payload = {
     SessionId: sessionId,
     InvoiceValue: invoiceValue,
     CallBackUrl: callbackUrl,
     ErrorUrl: errorUrl,
-  });
-  return res.Data as { PaymentURL: string };
+  };
+  
+  console.log("[MyFatoorah] ExecutePayment payload:", payload);
+  
+  const res = await mfFetch("ExecutePayment", payload);
+  return res.Data as { PaymentURL: string; InvoiceId: number };
 }
 

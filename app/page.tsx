@@ -38,16 +38,22 @@ export default function Page() {
         }
         
         setSession(data);
-        window.myfatoorah?.init({
+        
+        // Initialize MyFatoorah embedded payment with proper config
+        const config = {
           sessionId: data.sessionId,
           countryCode: data.countryCode,
           currencyCode: data.currencyCode,
           amount: data.price,
           containerId: "embedded-payment",
-          // Pick the methods you plan to enable in your MF account:
-          paymentOptions: ["Card", "ApplePay", "GooglePay", "STCPay"],
           callback: paymentCallback,
-        });
+          paymentOptions: ["Card", "ApplePay", "GooglePay", "STCPay"],
+          supportedNetworks: ["visa", "masterCard", "mada", "amex"],
+          language: "ar", // Arabic language
+        };
+        
+        console.log("Initializing MyFatoorah with config:", config);
+        window.myfatoorah?.init(config);
       } catch (e: any) {
         console.error("Initiate error:", e);
         setError(`حدث خطأ أثناء تهيئة الدفع: ${e.message}`);
@@ -55,24 +61,53 @@ export default function Page() {
     })();
   }, [isReady]);
 
-  async function paymentCallback(resp: any) {
-    if (!resp?.isSuccess || !session) return;
+  async function paymentCallback(response: any) {
+    console.log("Payment callback received:", response);
+    
+    // Handle failed payment
+    if (!response?.isSuccess) {
+      console.error("Payment failed:", response);
+      setError("فشلت عملية الدفع. يرجى المحاولة مرة أخرى.");
+      return;
+    }
+
+    // Log payment type for debugging
+    console.log(`Payment successful via ${response.paymentType}`);
+    
     try {
+      // Call backend to execute payment with the session ID from the response
       const r = await fetch("/api/mf/execute", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: session.sessionId, amount: session.price }),
+        body: JSON.stringify({ 
+          sessionId: response.sessionId, // Use sessionId from callback response
+          amount: session?.price || 179 
+        }),
       });
+      
       const data = await r.json();
+      
+      if (data.error) {
+        console.error("Execute payment error:", data);
+        setError(`تعذر إكمال الدفع: ${data.details || data.error}`);
+        return;
+      }
+      
       if (data.paymentUrl) {
+        console.log("Redirecting to payment URL:", data.paymentUrl);
+        // Open payment URL in iframe or redirect
         const frame = document.getElementById("mf-otp-frame") as HTMLIFrameElement | null;
-        if (frame) frame.src = data.paymentUrl;
-        else window.location.href = data.paymentUrl;
+        if (frame) {
+          frame.src = data.paymentUrl;
+        } else {
+          window.location.href = data.paymentUrl;
+        }
       } else {
         setError("تعذر بدء الدفع. حاولي مرة أخرى.");
       }
-    } catch {
-      setError("تعذر الاتصال بالخادم. حاولي مرة أخرى.");
+    } catch (e: any) {
+      console.error("Payment execution error:", e);
+      setError(`تعذر الاتصال بالخادم: ${e.message}`);
     }
   }
 
