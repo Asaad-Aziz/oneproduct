@@ -73,7 +73,7 @@ export default function Page() {
           amount: data.price,
           containerId: "embedded-payment",
           callback: paymentCallback,
-          paymentOptions: ["Card", "ApplePay", "GooglePay", "STCPay"],
+          paymentOptions: ["Card", "GooglePay", "STCPay"], // Removed ApplePay temporarily until domain is verified
           supportedNetworks: ["visa", "masterCard", "mada", "amex"],
           language: "ar", // Arabic language
           settings: {
