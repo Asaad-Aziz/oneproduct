@@ -2,16 +2,44 @@ const BASE = process.env.MF_BASE || "https://api.myfatoorah.com";
 const KEY = process.env.MF_TOKEN!; // LIVE Bearer token
 
 async function mfFetch(path: string, body: any) {
-  const r = await fetch(`${BASE}/v2/${path}`, {
+  console.log(`[MyFatoorah] Calling ${path} with base: ${BASE}`);
+  
+  if (!KEY) {
+    throw new Error("MF_TOKEN environment variable is not set");
+  }
+
+  const url = `${BASE}/v2/${path}`;
+  console.log(`[MyFatoorah] Full URL: ${url}`);
+
+  const r = await fetch(url, {
     method: "POST",
-    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    headers: { 
+      Authorization: `Bearer ${KEY}`, 
+      "Content-Type": "application/json" 
+    },
     body: JSON.stringify(body),
     cache: "no-store",
   });
-  const json = await r.json();
+
+  console.log(`[MyFatoorah] Response status: ${r.status}`);
+  console.log(`[MyFatoorah] Response headers:`, Object.fromEntries(r.headers.entries()));
+
+  // Get the response text first to handle non-JSON responses
+  const responseText = await r.text();
+  console.log(`[MyFatoorah] Response body (first 500 chars):`, responseText.substring(0, 500));
+
+  // Try to parse as JSON
+  let json;
+  try {
+    json = JSON.parse(responseText);
+  } catch (e) {
+    throw new Error(`MyFatoorah ${path} returned invalid JSON. Status: ${r.status}. Response: ${responseText.substring(0, 200)}`);
+  }
+
   if (!r.ok || json?.IsSuccess === false) {
     throw new Error(`MyFatoorah ${path} failed: ${r.status} ${JSON.stringify(json)}`);
   }
+  
   return json;
 }
 
