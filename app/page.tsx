@@ -2,17 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-declare global {
-  interface Window {
-    myfatoorah?: any;
-  }
-}
-
 export default function Page() {
-  const [isReady, setReady] = useState(false);
-  const [session, setSession] = useState<{ sessionId: string; countryCode: string; currencyCode: string; price: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [debugLogs, setDebugLogs] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [paymentPopup, setPaymentPopup] = useState<Window | null>(null);
 
   // Helper function to add debug log
   const addDebugLog = (message: string, data?: any) => {
@@ -24,192 +18,143 @@ export default function Page() {
     setDebugLogs(prev => [...prev, logMessage]);
   };
 
-  // 1) Load MyFatoorah session.js for KSA
+  // Monitor popup for completion
   useEffect(() => {
-    addDebugLog("بدء تحميل MyFatoorah script...");
-    const s = document.createElement("script");
-    s.src = "https://sa.myfatoorah.com/payment/v1/session.js";
-    s.onload = () => {
-      addDebugLog("✅ تم تحميل MyFatoorah script بنجاح");
-      setReady(true);
-    };
-    s.onerror = () => {
-      addDebugLog("❌ فشل تحميل MyFatoorah script");
-      setError("فشل تحميل بوابة الدفع. جرّبي تحديث الصفحة.");
-    };
-    document.body.appendChild(s);
-  }, []);
+    if (!paymentPopup) return;
 
-  // 2) Initiate session from backend and init widget
-  useEffect(() => {
-    if (!isReady) return;
-    (async () => {
-      try {
-        addDebugLog("🔄 استدعاء API لتهيئة الجلسة...");
-        const r = await fetch("/api/mf/initiate", { method: "POST" });
-        const data = await r.json();
-        
-        addDebugLog("📥 استجابة API", { status: r.status, data });
-        
-        // Check if there's an error response
-        if (!r.ok || data.error) {
-          addDebugLog("❌ خطأ في استجابة API", data);
-          setError(`حدث خطأ أثناء تهيئة الدفع: ${data.details || data.error || "Unknown error"}`);
-          return;
-        }
-        
-        setSession(data);
-        addDebugLog("✅ تم الحصول على معلومات الجلسة بنجاح", {
-          sessionId: data.sessionId?.substring(0, 20) + "...",
-          price: data.price,
-          currency: data.currencyCode
-        });
-        
-        // Initialize MyFatoorah embedded payment with proper config
-        const config = {
-          sessionId: data.sessionId,
-          countryCode: data.countryCode,
-          currencyCode: data.currencyCode,
-          amount: data.price,
-          containerId: "embedded-payment",
-          callback: paymentCallback,
-          paymentOptions: ["Card", "GooglePay", "STCPay"], // Removed ApplePay temporarily until domain is verified
-          supportedNetworks: ["visa", "masterCard", "mada", "amex"],
-          language: "ar", // Arabic language
-          settings: {
-            applePay: {
-              style: {
-                frameHeight: "50px",
-                frameWidth: "100%",
-                button: {
-                  height: "40px",
-                  type: "pay",
-                  borderRadius: "8px"
-                }
-              },
-              sessionStarted: (apData: any) => {
-                addDebugLog("🍎 Apple Pay: بدء الجلسة", apData);
-              },
-              sessionCanceled: () => {
-                addDebugLog("🍎 Apple Pay: تم إلغاء الجلسة من قبل المستخدم");
-                setError("تم إلغاء الدفع عبر Apple Pay");
-              },
-            },
-            googlePay: {
-              style: {
-                frameHeight: "70px",
-                frameWidth: "100%",
-                button: {
-                  height: "40px",
-                  type: "pay",
-                  borderRadius: "8px",
-                  color: "black",
-                  language: "ar"
-                }
-              }
-            }
-          }
-        };
-        
-        addDebugLog("🎨 تهيئة واجهة الدفع...", {
-          containerId: config.containerId,
-          paymentOptions: config.paymentOptions,
-          amount: config.amount
-        });
-        window.myfatoorah?.init(config);
-        addDebugLog("✅ تمت تهيئة واجهة الدفع بنجاح");
-      } catch (e: any) {
-        addDebugLog("❌ خطأ في التهيئة", { message: e.message, stack: e.stack });
-        setError(`حدث خطأ أثناء تهيئة الدفع: ${e.message}`);
+    const checkPopup = setInterval(() => {
+      if (paymentPopup.closed) {
+        clearInterval(checkPopup);
+        addDebugLog("🔄 تم إغلاق نافذة الدفع");
+        setPaymentPopup(null);
+        setIsLoading(false);
+        // Check URL parameters to see if payment succeeded
+        // (MyFatoorah will redirect back to our success page)
       }
-    })();
-  }, [isReady]);
+    }, 500);
 
-  async function paymentCallback(response: any) {
-    addDebugLog("💳 استلام استجابة الدفع", {
-      isSuccess: response?.isSuccess,
-      paymentType: response?.paymentType,
-      sessionId: response?.sessionId?.substring(0, 20) + "...",
-      fullResponse: response
-    });
-    
-    // Handle failed payment
-    if (!response?.isSuccess) {
-      addDebugLog("❌ فشل الدفع", {
-        response,
-        errorMessage: response?.error || response?.message || "No error message provided"
-      });
-      setError(`فشلت عملية الدفع. التفاصيل: ${JSON.stringify(response, null, 2)}`);
-      return;
-    }
+    return () => clearInterval(checkPopup);
+  }, [paymentPopup]);
 
-    // Log payment type for debugging
-    addDebugLog(`✅ نجح الدفع عبر ${response.paymentType}`, {
-      sessionId: response.sessionId?.substring(0, 20) + "...",
-      card: response.card
-    });
-    
+  // Handle payment button click
+  const handlePayment = async () => {
+    setError(null);
+    setIsLoading(true);
+    addDebugLog("💳 بدء عملية الدفع...");
+
     try {
-      const executePayload = { 
-        sessionId: response.sessionId,
-        amount: session?.price || 179 
-      };
+      addDebugLog("🔄 استدعاء API لإنشاء فاتورة الدفع...");
       
-      addDebugLog("🔄 استدعاء ExecutePayment API...", executePayload);
-      
-      // Call backend to execute payment with the session ID from the response
-      const r = await fetch("/api/mf/execute", {
+      // Call ExecutePayment directly (no session needed for redirect method)
+      const r = await fetch("/api/mf/create-invoice", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(executePayload),
       });
-      
+
       const data = await r.json();
-      addDebugLog("📥 استجابة ExecutePayment", { status: r.status, data });
-      
+      addDebugLog("📥 استجابة API", { status: r.status, data });
+
       if (data.error) {
-        addDebugLog("❌ خطأ في ExecutePayment", data);
-        setError(`تعذر إكمال الدفع: ${data.details || data.error}\n\nالتفاصيل الكاملة: ${JSON.stringify(data, null, 2)}`);
+        addDebugLog("❌ خطأ في إنشاء الفاتورة", data);
+        setError(`حدث خطأ: ${data.details || data.error}`);
+        setIsLoading(false);
         return;
       }
-      
+
       if (data.paymentUrl) {
-        addDebugLog("🔗 تم الحصول على رابط الدفع", {
+        addDebugLog("✅ تم الحصول على رابط الدفع", {
           paymentUrl: data.paymentUrl.substring(0, 50) + "...",
           invoiceId: data.invoiceId
         });
+
+        // Open payment in popup
+        const width = 600;
+        const height = 700;
+        const left = (window.screen.width - width) / 2;
+        const top = (window.screen.height - height) / 2;
         
-        // Open payment URL in iframe or redirect
-        const frame = document.getElementById("mf-otp-frame") as HTMLIFrameElement | null;
-        if (frame) {
-          addDebugLog("📱 فتح صفحة التحقق في iframe");
-          frame.src = data.paymentUrl;
+        const popup = window.open(
+          data.paymentUrl,
+          'MyFatoorahPayment',
+          `width=${width},height=${height},left=${left},top=${top},toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes`
+        );
+
+        if (popup) {
+          addDebugLog("✅ تم فتح نافذة الدفع المنبثقة");
+          setPaymentPopup(popup);
+          popup.focus();
         } else {
-          addDebugLog("🔄 إعادة التوجيه إلى صفحة التحقق");
+          addDebugLog("⚠️ تم حظر النافذة المنبثقة، إعادة التوجيه...");
+          // Popup was blocked, redirect instead
           window.location.href = data.paymentUrl;
         }
       } else {
-        addDebugLog("❌ لم يتم الحصول على paymentUrl", data);
-        setError(`تعذر بدء الدفع. الاستجابة: ${JSON.stringify(data, null, 2)}`);
+        addDebugLog("❌ لم يتم الحصول على رابط الدفع", data);
+        setError("تعذر الحصول على رابط الدفع");
+        setIsLoading(false);
       }
     } catch (e: any) {
-      addDebugLog("❌ استثناء في معالجة الدفع", {
+      addDebugLog("❌ خطأ في معالجة الدفع", {
         message: e.message,
-        stack: e.stack,
-        error: e
+        stack: e.stack
       });
-      setError(`تعذر الاتصال بالخادم: ${e.message}\n\nالتفاصيل: ${e.stack}`);
+      setError(`حدث خطأ: ${e.message}`);
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <main className="mx-auto max-w-xl p-6">
       <h1 className="text-2xl font-semibold mb-2">Vega Power — برنامج PDF</h1>
-      <p className="mb-4">دفع آمن من نفس الصفحة. بعد الدفع ستظهر صفحة النجاح مع زر لطلب البرنامج عبر واتساب.</p>
+      <p className="mb-4">برنامج تدريبي شامل للحصول على جسم قوي وصحي. بعد الدفع ستظهر صفحة النجاح مع زر لطلب البرنامج عبر واتساب.</p>
 
-      <div id="embedded-payment" className="border rounded-lg p-4" />
+      {/* Product Card */}
+      <div className="border rounded-xl p-6 bg-gradient-to-br from-purple-50 to-pink-50 mb-6">
+        <div className="flex items-start justify-between mb-4">
+          <div>
+            <h2 className="text-xl font-bold mb-2">برنامج Vega Power</h2>
+            <p className="text-gray-700 text-sm mb-3">برنامج تدريبي متكامل PDF</p>
+            <ul className="text-sm text-gray-600 space-y-1">
+              <li>✅ خطة تدريب كاملة</li>
+              <li>✅ نظام غذائي مُفصّل</li>
+              <li>✅ تمارين مصورة</li>
+              <li>✅ دعم فني عبر واتساب</li>
+            </ul>
+          </div>
+          <div className="text-left">
+            <div className="text-3xl font-bold text-purple-600">179</div>
+            <div className="text-sm text-gray-600">ريال سعودي</div>
+          </div>
+        </div>
 
-      <iframe id="mf-otp-frame" className="w-full h-[520px] mt-4 border rounded-lg" />
+        <button
+          onClick={handlePayment}
+          disabled={isLoading}
+          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
+        >
+          {isLoading ? (
+            <span className="flex items-center justify-center gap-2">
+              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              جاري المعالجة...
+            </span>
+          ) : (
+            <span className="flex items-center justify-center gap-2">
+              <span>ادفع الآن 179 ريال</span>
+              <span>💳</span>
+            </span>
+          )}
+        </button>
+
+        <p className="text-xs text-center text-gray-500 mt-3">
+          🔒 دفع آمن عبر MyFatoorah | جميع وسائل الدفع متاحة
+        </p>
+        <p className="text-xs text-center text-gray-500 mt-1">
+          💳 Visa • Mastercard • Mada | 🍎 Apple Pay | 📱 STC Pay | 🌐 Google Pay
+        </p>
+      </div>
 
       {error && (
         <div className="mt-4 p-3 rounded bg-red-50 text-red-700 whitespace-pre-wrap text-xs">
