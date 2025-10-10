@@ -9,7 +9,7 @@ export async function POST() {
       return NextResponse.json({ error: "Payment configuration error" }, { status: 500 });
     }
 
-    const price = Number(process.env.PRODUCT_PRICE_SAR || "179");
+    const price = Number(process.env.PRODUCT_PRICE_SAR || "5");
     const { SessionId, CountryCode } = await initiateSession();
     const currencyCode = await getCurrencyCode(price);
     return NextResponse.json({

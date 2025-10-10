@@ -4,7 +4,7 @@ export async function POST() {
   try {
     const BASE = process.env.MF_BASE || "https://api-sa.myfatoorah.com";
     const TOKEN = process.env.MF_TOKEN;
-    const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
+    const PUBLIC_URL = process.env.PUBLIC_URL || "https://oneproducta.netlify.app/";
     const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "5");
 
     if (!TOKEN) {
@@ -12,7 +12,7 @@ export async function POST() {
       return NextResponse.json({ error: "Payment configuration error" }, { status: 500 });
     }
 
-    console.log("[CreateInvoice] Creating invoice with amount:", PRICE);
+    console.log("[CreateInvoice] Creating invoice with amount:", PRICE, "SAR - using", process.env.PRODUCT_PRICE_SAR ? "env var" : "code default");
 
     // Use SendPayment endpoint - this is the correct endpoint for creating invoice links
     // It automatically shows all enabled payment methods including Apple Pay
