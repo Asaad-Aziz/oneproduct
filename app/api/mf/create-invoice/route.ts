@@ -5,7 +5,7 @@ export async function POST() {
     const BASE = process.env.MF_BASE || "https://api-sa.myfatoorah.com";
     const TOKEN = process.env.MF_TOKEN;
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
-    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "179");
+    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "5");
 
     if (!TOKEN) {
       console.error("[CreateInvoice] MF_TOKEN not set");

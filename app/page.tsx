@@ -122,7 +122,7 @@ export default function Page() {
             </ul>
           </div>
           <div className="text-left">
-            <div className="text-3xl font-bold text-purple-600">179</div>
+            <div className="text-3xl font-bold text-purple-600">5</div>
             <div className="text-sm text-gray-600">ريال سعودي</div>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function Page() {
             </span>
           ) : (
             <span className="flex items-center justify-center gap-2">
-              <span>ادفع الآن 179 ريال</span>
+              <span>ادفع الآن 5 ريال</span>
               <span>💳</span>
             </span>
           )}

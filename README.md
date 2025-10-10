@@ -9,7 +9,7 @@
 - `MF_BASE` = `https://api-sa.myfatoorah.com` (Saudi Arabia live API)
 - `MF_TOKEN` = `<YOUR LIVE BEARER TOKEN>`
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
-- `PRODUCT_PRICE_SAR` = `179`
+- `PRODUCT_PRICE_SAR` = `5`
 
 ## Local Dev
 ```bash
