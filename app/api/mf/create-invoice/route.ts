@@ -90,8 +90,9 @@ export async function POST() {
       "- This should show all payment options including Apple Pay");
 
     // Step 2: ExecutePayment to get the payment URL
+    // Don't specify PaymentMethodId - let MyFatoorah show all enabled payment methods
     const executePayload = {
-      PaymentMethodId: paymentMethodId,
+      // PaymentMethodId: paymentMethodId, // Omitting this shows all enabled methods
       InvoiceValue: PRICE,
       CallBackUrl: `${PUBLIC_URL}/success`,
       ErrorUrl: `${PUBLIC_URL}/success?error=1`,
