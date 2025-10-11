@@ -331,86 +331,88 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Pink October Sale Banner */}
-      <div className="bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 px-4">
-        <div className="mx-auto max-w-6xl flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🎀</span>
-            <div>
-              <p className="font-semibold text-sm md:text-base">عرض أكتوبر الوردي</p>
-              <p className="text-xs text-pink-100">خصم خاص لفترة محدودة</p>
+      {/* Pink October Sale Banner - Mobile Optimized */}
+      <div className="bg-gradient-to-r from-pink-500 to-rose-500 text-white py-2.5 px-3">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🎀</span>
+              <div>
+                <p className="font-semibold text-xs md:text-sm">عرض أكتوبر الوردي</p>
+                <p className="text-[10px] md:text-xs text-pink-100">خصم لفترة محدودة</p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-pink-100">ينتهي خلال:</span>
-            <div className="flex gap-2">
-              <div className="bg-white/20 backdrop-blur-sm rounded px-2 py-1 min-w-[40px] text-center">
-                <div className="font-bold">{String(timeLeft.hours).padStart(2, '0')}</div>
-                <div className="text-[10px] text-pink-100">ساعة</div>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded px-2 py-1 min-w-[40px] text-center">
-                <div className="font-bold">{String(timeLeft.minutes).padStart(2, '0')}</div>
-                <div className="text-[10px] text-pink-100">دقيقة</div>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded px-2 py-1 min-w-[40px] text-center">
-                <div className="font-bold">{String(timeLeft.seconds).padStart(2, '0')}</div>
-                <div className="text-[10px] text-pink-100">ثانية</div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] md:text-xs text-pink-100 hidden sm:inline">ينتهي خلال:</span>
+              <div className="flex gap-1.5">
+                <div className="bg-white/20 backdrop-blur-sm rounded px-1.5 py-1 min-w-[32px] text-center">
+                  <div className="font-bold text-sm leading-none">{String(timeLeft.hours).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-pink-100 mt-0.5">ساعة</div>
+                </div>
+                <div className="bg-white/20 backdrop-blur-sm rounded px-1.5 py-1 min-w-[32px] text-center">
+                  <div className="font-bold text-sm leading-none">{String(timeLeft.minutes).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-pink-100 mt-0.5">دقيقة</div>
+                </div>
+                <div className="bg-white/20 backdrop-blur-sm rounded px-1.5 py-1 min-w-[32px] text-center">
+                  <div className="font-bold text-sm leading-none">{String(timeLeft.seconds).padStart(2, '0')}</div>
+                  <div className="text-[8px] text-pink-100 mt-0.5">ثانية</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="mx-auto max-w-6xl px-4 py-6">
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
+      {/* Header - Mobile Optimized */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+        <div className="mx-auto max-w-6xl px-3 py-3 md:px-4 md:py-4">
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight text-center">
             VEGA POWER
           </h1>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl p-4 md:p-8 mt-8">
-        {/* Main Product Card */}
-        <div className="bg-white rounded-lg shadow-sm p-8 md:p-12 mb-8 border-t-4 border-pink-500">
+      <main className="mx-auto max-w-6xl px-3 py-4 md:p-6 lg:p-8">
+        {/* Main Product Card - Mobile Optimized */}
+        <div className="bg-white rounded-lg shadow-sm p-4 md:p-8 lg:p-12 mb-4 md:mb-6 border-t-4 border-pink-500">
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 text-pink-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                <span>🎀</span>
+            <div className="text-center mb-6 md:mb-10">
+              <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 text-pink-700 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium mb-4">
+                <span className="text-base">🎀</span>
                 <span>عرض أكتوبر الوردي</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">اختر البرنامج المناسب لك</h2>
-              <p className="text-lg text-gray-600 mb-8">جميع البرامج بنفس السعر الخاص</p>
+              <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 md:mb-4 px-2">اختر البرنامج المناسب لك</h2>
+              <p className="text-sm md:text-base lg:text-lg text-gray-600 mb-6 md:mb-8">جميع البرامج بنفس السعر الخاص</p>
 
-              {/* Product Selector */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-8">
+              {/* Product Selector - Mobile Optimized */}
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 max-w-4xl mx-auto mb-6 md:mb-8">
                 {(Object.keys(products) as Array<keyof typeof products>).map((productKey) => {
                   const product = products[productKey];
                   return (
                     <button
                       key={product.id}
                       onClick={() => setSelectedProduct(productKey)}
-                      className={`p-6 rounded-lg border-2 transition-all text-right ${
+                      className={`p-4 md:p-5 lg:p-6 rounded-lg border-2 transition-all text-right active:scale-98 ${
                         selectedProduct === productKey
                           ? 'border-pink-500 bg-gradient-to-br from-pink-50 to-rose-50 shadow-md'
-                          : 'border-gray-200 hover:border-gray-300 bg-white'
+                          : 'border-gray-200 hover:border-gray-300 bg-white active:bg-gray-50'
                       }`}
                     >
-                      <div className="flex items-start gap-4">
-                        <div className={`text-4xl flex-shrink-0 ${selectedProduct === productKey ? 'scale-110' : ''} transition-transform`}>
+                      <div className="flex items-start gap-3 md:gap-4">
+                        <div className={`text-2xl md:text-3xl lg:text-4xl flex-shrink-0 ${selectedProduct === productKey ? 'scale-110' : ''} transition-transform`}>
                           {product.icon}
                         </div>
-                        <div className="flex-1">
-                          <h3 className={`font-bold text-base mb-2 ${selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'}`}>
+                        <div className="flex-1 min-w-0">
+                          <h3 className={`font-bold text-sm md:text-base mb-1 md:mb-2 leading-tight ${selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'}`}>
                             {product.name}
                           </h3>
-                          <p className="text-sm text-gray-600">{product.description}</p>
+                          <p className="text-xs md:text-sm text-gray-600 leading-snug">{product.description}</p>
                           {selectedProduct === productKey && (
-                            <div className="mt-3 flex items-center gap-2">
-                              <svg className="w-5 h-5 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+                            <div className="mt-2 md:mt-3 flex items-center gap-1.5 md:gap-2">
+                              <svg className="w-4 h-4 md:w-5 md:h-5 text-pink-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                               </svg>
-                              <span className="text-sm font-medium text-pink-700">محدد</span>
+                              <span className="text-xs md:text-sm font-medium text-pink-700">محدد</span>
                             </div>
                           )}
                         </div>
@@ -420,77 +422,77 @@ export default function Page() {
                 })}
               </div>
 
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{currentProduct.name}</h3>
-                <p className="text-base text-gray-600">{currentProduct.description}</p>
+              <div className="text-center mb-6 md:mb-8 px-2">
+                <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 mb-1 md:mb-2 leading-tight">{currentProduct.name}</h3>
+                <p className="text-sm md:text-base text-gray-600">{currentProduct.description}</p>
               </div>
             </div>
 
-            {/* Features Grid */}
-            <div className="grid md:grid-cols-2 gap-6 mb-12">
+            {/* Features Grid - Mobile Optimized */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6 mb-6 md:mb-10">
               {currentProduct.features.map((feature, index) => (
-                <div key={index} className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div key={index} className="flex items-start gap-3 md:gap-4 p-4 md:p-5 border border-gray-200 rounded-lg active:border-gray-300 transition-colors">
+                  <div className="w-10 h-10 md:w-12 md:h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg className="w-5 h-5 md:w-6 md:h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{feature.title}</h3>
-                    <p className="text-sm text-gray-600">{feature.desc}</p>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-sm md:text-base text-gray-900 mb-0.5 md:mb-1 leading-tight">{feature.title}</h3>
+                    <p className="text-xs md:text-sm text-gray-600 leading-snug">{feature.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Pricing */}
-            <div className="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-200 rounded-lg p-8 mb-8">
+            {/* Pricing - Mobile Optimized */}
+            <div className="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-200 rounded-lg p-5 md:p-8 mb-6 md:mb-8">
               <div className="text-center">
-                <p className="text-sm text-gray-600 mb-2">سعر أكتوبر الخاص</p>
-                <div className="flex items-center justify-center gap-3 mb-4">
-                  <p className="text-2xl font-medium text-gray-400 line-through">{Math.round(PRODUCT_PRICE * 1.4)} {currentConfig.symbol}</p>
-                  <div className="bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded">
+                <p className="text-xs md:text-sm text-gray-600 mb-2">سعر أكتوبر الخاص</p>
+                <div className="flex items-center justify-center gap-2 md:gap-3 mb-3 md:mb-4">
+                  <p className="text-lg md:text-2xl font-medium text-gray-400 line-through">{Math.round(PRODUCT_PRICE * 1.4)} {currentConfig.symbol}</p>
+                  <div className="bg-pink-500 text-white text-[10px] md:text-xs font-semibold px-2 py-1 rounded">
                     خصم 30%
                   </div>
                 </div>
-                <p className="text-5xl font-bold text-pink-600 mb-6">{PRODUCT_PRICE} {currentConfig.symbol}</p>
-                <p className="text-sm text-gray-600">دفع لمرة واحدة • وصول مدى الحياة</p>
+                <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-pink-600 mb-3 md:mb-6">{PRODUCT_PRICE} {currentConfig.symbol}</p>
+                <p className="text-xs md:text-sm text-gray-600">دفع لمرة واحدة • وصول مدى الحياة</p>
               </div>
             </div>
 
-            {/* Country/Currency Selector */}
-            <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-              <h3 className="text-base font-semibold text-gray-900 mb-4 text-center">
+            {/* Country/Currency Selector - Mobile Optimized */}
+            <div className="bg-white border border-gray-200 rounded-lg p-4 md:p-6 mb-4 md:mb-6">
+              <h3 className="text-sm md:text-base font-semibold text-gray-900 mb-3 md:mb-4 text-center">
                 اختر بلدك
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
                 {(Object.keys(countryConfig) as Array<keyof typeof countryConfig>).map((country) => (
                   <button
                     key={country}
                     onClick={() => setSelectedCountry(country)}
-                    className={`p-4 rounded-lg border transition-all ${
+                    className={`p-3 md:p-4 rounded-lg border transition-all active:scale-95 ${
                       selectedCountry === country
-                        ? 'border-gray-900 bg-gray-50'
-                        : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                        ? 'border-gray-900 bg-gray-50 shadow-sm'
+                        : 'border-gray-200 hover:border-gray-300 active:bg-gray-50'
                     }`}
                   >
-                    <div className="text-2xl mb-2">{countryConfig[country].flag}</div>
-                    <div className="font-medium text-sm text-gray-900">{countryConfig[country].name}</div>
-                    <div className="text-xs text-gray-500">{countryConfig[country].currency}</div>
+                    <div className="text-xl md:text-2xl mb-1 md:mb-2">{countryConfig[country].flag}</div>
+                    <div className="font-medium text-xs md:text-sm text-gray-900">{countryConfig[country].name}</div>
+                    <div className="text-[10px] md:text-xs text-gray-500">{countryConfig[country].currency}</div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Customer Information Form */}
-            <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-              <h3 className="text-base font-semibold text-gray-900 mb-4 text-center">
+            {/* Customer Information Form - Mobile Optimized */}
+            <div className="bg-white border border-gray-200 rounded-lg p-4 md:p-6 mb-4 md:mb-6">
+              <h3 className="text-sm md:text-base font-semibold text-gray-900 mb-3 md:mb-4 text-center">
                 معلومات الاتصال
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3 md:space-y-4">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="customerName" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="customerName" className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">
                     الاسم الكامل
                   </label>
                   <input
@@ -499,75 +501,77 @@ export default function Page() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="أدخل اسمك الكامل"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-right"
+                    className="w-full px-3 py-2.5 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-right text-sm md:text-base"
                     dir="rtl"
                   />
                 </div>
 
                 {/* Phone Field */}
                 <div>
-                  <label htmlFor="customerPhone" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="customerPhone" className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">
                     رقم الجوال
                   </label>
                   <div className="relative">
                     <input
                       type="tel"
+                      inputMode="numeric"
                       id="customerPhone"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, ''))}
                       placeholder="5xxxxxxxx"
                       maxLength={9}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-right"
+                      className="w-full px-3 py-2.5 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-right text-sm md:text-base"
                       dir="ltr"
                     />
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                    <span className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs md:text-sm">
                       {currentConfig.code}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1 text-right">9 أرقام بدون رمز البلد</p>
+                  <p className="text-[10px] md:text-xs text-gray-500 mt-1 text-right">9 أرقام بدون رمز البلد</p>
                 </div>
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="customerEmail" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="customerEmail" className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">
                     البريد الإلكتروني
                   </label>
                   <input
                     type="email"
+                    inputMode="email"
                     id="customerEmail"
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="example@email.com"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-left"
+                    className="w-full px-3 py-2.5 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none text-left text-sm md:text-base"
                     dir="ltr"
                   />
                 </div>
               </div>
               
-              <p className="text-xs text-gray-500 mt-4 text-center">
+              <p className="text-[10px] md:text-xs text-gray-500 mt-3 md:mt-4 text-center">
                 مطلوبة للدفع بالتقسيط
               </p>
             </div>
 
-            {/* Payment Options */}
-            <div className="space-y-4 mb-6">
-              <h3 className="text-base font-semibold text-gray-900 mb-4 text-center">
+            {/* Payment Options - Mobile Optimized */}
+            <div className="space-y-3 md:space-y-4 mb-4 md:mb-6">
+              <h3 className="text-sm md:text-base font-semibold text-gray-900 mb-3 md:mb-4 text-center">
                 طرق الدفع
               </h3>
               
-              {/* Tamara Official Widget */}
+              {/* Tamara Official Widget - Mobile Optimized */}
               {isTamaraAvailable ? (
                 <div 
                   id="tamara-checkout-widget"
                   onClick={() => handlePayment('tamara')}
-                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-5 hover:border-gray-400"
+                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-4 md:p-5 active:border-gray-400 active:bg-gray-50"
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex-1 text-right">
-                      <div className="text-base font-semibold text-gray-900 mb-1">
+                  <div className="flex items-center justify-between gap-3 md:gap-4">
+                    <div className="flex-1 text-right min-w-0">
+                      <div className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 leading-tight">
                         قسّط على 4 دفعات × {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-xs md:text-sm text-gray-600">
                         بدون فوائد • متوافق مع الشريعة
                       </div>
                     </div>
@@ -575,9 +579,9 @@ export default function Page() {
                       <Image 
                         src="/tamara-logo.svg" 
                         alt="Tamara" 
-                        width={80} 
-                        height={25}
-                        className="object-contain"
+                        width={70} 
+                        height={22}
+                        className="object-contain md:w-[80px] md:h-[25px]"
                         priority
                       />
                     </div>
@@ -585,18 +589,18 @@ export default function Page() {
                 </div>
               ) : null}
               
-              {/* Tabby */}
+              {/* Tabby - Mobile Optimized */}
               {isTabbyAvailable && (
                 <div 
                   onClick={() => handlePayment('tabby')}
-                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-5 hover:border-gray-400"
+                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-4 md:p-5 active:border-gray-400 active:bg-gray-50"
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex-1 text-right">
-                      <div className="text-base font-semibold text-gray-900 mb-1">
+                  <div className="flex items-center justify-between gap-3 md:gap-4">
+                    <div className="flex-1 text-right min-w-0">
+                      <div className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 leading-tight">
                         قسّط على 4 دفعات × {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-xs md:text-sm text-gray-600">
                         بدون فوائد • بدون رسوم مخفية
                       </div>
                     </div>
@@ -604,9 +608,9 @@ export default function Page() {
                       <Image 
                         src="/tabby-badge.png" 
                         alt="Tabby" 
-                        width={80} 
-                        height={25}
-                        className="object-contain"
+                        width={70} 
+                        height={22}
+                        className="object-contain md:w-[80px] md:h-[25px]"
                         priority
                       />
                     </div>
@@ -614,19 +618,19 @@ export default function Page() {
                 </div>
               )}
 
-              {/* MyFatoorah - Pay Now */}
+              {/* MyFatoorah - Pay Now - Mobile Optimized */}
               <button
                 onClick={() => handlePayment('myfatoorah')}
                 disabled={isLoading}
-                className="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-4 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                className="w-full bg-gray-900 active:bg-gray-800 text-white font-semibold py-3.5 md:py-4 px-5 md:px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base min-h-[48px]"
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                    <svg className="animate-spin h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    جاري المعالجة
+                    <span>جاري المعالجة</span>
                   </span>
                 ) : (
                   `ادفع الآن - ${PRODUCT_PRICE} ${currentConfig.symbol}`
@@ -634,72 +638,72 @@ export default function Page() {
               </button>
             </div>
 
-            <div className="text-center space-y-3 pt-4 border-t border-gray-200">
-              <div className="flex items-center justify-center gap-6 text-xs text-gray-500 mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <div className="text-center space-y-2 md:space-y-3 pt-3 md:pt-4 border-t border-gray-200">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-[10px] md:text-xs text-gray-500 mb-2 md:mb-3">
+                <div className="flex items-center gap-1.5 md:gap-2">
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0"></div>
                   <span>15 شخص يشاهدون الآن</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <svg className="w-4 h-4 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+                <div className="flex items-center gap-1.5 md:gap-2">
+                  <svg className="w-3 h-3 md:w-4 md:h-4 text-pink-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                   </svg>
                   <span>العرض ينتهي قريباً</span>
                 </div>
               </div>
-              <p className="text-sm text-gray-600">
+              <p className="text-xs md:text-sm text-gray-600">
                 دفع آمن ومشفر
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-[10px] md:text-xs text-gray-500">
                 Visa • Mastercard • Mada • Apple Pay
               </p>
-              <p className="text-sm text-gray-900 font-medium">
+              <p className="text-xs md:text-sm text-gray-900 font-medium">
                 استلام فوري عبر واتساب
               </p>
             </div>
           </div>
         </div>
 
-        {/* Reviews Section */}
-        <div className="bg-white rounded-lg shadow-sm p-8 mb-8">
-          <h3 className="text-2xl font-bold text-center text-gray-900 mb-8">
+        {/* Reviews Section - Mobile Optimized */}
+        <div className="bg-white rounded-lg shadow-sm p-4 md:p-6 lg:p-8 mb-4 md:mb-6">
+          <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-center text-gray-900 mb-4 md:mb-6 lg:mb-8">
             آراء العملاء
           </h3>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
             {reviews.map((review, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-5">
-                <div className="flex items-start gap-3 mb-3">
-                  <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-semibold flex-shrink-0">
+              <div key={index} className="border border-gray-200 rounded-lg p-4 md:p-5">
+                <div className="flex items-start gap-2 md:gap-3 mb-2 md:mb-3">
+                  <div className="w-8 h-8 md:w-10 md:h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-semibold flex-shrink-0 text-sm md:text-base">
                     {review.name.charAt(0)}
                   </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">{review.name}</h4>
-                    <div className="flex gap-1 mt-1">
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-gray-900 text-sm md:text-base">{review.name}</h4>
+                    <div className="flex gap-0.5 md:gap-1 mt-0.5 md:mt-1">
                       {[...Array(review.rating)].map((_, i) => (
-                        <svg key={i} className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <svg key={i} className="w-3 h-3 md:w-4 md:h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                       ))}
                     </div>
                   </div>
-                  <span className="text-xs text-gray-500">{review.date}</span>
+                  <span className="text-[10px] md:text-xs text-gray-500 flex-shrink-0">{review.date}</span>
                 </div>
-                <p className="text-gray-700 text-sm leading-relaxed">{review.text}</p>
+                <p className="text-gray-700 text-xs md:text-sm leading-relaxed">{review.text}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Error Display */}
+        {/* Error Display - Mobile Optimized */}
         {error && (
-          <div className="bg-red-50 border border-red-300 rounded-lg p-4 mb-6">
-            <strong className="block mb-2 text-red-700">خطأ في الدفع</strong>
-            <p className="text-red-600 text-sm whitespace-pre-wrap">{error}</p>
+          <div className="bg-red-50 border border-red-300 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
+            <strong className="block mb-1 md:mb-2 text-red-700 text-sm md:text-base">خطأ في الدفع</strong>
+            <p className="text-red-600 text-xs md:text-sm whitespace-pre-wrap">{error}</p>
           </div>
         )}
 
-        {/* Debug Panel - Collapsible */}
-        <details className="bg-white border border-gray-200 rounded-lg p-4 mb-6">
+        {/* Debug Panel - Collapsible - Mobile Optimized */}
+        <details className="bg-white border border-gray-200 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
           <summary className="cursor-pointer font-medium text-sm text-gray-700">
             سجل التشخيص
           </summary>
@@ -730,33 +734,33 @@ export default function Page() {
         </details>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 py-12 mt-16">
-        <div className="mx-auto max-w-6xl px-4">
+      {/* Footer - Mobile Optimized */}
+      <footer className="bg-white border-t border-gray-200 py-6 md:py-10 lg:py-12 mt-8 md:mt-12 lg:mt-16">
+        <div className="mx-auto max-w-6xl px-3 md:px-4">
           {/* Logo */}
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">VEGA POWER</h2>
+          <div className="text-center mb-4 md:mb-6 lg:mb-8">
+            <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900">VEGA POWER</h2>
           </div>
 
           {/* Disclaimers */}
-          <div className="text-center space-y-6 text-sm max-w-3xl mx-auto">
-            <div className="border border-gray-200 rounded-lg p-6">
-              <h3 className="font-semibold text-gray-900 mb-3">سياسة الاسترجاع</h3>
-              <p className="text-gray-600 leading-relaxed">
+          <div className="text-center space-y-3 md:space-y-4 lg:space-y-6 text-xs md:text-sm max-w-3xl mx-auto">
+            <div className="border border-gray-200 rounded-lg p-4 md:p-5 lg:p-6">
+              <h3 className="font-semibold text-gray-900 mb-2 md:mb-3 text-sm md:text-base">سياسة الاسترجاع</h3>
+              <p className="text-gray-600 leading-relaxed text-xs md:text-sm">
                 نظراً لطبيعة المنتج الرقمي، لا يمكن استرجاع المبلغ بعد إرسال البرنامج. 
                 يرجى التأكد من رغبتك في الشراء قبل إتمام عملية الدفع.
               </p>
             </div>
 
-            <div className="border border-gray-200 rounded-lg p-6">
-              <p className="text-gray-600">
+            <div className="border border-gray-200 rounded-lg p-4 md:p-5 lg:p-6">
+              <p className="text-gray-600 text-xs md:text-sm">
                 للاستفسارات والدعم: تواصل معنا عبر واتساب
               </p>
             </div>
 
-            <div className="text-xs text-gray-500 pt-6 border-t border-gray-200">
+            <div className="text-[10px] md:text-xs text-gray-500 pt-4 md:pt-6 border-t border-gray-200">
               <p>© 2024 Vega Power. جميع الحقوق محفوظة</p>
-              <p className="mt-2">دفع آمن عبر MyFatoorah</p>
+              <p className="mt-1 md:mt-2">دفع آمن عبر MyFatoorah</p>
             </div>
           </div>
         </div>
