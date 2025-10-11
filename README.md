@@ -21,7 +21,7 @@
 
 ### General
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
-- `PRODUCT_PRICE_SAR` = `5`
+- `PRODUCT_PRICE_SAR` = `110`
 
 ## Local Dev
 ```bash

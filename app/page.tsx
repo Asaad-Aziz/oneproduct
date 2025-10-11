@@ -11,7 +11,7 @@ export default function Page() {
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
   
   // Tamara requires minimum 100 SAR
-  const PRODUCT_PRICE = 5; // This should match PRODUCT_PRICE_SAR env var
+  const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
   const TAMARA_MIN_AMOUNT = 100;
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
 
@@ -149,7 +149,7 @@ export default function Page() {
 
       {/* October Sale Banner */}
       <div className="bg-gradient-to-r from-pink-600 to-rose-600 text-white py-3 px-4 text-center animate-pulse">
-        <p className="font-bold text-lg">🎉 عرض أكتوبر الحصري! خصم 97% لفترة محدودة 🎉</p>
+        <p className="font-bold text-lg">🎉 عرض أكتوبر الحصري! خصم 39% لفترة محدودة 🎉</p>
       </div>
 
       <main className="mx-auto max-w-4xl p-4 md:p-6">
@@ -241,10 +241,10 @@ export default function Page() {
               <p className="text-gray-600 mb-2">السعر الأصلي:</p>
               <p className="text-3xl font-bold text-gray-400 line-through mb-2">179 ريال</p>
               <div className="bg-red-500 text-white inline-block px-4 py-1 rounded-full text-sm font-bold mb-3">
-                خصم 97% 🔥
+                خصم 39% 🔥
               </div>
-              <p className="text-5xl font-bold text-pink-600 mb-2">5 ريال فقط!</p>
-              <p className="text-sm text-gray-600">وفّري 174 ريال اليوم!</p>
+              <p className="text-5xl font-bold text-pink-600 mb-2">110 ريال فقط!</p>
+              <p className="text-sm text-gray-600">وفّري 69 ريال اليوم!</p>
             </div>
           </div>
 

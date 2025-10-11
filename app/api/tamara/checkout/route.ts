@@ -5,7 +5,7 @@ export async function POST() {
     const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
     const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
-    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "5");
+    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
 
     if (!TAMARA_API_TOKEN) {
       console.error("[Tamara] API token not set");
