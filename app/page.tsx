@@ -342,25 +342,24 @@ export default function Page() {
                   style={{ minHeight: '100px' }}
                 >
                   {/* Fallback if widget doesn't load */}
-                  <div className="flex items-center justify-center gap-3 py-4">
-                    <div className="flex-shrink-0">
-                      <svg className="w-12 h-12" viewBox="0 0 120 40" fill="none">
-                        <text x="10" y="25" fontSize="20" fontWeight="bold" fill="url(#tamaraGradient)">tamara</text>
-                        <defs>
-                          <linearGradient id="tamaraGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style={{ stopColor: '#39b54a', stopOpacity: 1 }} />
-                            <stop offset="100%" style={{ stopColor: '#34a853', stopOpacity: 1 }} />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                  <div className="flex items-center justify-between gap-3 py-3">
                     <div className="flex-1 text-right">
                       <div className="text-lg font-bold text-gray-800">
-                        ادفع SAR {Math.round(PRODUCT_PRICE / 4)}/شهرياً أو على 4 دفعات
+                        ادفع SAR {Math.round(PRODUCT_PRICE / 4)} شهرياً أو على 4 دفعات
                       </div>
                       <div className="text-sm text-gray-600">
                         دفعات شهرية. متوافقة مع الشريعة الإسلامية.
                       </div>
+                    </div>
+                    <div className="flex-shrink-0">
+                      <Image 
+                        src="/tamara-logo.svg" 
+                        alt="Tamara" 
+                        width={100} 
+                        height={31}
+                        className="object-contain"
+                        priority
+                      />
                     </div>
                   </div>
                 </div>

@@ -1,0 +1,20 @@
+<svg width="567" height="175" viewBox="0 0 567 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="567" height="175" rx="20" fill="url(#paint0_linear)"/>
+<path d="M131.5 52.5H180V74.5H158V122.5H153V74.5H131.5V52.5Z" fill="black"/>
+<path d="M239 52.5H244V122.5H239V106L219.5 122.5H214L194.5 106V122.5H189.5V52.5H194.5L216.75 73.5L239 52.5Z" fill="black"/>
+<path d="M329.5 52.5H350V122.5H345V81.5L325.5 100.5L306 81.5V122.5H301V52.5H306L325.5 71.5L345 52.5H329.5Z" fill="black"/>
+<path d="M410 74.5H385.5V52.5H439.5V74.5H415V122.5H410V74.5Z" fill="black"/>
+<path d="M480 52.5H522C528 52.5 533 57.5 533 63.5V111.5C533 117.5 528 122.5 522 122.5H480V52.5ZM485 74.5V100.5H522C523.5 100.5 524.5 99.5 524.5 98V77C524.5 75.5 523.5 74.5 522 74.5H485Z" fill="black"/>
+<circle cx="463" cy="43" r="10" fill="black"/>
+<circle cx="489" cy="43" r="10" fill="black"/>
+<defs>
+<linearGradient id="paint0_linear" x1="0" y1="0" x2="567" y2="175" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE5D9"/>
+<stop offset="0.25" stop-color="#FFF4CC"/>
+<stop offset="0.5" stop-color="#FFD4E5"/>
+<stop offset="0.75" stop-color="#E5D4FF"/>
+<stop offset="1" stop-color="#D4E5FF"/>
+</linearGradient>
+</defs>
+</svg>
+
