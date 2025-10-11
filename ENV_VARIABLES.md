@@ -25,13 +25,13 @@ TABBY_MERCHANT_CODE=default
 ```
 
 **⚠️ Important:** 
-- Tabby is currently enabled for **Saudi Arabia**, **Kuwait**, and **UAE** customers
+- Tabby is currently enabled for **Saudi Arabia** (production), **Kuwait** (test), and **UAE** (test) customers
 - Each country requires its own Tabby merchant account with region-specific credentials
-- All countries use production URL: `https://api.tabby.ai`
+- **Saudi Arabia**: Uses production URL `https://api.tabby.ai` with production credentials
+- **Kuwait & UAE**: Use test/sandbox URL `https://api.tabby.dev` with test credentials (`sk_test_` prefix)
 - Each Tabby account only supports its local currency (SA=SAR, UAE=AED, KW=KWD)
 - **Minimum amounts:** ~100 SAR, ~30 KWD, ~30 AED (varies by country)
-- Kuwait/UAE currently use test credentials (with `sk_test_` prefix) but work with production API
-- The backend automatically selects the correct credentials based on the selected country
+- The backend automatically selects the correct credentials and URL based on the selected country
 
 ## General Configuration
 ```bash
@@ -41,31 +41,31 @@ PRODUCT_PRICE_SAR=110
 
 ---
 
-## For Other Regions (Production)
+## For Other Regions (Test/Sandbox Mode)
 
-### Tabby UAE (Production - ACTIVE)
+### Tabby UAE (Test/Sandbox - ACTIVE)
 ```bash
 TABBY_AE_API_KEY=sk_test_0190589c-b195-a2cb-257b-432e1d918890
 TABBY_AE_PUBLIC_KEY=pk_test_0190589c-b195-a2cb-257b-432d447bd4d1
-TABBY_AE_BASE_URL=https://api.tabby.ai
+TABBY_AE_BASE_URL=https://api.tabby.dev
 TABBY_AE_MERCHANT_CODE=oii
 ```
 
-**Status:** ✅ **ACTIVE** - UAE customers can use Tabby (test credentials with production URL)  
+**Status:** ✅ **ACTIVE** - UAE customers can use Tabby (test/sandbox mode)  
 **Minimum Amount:** ~30 AED  
-**Note:** Credentials have `sk_test_` prefix. To override, set the environment variables above in Netlify.
+**Note:** Using test credentials (`sk_test_`) with dev URL (`api.tabby.dev`). To use production, get production credentials and update environment variables in Netlify.
 
-### Tabby Kuwait (Production - ACTIVE)
+### Tabby Kuwait (Test/Sandbox - ACTIVE)
 ```bash
 TABBY_KW_API_KEY=sk_test_01904486-a42b-789f-08fe-02734c1a2789
 TABBY_KW_PUBLIC_KEY=pk_test_01904486-a42b-789f-08fe-02727557b81c
-TABBY_KW_BASE_URL=https://api.tabby.ai
+TABBY_KW_BASE_URL=https://api.tabby.dev
 TABBY_KW_MERCHANT_CODE=lll
 ```
 
-**Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby (test credentials with production URL)  
+**Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby (test/sandbox mode)  
 **Minimum Amount:** ~30 KWD (product price set to 35 KWD)  
-**Note:** Credentials have `sk_test_` prefix. To override, set the environment variables above in Netlify.
+**Note:** Using test credentials (`sk_test_`) with dev URL (`api.tabby.dev`). To use production, get production credentials and update environment variables in Netlify.
 
 ---
 

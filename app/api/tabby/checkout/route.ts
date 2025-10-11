@@ -17,15 +17,15 @@ export async function POST(req: Request) {
     let TABBY_API_KEY, TABBY_MERCHANT_CODE, TABBY_BASE_URL;
     
     if (country === 'KW') {
-      // Kuwait production credentials
+      // Kuwait - test credentials require dev URL
       TABBY_API_KEY = process.env.TABBY_KW_API_KEY || "sk_test_01904486-a42b-789f-08fe-02734c1a2789";
       TABBY_MERCHANT_CODE = process.env.TABBY_KW_MERCHANT_CODE || "lll";
-      TABBY_BASE_URL = process.env.TABBY_KW_BASE_URL || "https://api.tabby.ai";
+      TABBY_BASE_URL = process.env.TABBY_KW_BASE_URL || "https://api.tabby.dev";
     } else if (country === 'AE') {
-      // UAE production credentials
+      // UAE - test credentials require dev URL
       TABBY_API_KEY = process.env.TABBY_AE_API_KEY || "sk_test_0190589c-b195-a2cb-257b-432e1d918890";
       TABBY_MERCHANT_CODE = process.env.TABBY_AE_MERCHANT_CODE || "oii";
-      TABBY_BASE_URL = process.env.TABBY_AE_BASE_URL || "https://api.tabby.ai";
+      TABBY_BASE_URL = process.env.TABBY_AE_BASE_URL || "https://api.tabby.dev";
     } else {
       // Saudi Arabia production credentials (default)
       TABBY_API_KEY = process.env.TABBY_API_KEY || "sk_5c33b116-91d9-488a-ad30-5c838853f68b";
