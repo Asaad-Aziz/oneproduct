@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 export async function POST() {
   try {
     const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
-    // Use sandbox by default for testing, change to https://api.tamara.co for production
-    const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api-sandbox.tamara.co";
+    // Production URL by default
+    const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
     const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
     
