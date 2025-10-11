@@ -13,15 +13,28 @@ export async function POST(req: Request) {
       amount = 110
     } = body;
     
-    const TABBY_API_KEY = process.env.TABBY_API_KEY;
-    const TABBY_BASE_URL = process.env.TABBY_BASE_URL || "https://api.tabby.ai";
-    const TABBY_MERCHANT_CODE = process.env.TABBY_MERCHANT_CODE;
+    // Select Tabby credentials based on country
+    let TABBY_API_KEY, TABBY_MERCHANT_CODE, TABBY_BASE_URL;
+    
+    if (country === 'KW') {
+      // Kuwait credentials
+      TABBY_API_KEY = process.env.TABBY_KW_API_KEY || "sk_test_01904486-a42b-789f-08fe-02734c1a2789";
+      TABBY_MERCHANT_CODE = process.env.TABBY_KW_MERCHANT_CODE || "lll";
+      TABBY_BASE_URL = process.env.TABBY_KW_BASE_URL || "https://api.tabby.dev";
+    } else {
+      // Saudi Arabia credentials (default)
+      TABBY_API_KEY = process.env.TABBY_API_KEY || "sk_5c33b116-91d9-488a-ad30-5c838853f68b";
+      TABBY_MERCHANT_CODE = process.env.TABBY_MERCHANT_CODE || "default";
+      TABBY_BASE_URL = process.env.TABBY_BASE_URL || "https://api.tabby.ai";
+    }
+    
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
     const PRICE = Number(amount);
     
     console.log("[Tabby] ===== ENVIRONMENT CHECK =====");
-    console.log("[Tabby] PRODUCT_PRICE_SAR:", process.env.PRODUCT_PRICE_SAR);
-    console.log("[Tabby] Parsed PRICE:", PRICE);
+    console.log("[Tabby] Country:", country);
+    console.log("[Tabby] Currency:", currency);
+    console.log("[Tabby] Amount:", PRICE);
     console.log("[Tabby] Using base URL:", TABBY_BASE_URL);
     console.log("[Tabby] API Key present:", !!TABBY_API_KEY);
     console.log("[Tabby] Merchant Code:", TABBY_MERCHANT_CODE);

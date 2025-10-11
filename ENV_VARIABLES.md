@@ -25,11 +25,12 @@ TABBY_MERCHANT_CODE=default
 ```
 
 **⚠️ Important:** 
-- Tabby is currently **only enabled for Saudi Arabia** customers
+- Tabby is currently enabled for **Saudi Arabia (production)** and **Kuwait (test)** customers
 - Each country requires its own Tabby merchant account with region-specific credentials
-- UAE and Kuwait credentials (below) are test accounts only
-- To enable Tabby for UAE/Kuwait, you need production credentials for those regions
+- Saudi Arabia uses production credentials, Kuwait uses test credentials
+- UAE credentials are available but not currently active
 - Each Tabby account only supports its local currency (SA=SAR, UAE=AED, KW=KWD)
+- The backend automatically selects the correct credentials based on the selected country
 
 ## General Configuration
 ```bash
@@ -54,18 +55,19 @@ TABBY_MERCHANT_CODE=oii
 2. Update backend to use region-specific credentials based on selected country
 3. Update `isTabbyAvailable` logic in frontend to include 'AE'
 
-### Tabby Kuwait (Test Account)
+### Tabby Kuwait (Test Account - ACTIVE)
 ```bash
-TABBY_API_KEY=sk_test_01904486-a42b-789f-08fe-02734c1a2789
-TABBY_PUBLIC_KEY=pk_test_01904486-a42b-789f-08fe-02727557b81c
-TABBY_BASE_URL=https://api.tabby.dev  # Test environment
-TABBY_MERCHANT_CODE=lll
+TABBY_KW_API_KEY=sk_test_01904486-a42b-789f-08fe-02734c1a2789
+TABBY_KW_PUBLIC_KEY=pk_test_01904486-a42b-789f-08fe-02727557b81c
+TABBY_KW_BASE_URL=https://api.tabby.dev
+TABBY_KW_MERCHANT_CODE=lll
 ```
 
-**Note:** These are test credentials. To enable Tabby for Kuwait customers:
+**Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby with test credentials  
+**Note:** These credentials are hardcoded in the backend as fallbacks. To use production:
 1. Get production credentials from Tabby for Kuwait
-2. Update backend to use region-specific credentials based on selected country
-3. Update `isTabbyAvailable` logic in frontend to include 'KW'
+2. Set the environment variables above in Netlify
+3. Change `TABBY_KW_BASE_URL` to `https://api.tabby.ai`
 
 ---
 
@@ -75,7 +77,13 @@ TABBY_MERCHANT_CODE=lll
 2. Navigate to **Site settings → Environment variables**
 3. Add each variable listed above under "Production" section
 4. For `PUBLIC_URL`, use your actual Netlify site URL (e.g., `https://oneproducta.netlify.app`)
-5. Save and redeploy your site
+5. **For Kuwait Tabby support**, add the Kuwait-specific variables:
+   - `TABBY_KW_API_KEY`
+   - `TABBY_KW_MERCHANT_CODE`
+   - `TABBY_KW_BASE_URL`
+6. Save and redeploy your site
+
+**Note:** If Kuwait environment variables are not set, the system will use the hardcoded test credentials as fallbacks.
 
 ## Local Development
 
