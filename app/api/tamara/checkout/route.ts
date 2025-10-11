@@ -8,9 +8,13 @@ export async function POST() {
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
     const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
     
+    console.log("[Tamara] ===== ENVIRONMENT CHECK =====");
+    console.log("[Tamara] PRODUCT_PRICE_SAR env var:", process.env.PRODUCT_PRICE_SAR);
+    console.log("[Tamara] Parsed PRICE:", PRICE);
     console.log("[Tamara] Using base URL:", TAMARA_BASE_URL);
     console.log("[Tamara] Token present:", !!TAMARA_API_TOKEN);
     console.log("[Tamara] Token length:", TAMARA_API_TOKEN?.length);
+    console.log("[Tamara] ===============================");
 
     if (!TAMARA_API_TOKEN) {
       console.error("[Tamara] API token not set");
@@ -20,14 +24,26 @@ export async function POST() {
     // Tamara minimum amount check (100 SAR for installments)
     const TAMARA_MIN_AMOUNT = 100;
     if (PRICE < TAMARA_MIN_AMOUNT) {
-      console.log("[Tamara] Amount", PRICE, "SAR is below minimum", TAMARA_MIN_AMOUNT, "SAR");
+      console.error("[Tamara] ❌ PRICE CHECK FAILED!");
+      console.error("[Tamara] process.env.PRODUCT_PRICE_SAR:", process.env.PRODUCT_PRICE_SAR);
+      console.error("[Tamara] Calculated PRICE:", PRICE, "Type:", typeof PRICE);
+      console.error("[Tamara] Required minimum:", TAMARA_MIN_AMOUNT);
+      console.error("[Tamara] Comparison result:", PRICE, "<", TAMARA_MIN_AMOUNT, "=", PRICE < TAMARA_MIN_AMOUNT);
+      
       return NextResponse.json({
         error: "المبلغ أقل من الحد الأدنى لتمارا",
         details: `تمارا تتطلب حد أدنى ${TAMARA_MIN_AMOUNT} ريال للتقسيط. المبلغ الحالي: ${PRICE} ريال. يرجى استخدام طريقة الدفع الأخرى.`,
         minimum_required: TAMARA_MIN_AMOUNT,
         current_amount: PRICE,
+        debug: {
+          env_var: process.env.PRODUCT_PRICE_SAR,
+          parsed: PRICE,
+          type: typeof PRICE
+        }
       }, { status: 400 });
     }
+    
+    console.log("[Tamara] ✅ Price check passed:", PRICE, ">=", TAMARA_MIN_AMOUNT);
 
     console.log("[Tamara] Creating checkout session with amount:", PRICE, "SAR");
 
