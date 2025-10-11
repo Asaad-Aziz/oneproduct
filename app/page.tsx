@@ -37,8 +37,8 @@ export default function Page() {
   const TAMARA_MIN_AMOUNT = 100; // Will be in local currency
   // Tamara is now enabled with live production token
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
-  // Tabby is available for all amounts
-  const isTabbyAvailable = true;
+  // Tabby is only available for Saudi Arabia (we have production credentials for SA only)
+  const isTabbyAvailable = selectedCountry === 'SA';
   
   // Tamara Public Key (from env or hardcoded for production)
   const TAMARA_PUBLIC_KEY = "2ed370b2-a630-4f0e-93a5-69a0ff82c32d";
@@ -531,6 +531,17 @@ export default function Page() {
             )}
 
             {/* Tabby - Split in 4 */}
+            {selectedCountry !== 'SA' && (
+              <div className="bg-gray-100 border-2 border-gray-300 rounded-2xl p-4 text-center">
+                <p className="text-gray-600 text-sm">
+                  💳 <strong>Tabby</strong> متاح حالياً للعملاء في السعودية فقط
+                </p>
+                <p className="text-gray-500 text-xs mt-1">
+                  استخدمي طريقة الدفع المباشر أدناه
+                </p>
+              </div>
+            )}
+            
             {isTabbyAvailable && (
               <>
                 {/* Tabby Widget Container */}

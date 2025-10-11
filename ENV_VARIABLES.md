@@ -24,6 +24,13 @@ TABBY_BASE_URL=https://api.tabby.ai
 TABBY_MERCHANT_CODE=default
 ```
 
+**⚠️ Important:** 
+- Tabby is currently **only enabled for Saudi Arabia** customers
+- Each country requires its own Tabby merchant account with region-specific credentials
+- UAE and Kuwait credentials (below) are test accounts only
+- To enable Tabby for UAE/Kuwait, you need production credentials for those regions
+- Each Tabby account only supports its local currency (SA=SAR, UAE=AED, KW=KWD)
+
 ## General Configuration
 ```bash
 PUBLIC_URL=http://localhost:3000
@@ -32,23 +39,33 @@ PRODUCT_PRICE_SAR=110
 
 ---
 
-## For Other Regions (Reference Only)
+## For Other Regions (Test Credentials - Not Currently Active)
 
-### Tabby UAE (Test Credentials)
+### Tabby UAE (Test Account)
 ```bash
 TABBY_API_KEY=sk_test_0190589c-b195-a2cb-257b-432e1d918890
 TABBY_PUBLIC_KEY=pk_test_0190589c-b195-a2cb-257b-432d447bd4d1
-TABBY_BASE_URL=https://api.tabby.dev
+TABBY_BASE_URL=https://api.tabby.dev  # Test environment
 TABBY_MERCHANT_CODE=oii
 ```
 
-### Tabby Kuwait (Test Credentials)
+**Note:** These are test credentials. To enable Tabby for UAE customers:
+1. Get production credentials from Tabby for UAE
+2. Update backend to use region-specific credentials based on selected country
+3. Update `isTabbyAvailable` logic in frontend to include 'AE'
+
+### Tabby Kuwait (Test Account)
 ```bash
 TABBY_API_KEY=sk_test_01904486-a42b-789f-08fe-02734c1a2789
 TABBY_PUBLIC_KEY=pk_test_01904486-a42b-789f-08fe-02727557b81c
-TABBY_BASE_URL=https://api.tabby.dev
+TABBY_BASE_URL=https://api.tabby.dev  # Test environment
 TABBY_MERCHANT_CODE=lll
 ```
+
+**Note:** These are test credentials. To enable Tabby for Kuwait customers:
+1. Get production credentials from Tabby for Kuwait
+2. Update backend to use region-specific credentials based on selected country
+3. Update `isTabbyAvailable` logic in frontend to include 'KW'
 
 ---
 
