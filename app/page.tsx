@@ -23,7 +23,64 @@ export default function Page() {
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<'SA' | 'KW' | 'AE' | 'QA'>('SA');
+  const [selectedProduct, setSelectedProduct] = useState<'weight-loss-gym' | 'weight-loss-home' | 'bulking-gym' | 'bulking-home'>('weight-loss-gym');
   
+  // Products configuration
+  const products = {
+    'weight-loss-gym': {
+      id: 'weight-loss-gym',
+      name: 'بكج خسارة الوزن وشد الجسم المتكامل للنادي',
+      shortName: 'خسارة وزن - نادي',
+      description: 'برنامج شامل لخسارة الوزن وشد الجسم مع تمارين النادي',
+      icon: '🏋️‍♀️',
+      features: [
+        { title: 'برنامج تدريب للنادي', desc: '8 أسابيع من تمارين المقاومة والكارديو' },
+        { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
+        { title: 'جداول تمارين مفصلة', desc: 'برنامج يومي بالأجهزة والأوزان' },
+        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+      ]
+    },
+    'weight-loss-home': {
+      id: 'weight-loss-home',
+      name: 'بكج خسارة الوزن وشد الجسم المتكامل للمنزل',
+      shortName: 'خسارة وزن - منزل',
+      description: 'برنامج شامل لخسارة الوزن وشد الجسم بدون معدات',
+      icon: '🏠',
+      features: [
+        { title: 'تمارين منزلية', desc: '8 أسابيع من تمارين وزن الجسم' },
+        { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات سهلة التحضير' },
+        { title: 'بدون معدات', desc: 'تمارين فعالة باستخدام وزن الجسم' },
+        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+      ]
+    },
+    'bulking-gym': {
+      id: 'bulking-gym',
+      name: 'بكج التضخيم ورسم الجسم المتكامل للنادي',
+      shortName: 'تضخيم - نادي',
+      description: 'برنامج متقدم لبناء العضلات ورسم الجسم في النادي',
+      icon: '💪',
+      features: [
+        { title: 'برنامج تضخيم متقدم', desc: '8 أسابيع من تمارين بناء العضلات' },
+        { title: 'نظام غذائي عالي البروتين', desc: 'وجبات لزيادة الكتلة العضلية' },
+        { title: 'تقنيات متقدمة', desc: 'برنامج مكثف بالأوزان الحرة' },
+        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+      ]
+    },
+    'bulking-home': {
+      id: 'bulking-home',
+      name: 'بكج التضخيم ورسم الجسم المتكامل للمنزل',
+      shortName: 'تضخيم - منزل',
+      description: 'برنامج بناء العضلات باستخدام معدات منزلية بسيطة',
+      icon: '🏡',
+      features: [
+        { title: 'تمارين منزلية متقدمة', desc: '8 أسابيع من تمارين مكثفة' },
+        { title: 'نظام غذائي عالي البروتين', desc: 'وجبات سهلة لبناء العضلات' },
+        { title: 'معدات بسيطة', desc: 'دمبلز وبار فقط أو بدائل منزلية' },
+        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+      ]
+    }
+  };
+
   // Country configurations
   const countryConfig = {
     SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', price: 110 },
@@ -33,6 +90,7 @@ export default function Page() {
   };
   
   const currentConfig = countryConfig[selectedCountry];
+  const currentProduct = products[selectedProduct];
   const PRODUCT_PRICE = currentConfig.price;
   const TAMARA_MIN_AMOUNT = 100; // Will be in local currency
   // Tamara is now enabled with live production token
@@ -196,7 +254,12 @@ export default function Page() {
         country: selectedCountry,
         currency: currentConfig.currency,
         amount: PRODUCT_PRICE,
-      } : {};
+        productName: currentProduct.name,
+        productId: currentProduct.id,
+      } : {
+        productName: currentProduct.name,
+        productId: currentProduct.id,
+      };
       
       const r = await fetch(apiEndpoint, {
         method: "POST",
@@ -312,60 +375,72 @@ export default function Page() {
         <div className="bg-white rounded-lg shadow-sm p-8 md:p-12 mb-8 border-t-4 border-pink-500">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 text-pink-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 text-pink-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
                 <span>🎀</span>
                 <span>عرض أكتوبر الوردي</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">برنامج التدريب الشامل</h2>
-              <p className="text-xl text-gray-600">برنامج احترافي لتحويل الجسم وبناء نمط حياة صحي</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">اختر البرنامج المناسب لك</h2>
+              <p className="text-lg text-gray-600 mb-8">جميع البرامج بنفس السعر الخاص</p>
+
+              {/* Product Selector */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-8">
+                {(Object.keys(products) as Array<keyof typeof products>).map((productKey) => {
+                  const product = products[productKey];
+                  return (
+                    <button
+                      key={product.id}
+                      onClick={() => setSelectedProduct(productKey)}
+                      className={`p-6 rounded-lg border-2 transition-all text-right ${
+                        selectedProduct === productKey
+                          ? 'border-pink-500 bg-gradient-to-br from-pink-50 to-rose-50 shadow-md'
+                          : 'border-gray-200 hover:border-gray-300 bg-white'
+                      }`}
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className={`text-4xl flex-shrink-0 ${selectedProduct === productKey ? 'scale-110' : ''} transition-transform`}>
+                          {product.icon}
+                        </div>
+                        <div className="flex-1">
+                          <h3 className={`font-bold text-base mb-2 ${selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'}`}>
+                            {product.name}
+                          </h3>
+                          <p className="text-sm text-gray-600">{product.description}</p>
+                          {selectedProduct === productKey && (
+                            <div className="mt-3 flex items-center gap-2">
+                              <svg className="w-5 h-5 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                              </svg>
+                              <span className="text-sm font-medium text-pink-700">محدد</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{currentProduct.name}</h3>
+                <p className="text-base text-gray-600">{currentProduct.description}</p>
+              </div>
             </div>
 
             {/* Features Grid */}
             <div className="grid md:grid-cols-2 gap-6 mb-12">
-              <div className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+              {currentProduct.features.map((feature, index) => (
+                <div key={index} className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
+                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">{feature.title}</h3>
+                    <p className="text-sm text-gray-600">{feature.desc}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">خطة تدريب كاملة</h3>
-                  <p className="text-sm text-gray-600">8 أسابيع من التمارين المُصممة خصيصاً</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">نظام غذائي مُفصّل</h3>
-                  <p className="text-sm text-gray-600">وجبات صحية ولذيذة مع حساب السعرات</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">تمارين مصورة</h3>
-                  <p className="text-sm text-gray-600">شرح تفصيلي بالصور لكل تمرين</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4 p-5 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">دعم مباشر</h3>
-                  <p className="text-sm text-gray-600">متابعة يومية عبر واتساب</p>
-                </div>
-              </div>
+              ))}
             </div>
 
             {/* Pricing */}
