@@ -60,7 +60,7 @@ export async function POST() {
       },
       description: "Vega Power Training Program",
       country_code: "SA",
-      payment_type: "PAY_BY_INSTALMENTS", // or "PAY_BY_LATER" for single payment
+      payment_type: "PAY_BY_LATER", // Single deferred payment (try this first, change to PAY_BY_INSTALMENTS once approved)
       locale: "ar_SA",
       items: [
         {

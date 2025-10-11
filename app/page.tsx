@@ -270,7 +270,7 @@ export default function Page() {
                   ) : (
                     <div className="text-center">
                       <div className="text-2xl font-bold mb-1">🛍️ اشتري الآن وادفعي لاحقاً مع تمارا</div>
-                      <div className="text-sm opacity-90">قسّطيها على 3 دفعات بدون فوائد!</div>
+                      <div className="text-sm opacity-90">ادفعي المبلغ كاملاً لاحقاً - بدون فوائد!</div>
                     </div>
                   )}
                 </button>
