@@ -37,8 +37,8 @@ export default function Page() {
   const TAMARA_MIN_AMOUNT = 100; // Will be in local currency
   // Tamara is now enabled with live production token
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
-  // Tabby is available for Saudi Arabia and Kuwait
-  const isTabbyAvailable = selectedCountry === 'SA' || selectedCountry === 'KW';
+  // Tabby is available for Saudi Arabia, Kuwait, and UAE
+  const isTabbyAvailable = selectedCountry === 'SA' || selectedCountry === 'KW' || selectedCountry === 'AE';
   
   // Tamara Public Key (from env or hardcoded for production)
   const TAMARA_PUBLIC_KEY = "2ed370b2-a630-4f0e-93a5-69a0ff82c32d";
@@ -534,7 +534,7 @@ export default function Page() {
             {!isTabbyAvailable && (
               <div className="bg-gray-100 border-2 border-gray-300 rounded-2xl p-4 text-center">
                 <p className="text-gray-600 text-sm">
-                  💳 <strong>Tabby</strong> متاح حالياً للعملاء في السعودية والكويت فقط
+                  💳 <strong>Tabby</strong> متاح حالياً للعملاء في السعودية، الكويت، والإمارات فقط
                 </p>
                 <p className="text-gray-500 text-xs mt-1">
                   استخدمي طريقة الدفع المباشر أدناه

@@ -25,10 +25,10 @@ TABBY_MERCHANT_CODE=default
 ```
 
 **⚠️ Important:** 
-- Tabby is currently enabled for **Saudi Arabia (production)** and **Kuwait (test)** customers
+- Tabby is currently enabled for **Saudi Arabia (production)**, **Kuwait (test)**, and **UAE (test)** customers
 - Each country requires its own Tabby merchant account with region-specific credentials
-- Saudi Arabia uses production credentials, Kuwait uses test credentials
-- UAE credentials are available but not currently active
+- Saudi Arabia uses production credentials with `https://api.tabby.ai`
+- Kuwait and UAE use test credentials with `https://api.tabby.dev`
 - Each Tabby account only supports its local currency (SA=SAR, UAE=AED, KW=KWD)
 - The backend automatically selects the correct credentials based on the selected country
 
@@ -40,20 +40,21 @@ PRODUCT_PRICE_SAR=110
 
 ---
 
-## For Other Regions (Test Credentials - Not Currently Active)
+## For Other Regions (Test Credentials)
 
-### Tabby UAE (Test Account)
+### Tabby UAE (Test Account - ACTIVE)
 ```bash
-TABBY_API_KEY=sk_test_0190589c-b195-a2cb-257b-432e1d918890
-TABBY_PUBLIC_KEY=pk_test_0190589c-b195-a2cb-257b-432d447bd4d1
-TABBY_BASE_URL=https://api.tabby.dev  # Test environment
-TABBY_MERCHANT_CODE=oii
+TABBY_AE_API_KEY=sk_test_0190589c-b195-a2cb-257b-432e1d918890
+TABBY_AE_PUBLIC_KEY=pk_test_0190589c-b195-a2cb-257b-432d447bd4d1
+TABBY_AE_BASE_URL=https://api.tabby.dev
+TABBY_AE_MERCHANT_CODE=oii
 ```
 
-**Note:** These are test credentials. To enable Tabby for UAE customers:
+**Status:** ✅ **ACTIVE** - UAE customers can use Tabby with test credentials  
+**Note:** These credentials are hardcoded in the backend as fallbacks. To use production:
 1. Get production credentials from Tabby for UAE
-2. Update backend to use region-specific credentials based on selected country
-3. Update `isTabbyAvailable` logic in frontend to include 'AE'
+2. Set the environment variables above in Netlify
+3. Change `TABBY_AE_BASE_URL` to `https://api.tabby.ai`
 
 ### Tabby Kuwait (Test Account - ACTIVE)
 ```bash
@@ -81,9 +82,13 @@ TABBY_KW_MERCHANT_CODE=lll
    - `TABBY_KW_API_KEY`
    - `TABBY_KW_MERCHANT_CODE`
    - `TABBY_KW_BASE_URL`
-6. Save and redeploy your site
+6. **For UAE Tabby support**, add the UAE-specific variables:
+   - `TABBY_AE_API_KEY`
+   - `TABBY_AE_MERCHANT_CODE`
+   - `TABBY_AE_BASE_URL`
+7. Save and redeploy your site
 
-**Note:** If Kuwait environment variables are not set, the system will use the hardcoded test credentials as fallbacks.
+**Note:** If Kuwait or UAE environment variables are not set, the system will use the hardcoded test credentials as fallbacks.
 
 ## Local Development
 
