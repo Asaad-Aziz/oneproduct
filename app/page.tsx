@@ -3,18 +3,29 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
+// Declare Tamara widget types
+declare global {
+  interface Window {
+    TamaraWidgetV2?: any;
+  }
+}
+
 export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [debugLogs, setDebugLogs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [paymentPopup, setPaymentPopup] = useState<Window | null>(null);
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
+  const [tamaraWidgetLoaded, setTamaraWidgetLoaded] = useState(false);
   
   // Tamara requires minimum 100 SAR
   const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
   const TAMARA_MIN_AMOUNT = 100;
   // Tamara is now enabled with live production token
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
+  
+  // Tamara Public Key (from env or hardcoded for production)
+  const TAMARA_PUBLIC_KEY = "2ed370b2-a630-4f0e-93a5-69a0ff82c32d";
 
   // Helper function to add debug log
   const addDebugLog = (message: string, data?: any) => {
@@ -25,6 +36,53 @@ export default function Page() {
     console.log(logMessage);
     setDebugLogs(prev => [...prev, logMessage]);
   };
+
+  // Load Tamara Widget Script
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.tamara.co/widget-v2/tamara-widget.js';
+    script.async = true;
+    script.onload = () => {
+      console.log('[Tamara Widget] Script loaded');
+      setTamaraWidgetLoaded(true);
+    };
+    script.onerror = () => {
+      console.error('[Tamara Widget] Failed to load script');
+    };
+    document.body.appendChild(script);
+
+    return () => {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    };
+  }, []);
+
+  // Initialize Tamara Widget when loaded
+  useEffect(() => {
+    if (tamaraWidgetLoaded && window.TamaraWidgetV2 && isTamaraAvailable) {
+      try {
+        window.TamaraWidgetV2.init({
+          lang: 'ar',
+          country: 'SA',
+          publicKey: TAMARA_PUBLIC_KEY,
+        });
+        
+        window.TamaraWidgetV2.render({
+          type: 'checkout-summary',
+          amount: PRODUCT_PRICE,
+          currency: 'SAR',
+          containerSelector: '#tamara-checkout-widget',
+          widgetType: 'single-checkout',
+          size: 'full',
+        });
+        
+        console.log('[Tamara Widget] Rendered successfully');
+      } catch (error) {
+        console.error('[Tamara Widget] Failed to initialize:', error);
+      }
+    }
+  }, [tamaraWidgetLoaded, isTamaraAvailable, PRODUCT_PRICE]);
 
   // Countdown timer for FOMO
   useEffect(() => {
@@ -251,29 +309,25 @@ export default function Page() {
 
           {/* Payment Options */}
           <div className="space-y-3 mb-4">
-            {/* Tamara - Buy Now, Pay Later (only if price >= 100 SAR) */}
+            {/* Tamara Official Widget (only if price >= 100 SAR) */}
             {isTamaraAvailable ? (
               <>
-                <button
+                {/* Tamara Widget Container */}
+                <div 
+                  id="tamara-checkout-widget"
                   onClick={() => handlePayment('tamara')}
-                  disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-6 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-2xl text-xl border-2 border-green-700"
+                  className="cursor-pointer transition-all transform hover:scale-102 rounded-2xl overflow-hidden"
+                  style={{ minHeight: '80px' }}
                 >
-                  {isLoading ? (
-                    <span className="flex items-center justify-center gap-2">
-                      <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      جاري المعالجة...
-                    </span>
-                  ) : (
-                    <div className="text-center">
-                      <div className="text-2xl font-bold mb-1">🛍️ اشتري الآن وادفعي لاحقاً مع تمارا</div>
-                      <div className="text-sm opacity-90">ادفعي المبلغ كاملاً لاحقاً - بدون فوائد!</div>
+                  {!tamaraWidgetLoaded && (
+                    <div className="w-full bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl py-6 px-6 text-center">
+                      <div className="animate-pulse">
+                        <div className="h-4 bg-green-200 rounded w-3/4 mx-auto mb-2"></div>
+                        <div className="h-3 bg-green-100 rounded w-1/2 mx-auto"></div>
+                      </div>
                     </div>
                   )}
-                </button>
+                </div>
 
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
