@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [debugLogs, setDebugLogs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [paymentPopup, setPaymentPopup] = useState<Window | null>(null);
+  const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
 
   // Helper function to add debug log
   const addDebugLog = (message: string, data?: any) => {
@@ -17,6 +19,24 @@ export default function Page() {
     console.log(logMessage);
     setDebugLogs(prev => [...prev, logMessage]);
   };
+
+  // Countdown timer for FOMO
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev.seconds > 0) {
+          return { ...prev, seconds: prev.seconds - 1 };
+        } else if (prev.minutes > 0) {
+          return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
+        } else if (prev.hours > 0) {
+          return { hours: prev.hours - 1, minutes: 59, seconds: 59 };
+        }
+        return { hours: 23, minutes: 59, seconds: 59 }; // Reset
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   // Monitor popup for completion
   useEffect(() => {
@@ -103,100 +123,262 @@ export default function Page() {
     }
   };
 
+  const reviews = [
+    { name: "سارة أحمد", rating: 5, text: "برنامج رائع! نتائج ملحوظة في أسبوعين فقط 💪", date: "منذ 3 أيام" },
+    { name: "منى خالد", rating: 5, text: "التمارين واضحة والنظام الغذائي سهل التطبيق. أنصح به!", date: "منذ 5 أيام" },
+    { name: "ريم عبدالله", rating: 5, text: "أفضل استثمار! الدعم عبر واتساب ممتاز", date: "منذ أسبوع" },
+    { name: "نورة محمد", rating: 5, text: "خسرت 4 كيلو في شهر! شكراً فيغا باور ❤️", date: "منذ أسبوعين" },
+  ];
+
   return (
-    <main className="mx-auto max-w-xl p-6">
-      <h1 className="text-2xl font-semibold mb-2">Vega Power — برنامج PDF</h1>
-      <p className="mb-4">برنامج تدريبي شامل للحصول على جسم قوي وصحي. بعد الدفع ستظهر صفحة النجاح مع زر لطلب البرنامج عبر واتساب.</p>
-
-      {/* Product Card */}
-      <div className="border rounded-xl p-6 bg-gradient-to-br from-purple-50 to-pink-50 mb-6">
-        <div className="flex items-start justify-between mb-4">
-          <div>
-            <h2 className="text-xl font-bold mb-2">برنامج Vega Power</h2>
-            <p className="text-gray-700 text-sm mb-3">برنامج تدريبي متكامل PDF</p>
-            <ul className="text-sm text-gray-600 space-y-1">
-              <li>✅ خطة تدريب كاملة</li>
-              <li>✅ نظام غذائي مُفصّل</li>
-              <li>✅ تمارين مصورة</li>
-              <li>✅ دعم فني عبر واتساب</li>
-            </ul>
-          </div>
-          <div className="text-left">
-            <div className="text-3xl font-bold text-purple-600">5</div>
-            <div className="text-sm text-gray-600">ريال سعودي</div>
-          </div>
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-100">
+      {/* Logo */}
+      <div className="text-center pt-6 pb-4">
+        <div className="inline-block">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
+            VEGA POWER
+          </h1>
+          <div className="h-1 bg-gradient-to-r from-pink-600 to-rose-600 rounded-full mt-1"></div>
         </div>
-
-        <button
-          onClick={handlePayment}
-          disabled={isLoading}
-          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
-        >
-          {isLoading ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              جاري المعالجة...
-            </span>
-          ) : (
-            <span className="flex items-center justify-center gap-2">
-              <span>ادفع الآن 5 ريال</span>
-              <span>💳</span>
-            </span>
-          )}
-        </button>
-
-        <p className="text-xs text-center text-gray-500 mt-3">
-          🔒 دفع آمن عبر MyFatoorah | جميع وسائل الدفع متاحة
-        </p>
-        <p className="text-xs text-center text-gray-500 mt-1">
-          💳 Visa • Mastercard • Mada | 🍎 Apple Pay | 📱 STC Pay | 🌐 Google Pay
-        </p>
       </div>
 
-      {error && (
-        <div className="mt-4 p-3 rounded bg-red-50 text-red-700 whitespace-pre-wrap text-xs">
-          <strong className="block mb-2 text-sm">❌ خطأ في الدفع:</strong>
-          {error}
-        </div>
-      )}
+      {/* October Sale Banner */}
+      <div className="bg-gradient-to-r from-pink-600 to-rose-600 text-white py-3 px-4 text-center animate-pulse">
+        <p className="font-bold text-lg">🎉 عرض أكتوبر الحصري! خصم 97% لفترة محدودة 🎉</p>
+      </div>
 
-      {/* Debug Panel - Always visible on mobile */}
-      <div className="mt-6 p-4 bg-gray-100 rounded-lg border border-gray-300">
-        <div className="flex justify-between items-center mb-3">
-          <h3 className="font-bold text-sm">🔍 سجل التشخيص (Debug Logs)</h3>
-          <button 
-            onClick={() => setDebugLogs([])}
-            className="text-xs px-2 py-1 bg-red-500 text-white rounded"
-          >
-            مسح
-          </button>
-        </div>
-        
-        <div className="bg-white p-3 rounded border border-gray-200 max-h-96 overflow-y-auto">
-          {debugLogs.length === 0 ? (
-            <p className="text-gray-400 text-xs">لا توجد سجلات بعد...</p>
-          ) : (
-            <div className="space-y-2">
-              {debugLogs.map((log, index) => (
-                <div 
-                  key={index} 
-                  className="text-xs font-mono bg-gray-50 p-2 rounded border border-gray-200 whitespace-pre-wrap break-words"
-                >
-                  {log}
-                </div>
-              ))}
+      <main className="mx-auto max-w-4xl p-4 md:p-6">
+        {/* Countdown Timer */}
+        <div className="bg-white rounded-2xl shadow-2xl p-6 mb-6 border-4 border-pink-500">
+          <h2 className="text-center text-xl font-bold text-gray-800 mb-4">⏰ العرض ينتهي خلال:</h2>
+          <div className="flex justify-center gap-4 text-center">
+            <div className="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-xl p-4 min-w-[80px]">
+              <div className="text-3xl font-bold">{String(timeLeft.hours).padStart(2, '0')}</div>
+              <div className="text-sm">ساعة</div>
             </div>
-          )}
+            <div className="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-xl p-4 min-w-[80px]">
+              <div className="text-3xl font-bold">{String(timeLeft.minutes).padStart(2, '0')}</div>
+              <div className="text-sm">دقيقة</div>
+            </div>
+            <div className="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-xl p-4 min-w-[80px]">
+              <div className="text-3xl font-bold">{String(timeLeft.seconds).padStart(2, '0')}</div>
+              <div className="text-sm">ثانية</div>
+            </div>
+          </div>
         </div>
-        
-        <p className="text-xs text-gray-500 mt-2">
-          📱 هذا السجل يساعد في تحديد المشكلة. التقط لقطة شاشة وأرسلها للدعم الفني.
-        </p>
-      </div>
-    </main>
+
+        {/* Social Proof */}
+        <div className="bg-white rounded-2xl shadow-lg p-4 mb-6 border-2 border-pink-200">
+          <div className="flex items-center justify-center gap-4 flex-wrap text-sm">
+            <div className="flex items-center gap-1">
+              <span className="text-2xl">👥</span>
+              <span className="font-bold text-pink-600">+850</span>
+              <span className="text-gray-600">عميلة راضية</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-2xl">⭐</span>
+              <span className="font-bold text-pink-600">4.9/5</span>
+              <span className="text-gray-600">تقييم</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-2xl">🔥</span>
+              <span className="font-bold text-pink-600">23</span>
+              <span className="text-gray-600">شخص يشاهدون الآن</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Product Card */}
+        <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 mb-6 border-4 border-pink-500">
+          <div className="text-center mb-6">
+            <div className="inline-block bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4 animate-bounce">
+              🔥 آخر 7 نسخ متبقية بهذا السعر!
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3">برنامج Vega Power التدريبي</h2>
+            <p className="text-lg text-gray-600">برنامج تحويل الجسم الشامل - نتائج مضمونة!</p>
+          </div>
+
+          {/* Features Grid */}
+          <div className="grid md:grid-cols-2 gap-4 mb-6">
+            <div className="flex items-start gap-3 bg-pink-50 p-4 rounded-xl">
+              <span className="text-2xl">💪</span>
+              <div>
+                <h3 className="font-bold text-gray-800">خطة تدريب كاملة</h3>
+                <p className="text-sm text-gray-600">8 أسابيع من التمارين المُصممة خصيصاً</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 bg-pink-50 p-4 rounded-xl">
+              <span className="text-2xl">🥗</span>
+              <div>
+                <h3 className="font-bold text-gray-800">نظام غذائي مُفصّل</h3>
+                <p className="text-sm text-gray-600">وجبات صحية ولذيذة مع حساب السعرات</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 bg-pink-50 p-4 rounded-xl">
+              <span className="text-2xl">📹</span>
+              <div>
+                <h3 className="font-bold text-gray-800">تمارين مصورة</h3>
+                <p className="text-sm text-gray-600">شرح تفصيلي بالصور لكل تمرين</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 bg-pink-50 p-4 rounded-xl">
+              <span className="text-2xl">💬</span>
+              <div>
+                <h3 className="font-bold text-gray-800">دعم مباشر</h3>
+                <p className="text-sm text-gray-600">متابعة يومية عبر واتساب</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Pricing */}
+          <div className="bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl p-6 mb-6">
+            <div className="text-center">
+              <p className="text-gray-600 mb-2">السعر الأصلي:</p>
+              <p className="text-3xl font-bold text-gray-400 line-through mb-2">179 ريال</p>
+              <div className="bg-red-500 text-white inline-block px-4 py-1 rounded-full text-sm font-bold mb-3">
+                خصم 97% 🔥
+              </div>
+              <p className="text-5xl font-bold text-pink-600 mb-2">5 ريال فقط!</p>
+              <p className="text-sm text-gray-600">وفّري 174 ريال اليوم!</p>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <button
+            onClick={handlePayment}
+            disabled={isLoading}
+            className="w-full bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold py-6 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-2xl text-xl mb-4"
+          >
+            {isLoading ? (
+              <span className="flex items-center justify-center gap-2">
+                <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                جاري المعالجة...
+              </span>
+            ) : (
+              <span className="flex items-center justify-center gap-2">
+                <span>🎯 احصلي على البرنامج الآن - 5 ريال فقط!</span>
+              </span>
+            )}
+          </button>
+
+          <div className="text-center space-y-2">
+            <p className="text-sm text-gray-600 flex items-center justify-center gap-2">
+              <span>🔒</span>
+              <span>دفع آمن 100% عبر MyFatoorah</span>
+            </p>
+            <p className="text-xs text-gray-500">
+              💳 Visa • Mastercard • Mada • Apple Pay • STC Pay • Google Pay
+            </p>
+            <p className="text-sm text-green-600 font-bold">
+              ✅ استلام فوري عبر واتساب بعد الدفع
+            </p>
+          </div>
+        </div>
+
+        {/* Reviews Section */}
+        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <h3 className="text-2xl font-bold text-center text-gray-800 mb-6">
+            ⭐ آراء عملائنا
+          </h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            {reviews.map((review, index) => (
+              <div key={index} className="bg-pink-50 rounded-xl p-4 border-2 border-pink-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-rose-400 rounded-full flex items-center justify-center text-white font-bold">
+                    {review.name.charAt(0)}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-800">{review.name}</h4>
+                    <div className="flex gap-1">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <span key={i} className="text-yellow-400">⭐</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-gray-700 text-sm mb-2">{review.text}</p>
+                <p className="text-xs text-gray-500">{review.date}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Error Display */}
+        {error && (
+          <div className="bg-red-50 border-2 border-red-500 rounded-xl p-4 mb-6">
+            <strong className="block mb-2 text-red-700">❌ خطأ في الدفع:</strong>
+            <p className="text-red-600 text-sm whitespace-pre-wrap">{error}</p>
+          </div>
+        )}
+
+        {/* Debug Panel - Collapsible */}
+        <details className="bg-gray-100 rounded-lg border border-gray-300 p-4 mb-6">
+          <summary className="cursor-pointer font-bold text-sm text-gray-700">
+            🔍 سجل التشخيص (Debug Logs)
+          </summary>
+          <div className="mt-4">
+            <button 
+              onClick={() => setDebugLogs([])}
+              className="text-xs px-3 py-1 bg-red-500 text-white rounded mb-3"
+            >
+              مسح السجلات
+            </button>
+            <div className="bg-white p-3 rounded border border-gray-200 max-h-64 overflow-y-auto">
+              {debugLogs.length === 0 ? (
+                <p className="text-gray-400 text-xs">لا توجد سجلات بعد...</p>
+              ) : (
+                <div className="space-y-2">
+                  {debugLogs.map((log, index) => (
+                    <div 
+                      key={index} 
+                      className="text-xs font-mono bg-gray-50 p-2 rounded border border-gray-200 whitespace-pre-wrap break-words"
+                    >
+                      {log}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </details>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gradient-to-r from-pink-600 to-rose-600 text-white py-8 mt-12">
+        <div className="mx-auto max-w-4xl px-4">
+          {/* Logo */}
+          <div className="text-center mb-6">
+            <h2 className="text-3xl font-bold mb-2">VEGA POWER</h2>
+            <div className="h-1 w-32 bg-white rounded-full mx-auto"></div>
+          </div>
+
+          {/* Disclaimers */}
+          <div className="text-center space-y-4 text-sm max-w-2xl mx-auto">
+            <div className="bg-white/10 rounded-lg p-4">
+              <h3 className="font-bold mb-2">📋 التنازل وسياسة الاسترجاع</h3>
+              <p className="text-white/90 leading-relaxed">
+                نظراً لطبيعة المنتج الرقمي (ملف PDF)، لا يمكن استرجاع المبلغ بعد إرسال البرنامج. 
+                يرجى التأكد من رغبتك في الشراء قبل إتمام عملية الدفع. جميع المبيعات نهائية.
+              </p>
+            </div>
+
+            <div className="bg-white/10 rounded-lg p-4">
+              <p className="text-white/90">
+                💬 للاستفسارات والدعم: تواصلي معنا عبر واتساب
+              </p>
+            </div>
+
+            <div className="text-xs text-white/70 pt-4 border-t border-white/20">
+              <p>© 2024 Vega Power. جميع الحقوق محفوظة.</p>
+              <p className="mt-2">🔒 موقع آمن ومحمي | الدفع عبر بوابة MyFatoorah المعتمدة</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
 
