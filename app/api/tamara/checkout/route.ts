@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 
-export async function POST() {
+export async function POST(req: Request) {
   try {
+    // Get customer data from request body
+    const body = await req.json();
+    const { customerName = "Guest Customer", customerPhone = "512345678", customerEmail = "order@vegapower.sa" } = body;
+    
     const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
     // Production URL by default
     const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
@@ -96,26 +100,26 @@ export async function POST() {
         }
       ],
       consumer: {
-        first_name: "Guest",
-        last_name: "Customer",
-        phone_number: "512345678", // Minimal placeholder - customer will provide real info
-        email: "order@vegapower.sa"
+        first_name: customerName.split(' ')[0] || "Customer",
+        last_name: customerName.split(' ').slice(1).join(' ') || "User",
+        phone_number: customerPhone,
+        email: customerEmail
       },
       billing_address: {
-        first_name: "Guest",
-        last_name: "Customer",
+        first_name: customerName.split(' ')[0] || "Customer",
+        last_name: customerName.split(' ').slice(1).join(' ') || "User",
         line1: "To be provided",
         city: "Riyadh",
         country_code: "SA",
-        phone_number: "512345678"
+        phone_number: customerPhone
       },
       shipping_address: {
-        first_name: "Guest",
-        last_name: "Customer",
+        first_name: customerName.split(' ')[0] || "Customer",
+        last_name: customerName.split(' ').slice(1).join(' ') || "User",
         line1: "To be provided",
         city: "Riyadh",
         country_code: "SA",
-        phone_number: "512345678"
+        phone_number: customerPhone
       },
       merchant_url: {
         success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,

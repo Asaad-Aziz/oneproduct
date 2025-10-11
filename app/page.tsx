@@ -18,6 +18,11 @@ export default function Page() {
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
   const [tamaraWidgetLoaded, setTamaraWidgetLoaded] = useState(false);
   
+  // Customer information for Tabby and Tamara
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
+  
   // Tamara requires minimum 100 SAR, Tabby has no minimum
   const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
   const TAMARA_MIN_AMOUNT = 100;
@@ -147,6 +152,23 @@ export default function Page() {
   // Handle payment button click
   const handlePayment = async (method: 'myfatoorah' | 'tamara' | 'tabby') => {
     setError(null);
+    
+    // Validate customer info for Tabby and Tamara
+    if (method === 'tamara' || method === 'tabby') {
+      if (!customerName.trim()) {
+        setError("يرجى إدخال الاسم الكامل");
+        return;
+      }
+      if (!customerPhone.trim() || customerPhone.length < 9) {
+        setError("يرجى إدخال رقم جوال صحيح (9 أرقام)");
+        return;
+      }
+      if (!customerEmail.trim() || !customerEmail.includes('@')) {
+        setError("يرجى إدخال بريد إلكتروني صحيح");
+        return;
+      }
+    }
+    
     setIsLoading(true);
     const methodName = method === 'tamara' ? 'Tamara' : method === 'tabby' ? 'Tabby' : 'MyFatoorah';
     addDebugLog(`💳 بدء عملية الدفع عبر ${methodName}...`);
@@ -157,9 +179,17 @@ export default function Page() {
                           '/api/mf/create-invoice';
       addDebugLog(`🔄 استدعاء ${apiEndpoint}...`);
       
+      // Prepare request body with customer data for Tabby/Tamara
+      const requestBody = (method === 'tamara' || method === 'tabby') ? {
+        customerName: customerName.trim(),
+        customerPhone: customerPhone.trim(),
+        customerEmail: customerEmail.trim(),
+      } : {};
+      
       const r = await fetch(apiEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
       });
 
       const data = await r.json();
@@ -335,6 +365,73 @@ export default function Page() {
               <p className="text-5xl font-bold text-pink-600 mb-2">110 ريال فقط!</p>
               <p className="text-sm text-gray-600">وفّري 69 ريال اليوم!</p>
             </div>
+          </div>
+
+          {/* Customer Information Form */}
+          <div className="bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 mb-4 border-2 border-pink-200">
+            <h3 className="text-lg font-bold text-gray-800 mb-4 text-center">
+              📝 معلومات العميل (مطلوبة لـ Tamara و Tabby)
+            </h3>
+            <div className="space-y-4">
+              {/* Name Field */}
+              <div>
+                <label htmlFor="customerName" className="block text-sm font-semibold text-gray-700 mb-2">
+                  الاسم الكامل <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customerName"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="أدخل اسمك الكامل"
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-pink-500 focus:outline-none text-right"
+                  dir="rtl"
+                />
+              </div>
+
+              {/* Phone Field */}
+              <div>
+                <label htmlFor="customerPhone" className="block text-sm font-semibold text-gray-700 mb-2">
+                  رقم الجوال <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, ''))}
+                    placeholder="5xxxxxxxx"
+                    maxLength={9}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-pink-500 focus:outline-none text-right"
+                    dir="ltr"
+                  />
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                    🇸🇦 +966
+                  </span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1 text-right">أدخل 9 أرقام فقط (بدون 966+)</p>
+              </div>
+
+              {/* Email Field */}
+              <div>
+                <label htmlFor="customerEmail" className="block text-sm font-semibold text-gray-700 mb-2">
+                  البريد الإلكتروني <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="customerEmail"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  placeholder="example@email.com"
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-pink-500 focus:outline-none text-left"
+                  dir="ltr"
+                />
+              </div>
+            </div>
+            
+            <p className="text-xs text-gray-500 mt-4 text-center">
+              ℹ️ هذه المعلومات مطلوبة للدفع عبر Tamara أو Tabby فقط
+            </p>
           </div>
 
           {/* Payment Options */}

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 
-export async function POST() {
+export async function POST(req: Request) {
   try {
+    // Get customer data from request body
+    const body = await req.json();
+    const { customerName = "Guest Customer", customerPhone = "512345678", customerEmail = "order@vegapower.sa" } = body;
+    
     const TABBY_API_KEY = process.env.TABBY_API_KEY;
     const TABBY_BASE_URL = process.env.TABBY_BASE_URL || "https://api.tabby.ai";
     const TABBY_MERCHANT_CODE = process.env.TABBY_MERCHANT_CODE;
@@ -32,8 +36,8 @@ export async function POST() {
         amount: PRICE.toString(),
         currency: "SAR",
         buyer: {
-          phone: "512345678",
-          email: "order@vegapower.sa",
+          phone: customerPhone,
+          email: customerEmail,
         },
       },
       merchant_code: TABBY_MERCHANT_CODE,
@@ -82,9 +86,9 @@ export async function POST() {
         currency: "SAR",
         description: "Vega Power Training Program",
         buyer: {
-          phone: "512345678",
-          email: "order@vegapower.sa",
-          name: "Guest Customer",
+          phone: customerPhone,
+          email: customerEmail,
+          name: customerName,
         },
         shipping_address: {
           city: "Riyadh",
