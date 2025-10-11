@@ -4,13 +4,20 @@ export async function POST(req: Request) {
   try {
     // Get customer data from request body
     const body = await req.json();
-    const { customerName = "Guest Customer", customerPhone = "512345678", customerEmail = "order@vegapower.sa" } = body;
+    const { 
+      customerName = "Guest Customer", 
+      customerPhone = "512345678", 
+      customerEmail = "order@vegapower.sa",
+      country = "SA",
+      currency = "SAR",
+      amount = 110
+    } = body;
     
     const TABBY_API_KEY = process.env.TABBY_API_KEY;
     const TABBY_BASE_URL = process.env.TABBY_BASE_URL || "https://api.tabby.ai";
     const TABBY_MERCHANT_CODE = process.env.TABBY_MERCHANT_CODE;
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
-    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
+    const PRICE = Number(amount);
     
     console.log("[Tabby] ===== ENVIRONMENT CHECK =====");
     console.log("[Tabby] PRODUCT_PRICE_SAR:", process.env.PRODUCT_PRICE_SAR);
@@ -34,7 +41,7 @@ export async function POST(req: Request) {
     const eligibilityPayload = {
       payment: {
         amount: PRICE.toString(),
-        currency: "SAR",
+        currency: currency,
         buyer: {
           phone: customerPhone,
           email: customerEmail,
@@ -83,7 +90,7 @@ export async function POST(req: Request) {
     const checkoutPayload = {
       payment: {
         amount: PRICE.toString(),
-        currency: "SAR",
+        currency: currency,
         description: "Vega Power Training Program",
         buyer: {
           phone: customerPhone,
@@ -91,7 +98,7 @@ export async function POST(req: Request) {
           name: customerName,
         },
         shipping_address: {
-          city: "Riyadh",
+          city: country === 'SA' ? "Riyadh" : country === 'KW' ? "Kuwait City" : country === 'AE' ? "Dubai" : "Doha",
           address: "To be provided",
           zip: "11564",
         },

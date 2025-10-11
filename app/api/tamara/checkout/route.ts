@@ -4,13 +4,20 @@ export async function POST(req: Request) {
   try {
     // Get customer data from request body
     const body = await req.json();
-    const { customerName = "Guest Customer", customerPhone = "512345678", customerEmail = "order@vegapower.sa" } = body;
+    const { 
+      customerName = "Guest Customer", 
+      customerPhone = "512345678", 
+      customerEmail = "order@vegapower.sa",
+      country = "SA",
+      currency = "SAR",
+      amount = 110
+    } = body;
     
     const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
     // Production URL by default
     const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
-    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
+    const PRICE = Number(amount);
     
     console.log("[Tamara] ===== ENVIRONMENT CHECK =====");
     console.log("[Tamara] PRODUCT_PRICE_SAR env var:", process.env.PRODUCT_PRICE_SAR);
@@ -60,19 +67,20 @@ export async function POST(req: Request) {
       order_number: orderRef,
       total_amount: {
         amount: PRICE,
-        currency: "SAR"
+        currency: currency
       },
       shipping_amount: {
         amount: 0,
-        currency: "SAR"
+        currency: currency
       },
       tax_amount: {
         amount: 0,
-        currency: "SAR"
+        currency: currency
       },
       description: "Vega Power Training Program",
-      country_code: "SA",
-      payment_type: "PAY_BY_LATER", // Single deferred payment
+      country_code: country,
+      payment_type: "PAY_BY_INSTALMENTS", // Changed to installments
+      instalments: 4,
       locale: "ar_SA",
       items: [
         {
@@ -83,19 +91,19 @@ export async function POST(req: Request) {
           quantity: 1,
           unit_price: {
             amount: PRICE,
-            currency: "SAR"
+            currency: currency
           },
           discount_amount: {
             amount: 0,
-            currency: "SAR"
+            currency: currency
           },
           tax_amount: {
             amount: 0,
-            currency: "SAR"
+            currency: currency
           },
           total_amount: {
             amount: PRICE,
-            currency: "SAR"
+            currency: currency
           }
         }
       ],
@@ -109,16 +117,16 @@ export async function POST(req: Request) {
         first_name: customerName.split(' ')[0] || "Customer",
         last_name: customerName.split(' ').slice(1).join(' ') || "User",
         line1: "To be provided",
-        city: "Riyadh",
-        country_code: "SA",
+        city: country === 'SA' ? "Riyadh" : country === 'KW' ? "Kuwait City" : country === 'AE' ? "Dubai" : "Doha",
+        country_code: country,
         phone_number: customerPhone
       },
       shipping_address: {
         first_name: customerName.split(' ')[0] || "Customer",
         last_name: customerName.split(' ').slice(1).join(' ') || "User",
         line1: "To be provided",
-        city: "Riyadh",
-        country_code: "SA",
+        city: country === 'SA' ? "Riyadh" : country === 'KW' ? "Kuwait City" : country === 'AE' ? "Dubai" : "Doha",
+        country_code: country,
         phone_number: customerPhone
       },
       merchant_url: {

@@ -22,10 +22,19 @@ export default function Page() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<'SA' | 'KW' | 'AE' | 'QA'>('SA');
   
-  // Tamara requires minimum 100 SAR, Tabby has no minimum
-  const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
-  const TAMARA_MIN_AMOUNT = 100;
+  // Country configurations
+  const countryConfig = {
+    SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', price: 110 },
+    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', price: 9 },
+    AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', price: 110 },
+    QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', price: 110 },
+  };
+  
+  const currentConfig = countryConfig[selectedCountry];
+  const PRODUCT_PRICE = currentConfig.price;
+  const TAMARA_MIN_AMOUNT = 100; // Will be in local currency
   // Tamara is now enabled with live production token
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
   // Tabby is available for all amounts
@@ -184,6 +193,9 @@ export default function Page() {
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim(),
         customerEmail: customerEmail.trim(),
+        country: selectedCountry,
+        currency: currentConfig.currency,
+        amount: PRODUCT_PRICE,
       } : {};
       
       const r = await fetch(apiEndpoint, {
@@ -358,12 +370,41 @@ export default function Page() {
           <div className="bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl p-6 mb-6">
             <div className="text-center">
               <p className="text-gray-600 mb-2">السعر الأصلي:</p>
-              <p className="text-3xl font-bold text-gray-400 line-through mb-2">179 ريال</p>
+              <p className="text-3xl font-bold text-gray-400 line-through mb-2">{Math.round(PRODUCT_PRICE / 0.61)} {currentConfig.symbol}</p>
               <div className="bg-red-500 text-white inline-block px-4 py-1 rounded-full text-sm font-bold mb-3">
                 خصم 39% 🔥
               </div>
-              <p className="text-5xl font-bold text-pink-600 mb-2">110 ريال فقط!</p>
-              <p className="text-sm text-gray-600">وفّري 69 ريال اليوم!</p>
+              <p className="text-5xl font-bold text-pink-600 mb-2">{PRODUCT_PRICE} {currentConfig.symbol} فقط!</p>
+              <p className="text-sm text-gray-600">وفّري {Math.round(PRODUCT_PRICE / 0.61) - PRODUCT_PRICE} {currentConfig.symbol} اليوم!</p>
+            </div>
+          </div>
+
+          {/* Country/Currency Selector */}
+          <div className="bg-white rounded-2xl shadow-lg p-6 mb-4 border-2 border-pink-300">
+            <h3 className="text-lg font-bold text-gray-800 mb-4 text-center">
+              🌍 اختر بلدك / Select Your Country
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {(Object.keys(countryConfig) as Array<keyof typeof countryConfig>).map((country) => (
+                <button
+                  key={country}
+                  onClick={() => setSelectedCountry(country)}
+                  className={`p-4 rounded-xl border-2 transition-all ${
+                    selectedCountry === country
+                      ? 'border-pink-500 bg-pink-50 shadow-lg scale-105'
+                      : 'border-gray-300 hover:border-pink-300 hover:bg-pink-50'
+                  }`}
+                >
+                  <div className="text-3xl mb-2">{countryConfig[country].flag}</div>
+                  <div className="font-bold text-sm text-gray-800">{countryConfig[country].name}</div>
+                  <div className="text-xs text-gray-600">{countryConfig[country].currency}</div>
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 text-center bg-gradient-to-r from-pink-100 to-rose-100 rounded-xl p-3">
+              <p className="text-sm font-semibold text-gray-700">
+                السعر: <span className="text-pink-600 text-lg">{PRODUCT_PRICE} {currentConfig.symbol}</span>
+              </p>
             </div>
           </div>
 
@@ -406,10 +447,10 @@ export default function Page() {
                     dir="ltr"
                   />
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
-                    🇸🇦 +966
+                    {currentConfig.flag} {currentConfig.code}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1 text-right">أدخل 9 أرقام فقط (بدون 966+)</p>
+                <p className="text-xs text-gray-500 mt-1 text-right">أدخل 9 أرقام فقط (بدون {currentConfig.code})</p>
               </div>
 
               {/* Email Field */}
@@ -450,7 +491,7 @@ export default function Page() {
                   <div className="flex items-center justify-between gap-3 py-3">
                     <div className="flex-1 text-right">
                       <div className="text-lg font-bold text-gray-800">
-                        ادفع SAR {Math.round(PRODUCT_PRICE / 4)} شهرياً أو على 4 دفعات
+                        ادفع {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol} شهرياً أو على 4 دفعات
                       </div>
                       <div className="text-sm text-gray-600">
                         دفعات شهرية. متوافقة مع الشريعة الإسلامية.
@@ -501,7 +542,7 @@ export default function Page() {
                   <div className="flex items-center justify-between gap-3 py-3">
                     <div className="flex-1 text-right">
                       <div className="text-lg font-bold text-gray-800">
-                        قسّمها على 4 دفعات بقيمة {Math.round(PRODUCT_PRICE / 4)} ر.س
+                        قسّمها على 4 دفعات بقيمة {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol}
                       </div>
                       <div className="text-sm text-gray-600">
                         بدون فوائد أو رسوم مخفية. موافق للشريعة.
@@ -547,7 +588,7 @@ export default function Page() {
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
-                  <span>💳 {isTamaraAvailable ? 'ادفعي الآن' : 'ادفعي الآن'} - {PRODUCT_PRICE} ريال فقط!</span>
+                  <span>💳 ادفعي الآن - {PRODUCT_PRICE} {currentConfig.symbol} فقط!</span>
                 </span>
               )}
             </button>
