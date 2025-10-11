@@ -76,10 +76,10 @@ export async function POST() {
         }
       ],
       consumer: {
-        first_name: "Vega",
-        last_name: "Customer",
-        phone_number: "500000000", // Placeholder
-        email: "customer@example.com" // Placeholder
+        first_name: "Customer",
+        last_name: "Test",
+        phone_number: "+966500000000", // Saudi format with country code
+        email: "customer@vegapower.sa" // More realistic email
       },
       merchant_url: {
         success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,
@@ -88,16 +88,25 @@ export async function POST() {
         notification: `${PUBLIC_URL}/api/tamara/webhook`
       },
       shipping_address: {
-        first_name: "Vega",
-        last_name: "Customer",
-        line1: "Digital Delivery",
+        first_name: "Customer",
+        last_name: "Test",
+        line1: "King Fahd Road",
         city: "Riyadh",
-        country_code: "SA"
+        country_code: "SA",
+        phone_number: "+966500000000"
       },
       platform: "Web"
     };
 
+    console.log("[Tamara] ===== REQUEST DETAILS =====");
+    console.log("[Tamara] Endpoint:", `${TAMARA_BASE_URL}/checkout`);
+    console.log("[Tamara] Method: POST");
+    console.log("[Tamara] Headers:", {
+      Authorization: `Bearer ${TAMARA_API_TOKEN.substring(0, 20)}...`,
+      "Content-Type": "application/json"
+    });
     console.log("[Tamara] Checkout payload:", JSON.stringify(payload, null, 2));
+    console.log("[Tamara] ===============================");
 
     const response = await fetch(`${TAMARA_BASE_URL}/checkout`, {
       method: "POST",
