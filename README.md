@@ -12,10 +12,10 @@
 - `MF_TOKEN` = `<YOUR LIVE BEARER TOKEN>`
 
 ### Tamara (Buy Now, Pay Later)
-- `TAMARA_API_TOKEN` = `<YOUR PRODUCTION TAMARA API TOKEN>` (get from https://dashboard.tamara.co)
+- `TAMARA_API_TOKEN` = `eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhY2NvdW50SWQiOiI0YWE0M2FhNC04MWY1LTQyMzItYTJjMC0wY2UyZjczMjlkYzgiLCJ0eXBlIjoibWVyY2hhbnQiLCJzYWx0IjoiMWIwZTk2Y2YtMmU3YS00NWQyLWJhOWYtZTc5ZTRhMzRkNjQ0Iiwicm9sZXMiOlsiUk9MRV9NRVJDSEFOVCJdLCJpc010bHMiOmZhbHNlLCJpYXQiOjE3NjAxOTcwMjksImlzcyI6IlRhbWFyYSBQUCJ9.xes1e0siCIXY6JPt6R4jRf0vTeCQwRaXVh2QOIe1DHyKV6KXixOmIbdyvFJlmGVKsG18ccADx17SrCx8KgiSiMnNyL4pOadmKX_qtq_9P5tC73rrAeN_cSHVlzRJTgwOWlytWMvBzdlSin6frCWci_v3WkRXkT30xp7f5kBBCi2ZMFHVlxcdBPi6vrczNjxTedMkX4GAiiPGPjZa7fNagXXdECXfmNmC5kSAAEqOhwBXY0h1K8dTuWYkBQG1k9jHULPZFUMyuarE6agXXucvDBC6I9pF48i8fKQJAvtD-0tQEtcX9XwrRbWCBtVBKFOjPl1plDb_zbUOnwZ7kW8U5A` (LIVE production token)
 - `TAMARA_BASE_URL` = `https://api.tamara.co` (production - default)
-- `TAMARA_NOTIFICATION_TOKEN` = `<YOUR TAMARA NOTIFICATION TOKEN>`
-- `TAMARA_PUBLIC_KEY` = `<YOUR TAMARA PUBLIC KEY>`
+- `TAMARA_NOTIFICATION_TOKEN` = `c6b28ed3-84f5-4cab-9999-4fa8129103d1`
+- `TAMARA_PUBLIC_KEY` = `2ed370b2-a630-4f0e-93a5-69a0ff82c32d`
 
 **Notes:** 
 - Tamara requires a minimum order amount of **100 SAR** for installment payments. The Tamara button will automatically hide if the product price is below this threshold.
