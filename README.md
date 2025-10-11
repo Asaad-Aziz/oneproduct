@@ -6,8 +6,18 @@
 - Includes a **webhook stub** `/api/mf/webhook` for future reconciliation.
 
 ## Env Vars (set locally and in Netlify)
+
+### MyFatoorah
 - `MF_BASE` = `https://api-sa.myfatoorah.com` (Saudi Arabia live API)
 - `MF_TOKEN` = `<YOUR LIVE BEARER TOKEN>`
+
+### Tamara (Buy Now, Pay Later)
+- `TAMARA_API_TOKEN` = `<YOUR TAMARA API TOKEN>`
+- `TAMARA_BASE_URL` = `https://api.tamara.co` (production)
+- `TAMARA_NOTIFICATION_TOKEN` = `<YOUR TAMARA NOTIFICATION TOKEN>`
+- `TAMARA_PUBLIC_KEY` = `<YOUR TAMARA PUBLIC KEY>`
+
+### General
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
 - `PRODUCT_PRICE_SAR` = `5`
 

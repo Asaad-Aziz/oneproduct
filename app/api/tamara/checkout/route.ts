@@ -1,0 +1,117 @@
+import { NextResponse } from "next/server";
+
+export async function POST() {
+  try {
+    const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
+    const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
+    const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
+    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "5");
+
+    if (!TAMARA_API_TOKEN) {
+      console.error("[Tamara] API token not set");
+      return NextResponse.json({ error: "Tamara configuration error" }, { status: 500 });
+    }
+
+    console.log("[Tamara] Creating checkout session with amount:", PRICE, "SAR");
+
+    // Generate unique order reference
+    const orderRef = `VP-${Date.now()}`;
+
+    // Create Tamara checkout session
+    const payload = {
+      order_reference_id: orderRef,
+      order_number: orderRef,
+      total_amount: {
+        amount: PRICE,
+        currency: "SAR"
+      },
+      description: "Vega Power Training Program",
+      country_code: "SA",
+      payment_type: "PAY_BY_INSTALMENTS", // or "PAY_BY_LATER" for single payment
+      locale: "ar_SA",
+      items: [
+        {
+          reference_id: "VEGA-PROGRAM-001",
+          type: "Digital",
+          name: "برنامج Vega Power التدريبي",
+          sku: "VEGA-001",
+          quantity: 1,
+          total_amount: {
+            amount: PRICE,
+            currency: "SAR"
+          }
+        }
+      ],
+      consumer: {
+        first_name: "Vega",
+        last_name: "Customer",
+        phone_number: "500000000", // Placeholder
+        email: "customer@example.com" // Placeholder
+      },
+      merchant_url: {
+        success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,
+        failure: `${PUBLIC_URL}/success?error=1&payment=tamara`,
+        cancel: `${PUBLIC_URL}?canceled=1`,
+        notification: `${PUBLIC_URL}/api/tamara/webhook`
+      },
+      shipping_address: {
+        first_name: "Vega",
+        last_name: "Customer",
+        line1: "Digital Delivery",
+        city: "Riyadh",
+        country_code: "SA"
+      },
+      platform: "Web"
+    };
+
+    console.log("[Tamara] Checkout payload:", JSON.stringify(payload, null, 2));
+
+    const response = await fetch(`${TAMARA_BASE_URL}/checkout`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${TAMARA_API_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const responseText = await response.text();
+    console.log("[Tamara] Response status:", response.status);
+    console.log("[Tamara] Response body:", responseText.substring(0, 500));
+
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch (e) {
+      console.error("[Tamara] Failed to parse response as JSON");
+      return NextResponse.json({
+        error: "Invalid response from Tamara",
+        details: responseText.substring(0, 200),
+      }, { status: 500 });
+    }
+
+    if (!response.ok) {
+      console.error("[Tamara] Checkout error:", data);
+      return NextResponse.json({
+        error: "Tamara checkout error",
+        details: data?.message || data?.errors || "Unknown error",
+      }, { status: 500 });
+    }
+
+    console.log("[Tamara] Success! Order ID:", data.order_id);
+    console.log("[Tamara] Checkout URL:", data.checkout_url);
+
+    return NextResponse.json({
+      paymentUrl: data.checkout_url,
+      orderId: data.order_id,
+      orderRef: orderRef,
+    });
+  } catch (error: any) {
+    console.error("[Tamara] Exception:", error);
+    return NextResponse.json({
+      error: "Failed to create Tamara checkout",
+      details: error.message,
+    }, { status: 500 });
+  }
+}
+
