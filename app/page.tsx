@@ -13,7 +13,8 @@ export default function Page() {
   // Tamara requires minimum 100 SAR
   const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
   const TAMARA_MIN_AMOUNT = 100;
-  const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
+  // Temporarily disable Tamara until production account is approved
+  const isTamaraAvailable = false; // Change to: PRODUCT_PRICE >= TAMARA_MIN_AMOUNT when Tamara is ready
 
   // Helper function to add debug log
   const addDebugLog = (message: string, data?: any) => {
