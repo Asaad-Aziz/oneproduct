@@ -26,15 +26,29 @@
 - Get your API tokens from Tamara Merchant Dashboard: https://dashboard.tamara.co
 
 ### Tabby (Split in 4 Payments)
-- `TABBY_API_KEY` = `<YOUR TABBY API KEY>` (Get from Tabby Merchant Dashboard)
-- `TABBY_BASE_URL` = `https://api.tabby.ai` (production - default, use `https://api.tabby.dev` for sandbox)
-- `TABBY_MERCHANT_CODE` = `<YOUR MERCHANT CODE>` (Get from Tabby Merchant Dashboard)
+
+**Saudi Arabia (Production - Currently Active):**
+- `TABBY_API_KEY` = `sk_5c33b116-91d9-488a-ad30-5c838853f68b`
+- `TABBY_PUBLIC_KEY` = `pk_4bdc923d-5c37-4501-bf43-b4e43378bc62`
+- `TABBY_BASE_URL` = `https://api.tabby.ai` (production)
+- `TABBY_MERCHANT_CODE` = `default`
+
+**UAE (Test Credentials - for reference):**
+- `TABBY_API_KEY` = `sk_test_0190589c-b195-a2cb-257b-432e1d918890`
+- `TABBY_PUBLIC_KEY` = `pk_test_0190589c-b195-a2cb-257b-432d447bd4d1`
+- `TABBY_MERCHANT_CODE` = `oii`
+
+**Kuwait (Test Credentials - for reference):**
+- `TABBY_API_KEY` = `sk_test_01904486-a42b-789f-08fe-02734c1a2789`
+- `TABBY_PUBLIC_KEY` = `pk_test_01904486-a42b-789f-08fe-02727557b81c`
+- `TABBY_MERCHANT_CODE` = `lll`
 
 **Notes:** 
 - Tabby allows customers to split payments into 4 equal installments with no additional fees or interest.
 - No minimum order amount required (unlike Tamara).
 - Integration includes eligibility check before showing payment option.
-- Configured for **production environment** by default.
+- Currently configured for **Saudi Arabia production environment**.
+- The API key used in backend is the secret key (sk_...), public key (pk_...) is for frontend widgets if needed.
 - Get your credentials from Tabby Merchant Dashboard: https://dashboard.tabby.ai
 
 ### General
