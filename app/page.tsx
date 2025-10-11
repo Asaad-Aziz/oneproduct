@@ -61,26 +61,48 @@ export default function Page() {
   // Initialize Tamara Widget when loaded
   useEffect(() => {
     if (tamaraWidgetLoaded && window.TamaraWidgetV2 && isTamaraAvailable) {
+      console.log('[Tamara Widget] Initializing with config:', {
+        lang: 'ar',
+        country: 'SA',
+        publicKey: TAMARA_PUBLIC_KEY.substring(0, 20) + '...',
+        amount: PRODUCT_PRICE
+      });
+      
       try {
+        // Initialize widget
         window.TamaraWidgetV2.init({
           lang: 'ar',
           country: 'SA',
           publicKey: TAMARA_PUBLIC_KEY,
         });
         
-        window.TamaraWidgetV2.render({
-          type: 'checkout-summary',
-          amount: PRODUCT_PRICE,
-          currency: 'SAR',
-          containerSelector: '#tamara-checkout-widget',
-          widgetType: 'single-checkout',
-          size: 'full',
-        });
+        console.log('[Tamara Widget] Init successful, rendering...');
         
-        console.log('[Tamara Widget] Rendered successfully');
+        // Render widget with a slight delay to ensure DOM is ready
+        setTimeout(() => {
+          try {
+            window.TamaraWidgetV2.render({
+              type: 'summary',
+              amount: PRODUCT_PRICE,
+              currency: 'SAR',
+              containerSelector: '#tamara-checkout-widget',
+              widgetType: 'single-checkout',
+            });
+            console.log('[Tamara Widget] Render successful');
+          } catch (renderError) {
+            console.error('[Tamara Widget] Render error:', renderError);
+          }
+        }, 100);
+        
       } catch (error) {
-        console.error('[Tamara Widget] Failed to initialize:', error);
+        console.error('[Tamara Widget] Init error:', error);
       }
+    } else {
+      console.log('[Tamara Widget] Waiting...', {
+        scriptLoaded: tamaraWidgetLoaded,
+        widgetAvailable: !!window.TamaraWidgetV2,
+        priceOk: isTamaraAvailable
+      });
     }
   }, [tamaraWidgetLoaded, isTamaraAvailable, PRODUCT_PRICE]);
 
@@ -316,17 +338,31 @@ export default function Page() {
                 <div 
                   id="tamara-checkout-widget"
                   onClick={() => handlePayment('tamara')}
-                  className="cursor-pointer transition-all transform hover:scale-102 rounded-2xl overflow-hidden"
-                  style={{ minHeight: '80px' }}
+                  className="w-full cursor-pointer transition-all transform hover:scale-102 rounded-2xl overflow-hidden bg-white border-2 border-gray-200 p-4"
+                  style={{ minHeight: '100px' }}
                 >
-                  {!tamaraWidgetLoaded && (
-                    <div className="w-full bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl py-6 px-6 text-center">
-                      <div className="animate-pulse">
-                        <div className="h-4 bg-green-200 rounded w-3/4 mx-auto mb-2"></div>
-                        <div className="h-3 bg-green-100 rounded w-1/2 mx-auto"></div>
+                  {/* Fallback if widget doesn't load */}
+                  <div className="flex items-center justify-center gap-3 py-4">
+                    <div className="flex-shrink-0">
+                      <svg className="w-12 h-12" viewBox="0 0 120 40" fill="none">
+                        <text x="10" y="25" fontSize="20" fontWeight="bold" fill="url(#tamaraGradient)">tamara</text>
+                        <defs>
+                          <linearGradient id="tamaraGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style={{ stopColor: '#39b54a', stopOpacity: 1 }} />
+                            <stop offset="100%" style={{ stopColor: '#34a853', stopOpacity: 1 }} />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                    <div className="flex-1 text-right">
+                      <div className="text-lg font-bold text-gray-800">
+                        ادفع SAR {Math.round(PRODUCT_PRICE / 4)}/شهرياً أو على 4 دفعات
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        دفعات شهرية. متوافقة مع الشريعة الإسلامية.
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
 
                 <div className="relative">
