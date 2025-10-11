@@ -1,9 +1,12 @@
-# Vega Power — Single Program Checkout (MyFatoorah Embedded + WhatsApp button)
+# Vega Power — Single Program Checkout (Multi-Gateway Payment + WhatsApp button)
 
 ## What this does
-- One-page product with **MyFatoorah Embedded Payment**.
+- One-page product with **multiple payment options**: MyFatoorah, Tamara, and Tabby.
+- **MyFatoorah**: Direct card payments (Visa, Mastercard, Mada, Apple Pay, STC Pay, etc.)
+- **Tamara**: Buy now, pay later with installments (requires 100 SAR minimum)
+- **Tabby**: Split payment into 4 equal installments (no minimum)
 - On success, shows a **WhatsApp button** that opens a chat with prefilled "ارسل_لي_البرنامج رقم الطلب: ...".
-- Includes a **webhook stub** `/api/mf/webhook` for future reconciliation.
+- Includes **webhook handlers** for all payment gateways for payment status verification and order fulfillment.
 
 ## Env Vars (set locally and in Netlify)
 
@@ -21,6 +24,18 @@
 - Tamara requires a minimum order amount of **100 SAR** for installment payments. The Tamara button will automatically hide if the product price is below this threshold.
 - Configured for **production environment** by default.
 - Get your API tokens from Tamara Merchant Dashboard: https://dashboard.tamara.co
+
+### Tabby (Split in 4 Payments)
+- `TABBY_API_KEY` = `<YOUR TABBY API KEY>` (Get from Tabby Merchant Dashboard)
+- `TABBY_BASE_URL` = `https://api.tabby.ai` (production - default, use `https://api.tabby.dev` for sandbox)
+- `TABBY_MERCHANT_CODE` = `<YOUR MERCHANT CODE>` (Get from Tabby Merchant Dashboard)
+
+**Notes:** 
+- Tabby allows customers to split payments into 4 equal installments with no additional fees or interest.
+- No minimum order amount required (unlike Tamara).
+- Integration includes eligibility check before showing payment option.
+- Configured for **production environment** by default.
+- Get your credentials from Tabby Merchant Dashboard: https://dashboard.tabby.ai
 
 ### General
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
@@ -44,6 +59,13 @@ npm run dev
 4. Add Env Vars in **Site settings → Environment**:
    - `MF_BASE`
    - `MF_TOKEN`
+   - `TAMARA_API_TOKEN`
+   - `TAMARA_BASE_URL`
+   - `TAMARA_NOTIFICATION_TOKEN`
+   - `TAMARA_PUBLIC_KEY`
+   - `TABBY_API_KEY`
+   - `TABBY_BASE_URL`
+   - `TABBY_MERCHANT_CODE`
    - `PUBLIC_URL`
    - `PRODUCT_PRICE_SAR`
 

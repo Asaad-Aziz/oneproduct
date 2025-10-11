@@ -18,11 +18,13 @@ export default function Page() {
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
   const [tamaraWidgetLoaded, setTamaraWidgetLoaded] = useState(false);
   
-  // Tamara requires minimum 100 SAR
+  // Tamara requires minimum 100 SAR, Tabby has no minimum
   const PRODUCT_PRICE = 110; // This should match PRODUCT_PRICE_SAR env var
   const TAMARA_MIN_AMOUNT = 100;
   // Tamara is now enabled with live production token
   const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
+  // Tabby is available for all amounts
+  const isTabbyAvailable = true;
   
   // Tamara Public Key (from env or hardcoded for production)
   const TAMARA_PUBLIC_KEY = "2ed370b2-a630-4f0e-93a5-69a0ff82c32d";
@@ -143,13 +145,16 @@ export default function Page() {
   }, [paymentPopup]);
 
   // Handle payment button click
-  const handlePayment = async (method: 'myfatoorah' | 'tamara') => {
+  const handlePayment = async (method: 'myfatoorah' | 'tamara' | 'tabby') => {
     setError(null);
     setIsLoading(true);
-    addDebugLog(`💳 بدء عملية الدفع عبر ${method === 'tamara' ? 'Tamara' : 'MyFatoorah'}...`);
+    const methodName = method === 'tamara' ? 'Tamara' : method === 'tabby' ? 'Tabby' : 'MyFatoorah';
+    addDebugLog(`💳 بدء عملية الدفع عبر ${methodName}...`);
 
     try {
-      const apiEndpoint = method === 'tamara' ? '/api/tamara/checkout' : '/api/mf/create-invoice';
+      const apiEndpoint = method === 'tamara' ? '/api/tamara/checkout' : 
+                          method === 'tabby' ? '/api/tabby/checkout' : 
+                          '/api/mf/create-invoice';
       addDebugLog(`🔄 استدعاء ${apiEndpoint}...`);
       
       const r = await fetch(apiEndpoint, {
@@ -179,9 +184,12 @@ export default function Page() {
         const left = (window.screen.width - width) / 2;
         const top = (window.screen.height - height) / 2;
         
+        const popupName = method === 'tamara' ? 'TamaraPayment' : 
+                          method === 'tabby' ? 'TabbyPayment' : 
+                          'MyFatoorahPayment';
         const popup = window.open(
           data.paymentUrl,
-          method === 'tamara' ? 'TamaraPayment' : 'MyFatoorahPayment',
+          popupName,
           `width=${width},height=${height},left=${left},top=${top},toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes`
         );
 
@@ -384,6 +392,34 @@ export default function Page() {
               </div>
             )}
 
+            {/* Tabby - Split in 4 */}
+            {isTabbyAvailable && (
+              <>
+                <button
+                  onClick={() => handlePayment('tabby')}
+                  disabled={isLoading}
+                  className="w-full bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white font-bold py-5 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1 text-right">
+                      <div className="text-lg">💚 قسّمها على 4 دفعات مع Tabby</div>
+                      <div className="text-sm opacity-90">بدون فوائد أو رسوم إضافية</div>
+                    </div>
+                    <div className="text-3xl font-bold">{Math.round(PRODUCT_PRICE / 4)} ر.س</div>
+                  </div>
+                </button>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-gray-300"></div>
+                  </div>
+                  <div className="relative flex justify-center text-sm">
+                    <span className="px-4 bg-white text-gray-500">أو</span>
+                  </div>
+                </div>
+              </>
+            )}
+
             {/* MyFatoorah - Pay Now */}
             <button
               onClick={() => handlePayment('myfatoorah')}
@@ -414,13 +450,14 @@ export default function Page() {
             <p className="text-xs text-gray-500">
               💳 Visa • Mastercard • Mada • Apple Pay • STC Pay • Google Pay
               {isTamaraAvailable && <span> • Tamara</span>}
+              {isTabbyAvailable && <span> • Tabby</span>}
             </p>
             <p className="text-sm text-green-600 font-bold">
               ✅ استلام فوري عبر واتساب بعد الدفع
             </p>
-            {isTamaraAvailable && (
+            {(isTamaraAvailable || isTabbyAvailable) && (
               <p className="text-xs text-gray-500 mt-2">
-                🛍️ قسّطي مشترياتك مع تمارا - بدون فوائد!
+                🛍️ قسّطي مشترياتك مع {isTamaraAvailable && 'تمارا'}{isTamaraAvailable && isTabbyAvailable && ' أو '}{isTabbyAvailable && 'Tabby'} - بدون فوائد!
               </p>
             )}
           </div>
