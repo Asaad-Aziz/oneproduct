@@ -395,19 +395,33 @@ export default function Page() {
             {/* Tabby - Split in 4 */}
             {isTabbyAvailable && (
               <>
-                <button
+                {/* Tabby Widget Container */}
+                <div 
                   onClick={() => handlePayment('tabby')}
-                  disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white font-bold py-5 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
+                  className="w-full cursor-pointer transition-all transform hover:scale-102 rounded-2xl overflow-hidden bg-white border-2 border-gray-200 p-4 hover:border-green-300"
+                  style={{ minHeight: '100px' }}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3 py-3">
                     <div className="flex-1 text-right">
-                      <div className="text-lg">💚 قسّمها على 4 دفعات مع Tabby</div>
-                      <div className="text-sm opacity-90">بدون فوائد أو رسوم إضافية</div>
+                      <div className="text-lg font-bold text-gray-800">
+                        قسّمها على 4 دفعات بقيمة {Math.round(PRODUCT_PRICE / 4)} ر.س
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        بدون فوائد أو رسوم مخفية. موافق للشريعة.
+                      </div>
                     </div>
-                    <div className="text-3xl font-bold">{Math.round(PRODUCT_PRICE / 4)} ر.س</div>
+                    <div className="flex-shrink-0">
+                      <Image 
+                        src="/tabby-badge.png" 
+                        alt="Tabby" 
+                        width={100} 
+                        height={31}
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
                   </div>
-                </button>
+                </div>
 
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
