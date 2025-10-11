@@ -3,9 +3,14 @@ import { NextResponse } from "next/server";
 export async function POST() {
   try {
     const TAMARA_API_TOKEN = process.env.TAMARA_API_TOKEN;
-    const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api.tamara.co";
+    // Use sandbox by default for testing, change to https://api.tamara.co for production
+    const TAMARA_BASE_URL = process.env.TAMARA_BASE_URL || "https://api-sandbox.tamara.co";
     const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:3000";
     const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
+    
+    console.log("[Tamara] Using base URL:", TAMARA_BASE_URL);
+    console.log("[Tamara] Token present:", !!TAMARA_API_TOKEN);
+    console.log("[Tamara] Token length:", TAMARA_API_TOKEN?.length);
 
     if (!TAMARA_API_TOKEN) {
       console.error("[Tamara] API token not set");
@@ -89,13 +94,15 @@ export async function POST() {
 
     const responseText = await response.text();
     console.log("[Tamara] Response status:", response.status);
-    console.log("[Tamara] Response body:", responseText.substring(0, 500));
+    console.log("[Tamara] Response headers:", Object.fromEntries(response.headers.entries()));
+    console.log("[Tamara] Full response body:", responseText);
 
     let data;
     try {
       data = JSON.parse(responseText);
     } catch (e) {
       console.error("[Tamara] Failed to parse response as JSON");
+      console.error("[Tamara] Raw response:", responseText);
       return NextResponse.json({
         error: "Invalid response from Tamara",
         details: responseText.substring(0, 200),
@@ -103,7 +110,14 @@ export async function POST() {
     }
 
     if (!response.ok) {
-      console.error("[Tamara] Checkout error:", JSON.stringify(data, null, 2));
+      console.error("[Tamara] Checkout error - Full response:", JSON.stringify(data, null, 2));
+      console.error("[Tamara] Error details:", {
+        message: data?.message,
+        errors: data?.errors,
+        error: data?.error,
+        error_code: data?.error_code,
+        status: response.status
+      });
       
       // Check for minimum amount error
       if (data?.message?.includes("minimum") || data?.errors) {
@@ -116,8 +130,15 @@ export async function POST() {
       
       return NextResponse.json({
         error: "Tamara checkout error",
-        details: data?.message || JSON.stringify(data?.errors) || "Unknown error",
+        details: data?.message || JSON.stringify(data?.errors) || JSON.stringify(data?.error) || "Unknown error",
         raw_error: data,
+        status_code: response.status,
+        sent_payload: {
+          amount: PRICE,
+          base_url: TAMARA_BASE_URL,
+          has_token: !!TAMARA_API_TOKEN,
+          token_length: TAMARA_API_TOKEN?.length
+        }
       }, { status: 500 });
     }
 

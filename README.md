@@ -13,11 +13,13 @@
 
 ### Tamara (Buy Now, Pay Later)
 - `TAMARA_API_TOKEN` = `<YOUR TAMARA API TOKEN>`
-- `TAMARA_BASE_URL` = `https://api.tamara.co` (production)
+- `TAMARA_BASE_URL` = `https://api-sandbox.tamara.co` (sandbox for testing) or `https://api.tamara.co` (production)
 - `TAMARA_NOTIFICATION_TOKEN` = `<YOUR TAMARA NOTIFICATION TOKEN>`
 - `TAMARA_PUBLIC_KEY` = `<YOUR TAMARA PUBLIC KEY>`
 
-**Note:** Tamara requires a minimum order amount of **100 SAR** for installment payments. The Tamara button will automatically hide if the product price is below this threshold.
+**Notes:** 
+- Tamara requires a minimum order amount of **100 SAR** for installment payments. The Tamara button will automatically hide if the product price is below this threshold.
+- Default is **sandbox environment** for testing. Change `TAMARA_BASE_URL` to `https://api.tamara.co` for production.
 
 ### General
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
