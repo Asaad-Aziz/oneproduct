@@ -17,6 +17,8 @@
 - `TAMARA_NOTIFICATION_TOKEN` = `<YOUR TAMARA NOTIFICATION TOKEN>`
 - `TAMARA_PUBLIC_KEY` = `<YOUR TAMARA PUBLIC KEY>`
 
+**Note:** Tamara requires a minimum order amount of **100 SAR** for installment payments. The Tamara button will automatically hide if the product price is below this threshold.
+
 ### General
 - `PUBLIC_URL` = `https://<your-site>.netlify.app` (after first deploy, set then redeploy)
 - `PRODUCT_PRICE_SAR` = `5`

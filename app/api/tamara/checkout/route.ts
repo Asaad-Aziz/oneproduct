@@ -12,6 +12,18 @@ export async function POST() {
       return NextResponse.json({ error: "Tamara configuration error" }, { status: 500 });
     }
 
+    // Tamara minimum amount check (100 SAR for installments)
+    const TAMARA_MIN_AMOUNT = 100;
+    if (PRICE < TAMARA_MIN_AMOUNT) {
+      console.log("[Tamara] Amount", PRICE, "SAR is below minimum", TAMARA_MIN_AMOUNT, "SAR");
+      return NextResponse.json({
+        error: "المبلغ أقل من الحد الأدنى لتمارا",
+        details: `تمارا تتطلب حد أدنى ${TAMARA_MIN_AMOUNT} ريال للتقسيط. المبلغ الحالي: ${PRICE} ريال. يرجى استخدام طريقة الدفع الأخرى.`,
+        minimum_required: TAMARA_MIN_AMOUNT,
+        current_amount: PRICE,
+      }, { status: 400 });
+    }
+
     console.log("[Tamara] Creating checkout session with amount:", PRICE, "SAR");
 
     // Generate unique order reference
@@ -91,10 +103,21 @@ export async function POST() {
     }
 
     if (!response.ok) {
-      console.error("[Tamara] Checkout error:", data);
+      console.error("[Tamara] Checkout error:", JSON.stringify(data, null, 2));
+      
+      // Check for minimum amount error
+      if (data?.message?.includes("minimum") || data?.errors) {
+        return NextResponse.json({
+          error: "المبلغ أقل من الحد الأدنى لتمارا",
+          details: "تمارا تتطلب حد أدنى 100 ريال للتقسيط. يرجى استخدام طريقة الدفع الأخرى.",
+          minimum_required: 100,
+        }, { status: 400 });
+      }
+      
       return NextResponse.json({
         error: "Tamara checkout error",
-        details: data?.message || data?.errors || "Unknown error",
+        details: data?.message || JSON.stringify(data?.errors) || "Unknown error",
+        raw_error: data,
       }, { status: 500 });
     }
 

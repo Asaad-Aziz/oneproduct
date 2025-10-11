@@ -9,6 +9,11 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(false);
   const [paymentPopup, setPaymentPopup] = useState<Window | null>(null);
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
+  
+  // Tamara requires minimum 100 SAR
+  const PRODUCT_PRICE = 5; // This should match PRODUCT_PRICE_SAR env var
+  const TAMARA_MIN_AMOUNT = 100;
+  const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
 
   // Helper function to add debug log
   const addDebugLog = (message: string, data?: any) => {
@@ -245,36 +250,49 @@ export default function Page() {
 
           {/* Payment Options */}
           <div className="space-y-3 mb-4">
-            {/* Tamara - Buy Now, Pay Later */}
-            <button
-              onClick={() => handlePayment('tamara')}
-              disabled={isLoading}
-              className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-6 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-2xl text-xl border-2 border-green-700"
-            >
-              {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  جاري المعالجة...
-                </span>
-              ) : (
-                <div className="text-center">
-                  <div className="text-2xl font-bold mb-1">🛍️ اشتري الآن وادفعي لاحقاً مع تمارا</div>
-                  <div className="text-sm opacity-90">قسّطيها على 3 دفعات بدون فوائد!</div>
-                </div>
-              )}
-            </button>
+            {/* Tamara - Buy Now, Pay Later (only if price >= 100 SAR) */}
+            {isTamaraAvailable ? (
+              <>
+                <button
+                  onClick={() => handlePayment('tamara')}
+                  disabled={isLoading}
+                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-6 px-6 rounded-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-2xl text-xl border-2 border-green-700"
+                >
+                  {isLoading ? (
+                    <span className="flex items-center justify-center gap-2">
+                      <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      جاري المعالجة...
+                    </span>
+                  ) : (
+                    <div className="text-center">
+                      <div className="text-2xl font-bold mb-1">🛍️ اشتري الآن وادفعي لاحقاً مع تمارا</div>
+                      <div className="text-sm opacity-90">قسّطيها على 3 دفعات بدون فوائد!</div>
+                    </div>
+                  )}
+                </button>
 
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300"></div>
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-gray-300"></div>
+                  </div>
+                  <div className="relative flex justify-center text-sm">
+                    <span className="px-4 bg-white text-gray-500">أو</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="bg-gray-100 border-2 border-gray-300 rounded-2xl p-4 text-center">
+                <p className="text-gray-600 text-sm">
+                  🛍️ <strong>تمارا</strong> متاحة للطلبات من {TAMARA_MIN_AMOUNT} ريال فأكثر
+                </p>
+                <p className="text-gray-500 text-xs mt-1">
+                  استخدمي طريقة الدفع المباشر أدناه
+                </p>
               </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500">أو</span>
-              </div>
-            </div>
+            )}
 
             {/* MyFatoorah - Pay Now */}
             <button
@@ -292,7 +310,7 @@ export default function Page() {
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
-                  <span>💳 ادفعي الآن - 5 ريال فقط!</span>
+                  <span>💳 {isTamaraAvailable ? 'ادفعي الآن' : 'ادفعي الآن'} - {PRODUCT_PRICE} ريال فقط!</span>
                 </span>
               )}
             </button>
@@ -304,14 +322,17 @@ export default function Page() {
               <span>دفع آمن 100%</span>
             </p>
             <p className="text-xs text-gray-500">
-              💳 Visa • Mastercard • Mada • Apple Pay • STC Pay • Google Pay • Tamara
+              💳 Visa • Mastercard • Mada • Apple Pay • STC Pay • Google Pay
+              {isTamaraAvailable && <span> • Tamara</span>}
             </p>
             <p className="text-sm text-green-600 font-bold">
               ✅ استلام فوري عبر واتساب بعد الدفع
             </p>
-            <p className="text-xs text-gray-500 mt-2">
-              🛍️ قسّطي مشترياتك مع تمارا - بدون فوائد!
-            </p>
+            {isTamaraAvailable && (
+              <p className="text-xs text-gray-500 mt-2">
+                🛍️ قسّطي مشترياتك مع تمارا - بدون فوائد!
+              </p>
+            )}
           </div>
         </div>
 
