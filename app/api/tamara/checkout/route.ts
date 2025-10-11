@@ -50,7 +50,7 @@ export async function POST() {
     // Generate unique order reference
     const orderRef = `VP-${Date.now()}`;
 
-    // Create Tamara checkout session
+    // Create Tamara checkout session (following official docs)
     const payload = {
       order_reference_id: orderRef,
       order_number: orderRef,
@@ -58,9 +58,17 @@ export async function POST() {
         amount: PRICE,
         currency: "SAR"
       },
+      shipping_amount: {
+        amount: 0,
+        currency: "SAR"
+      },
+      tax_amount: {
+        amount: 0,
+        currency: "SAR"
+      },
       description: "Vega Power Training Program",
       country_code: "SA",
-      payment_type: "PAY_BY_LATER", // Single deferred payment (try this first, change to PAY_BY_INSTALMENTS once approved)
+      payment_type: "PAY_BY_LATER", // Single deferred payment
       locale: "ar_SA",
       items: [
         {
@@ -69,6 +77,18 @@ export async function POST() {
           name: "برنامج Vega Power التدريبي",
           sku: "VEGA-001",
           quantity: 1,
+          unit_price: {
+            amount: PRICE,
+            currency: "SAR"
+          },
+          discount_amount: {
+            amount: 0,
+            currency: "SAR"
+          },
+          tax_amount: {
+            amount: 0,
+            currency: "SAR"
+          },
           total_amount: {
             amount: PRICE,
             currency: "SAR"
@@ -78,14 +98,16 @@ export async function POST() {
       consumer: {
         first_name: "Customer",
         last_name: "Test",
-        phone_number: "+966500000000", // Saudi format with country code
-        email: "customer@vegapower.sa" // More realistic email
+        phone_number: "500000000", // Without country code as per docs
+        email: "customer@vegapower.sa"
       },
-      merchant_url: {
-        success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,
-        failure: `${PUBLIC_URL}/success?error=1&payment=tamara`,
-        cancel: `${PUBLIC_URL}?canceled=1`,
-        notification: `${PUBLIC_URL}/api/tamara/webhook`
+      billing_address: {
+        first_name: "Customer",
+        last_name: "Test",
+        line1: "King Fahd Road",
+        city: "Riyadh",
+        country_code: "SA",
+        phone_number: "500000000"
       },
       shipping_address: {
         first_name: "Customer",
@@ -93,7 +115,13 @@ export async function POST() {
         line1: "King Fahd Road",
         city: "Riyadh",
         country_code: "SA",
-        phone_number: "+966500000000"
+        phone_number: "500000000"
+      },
+      merchant_url: {
+        success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,
+        failure: `${PUBLIC_URL}/success?error=1&payment=tamara`,
+        cancel: `${PUBLIC_URL}?canceled=1`,
+        notification: `${PUBLIC_URL}/api/tamara/webhook`
       },
       platform: "Web"
     };
