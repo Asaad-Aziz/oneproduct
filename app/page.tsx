@@ -27,7 +27,7 @@ export default function Page() {
   // Country configurations
   const countryConfig = {
     SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', price: 110 },
-    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', price: 9 },
+    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', price: 35 },
     AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', price: 110 },
     QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', price: 110 },
   };

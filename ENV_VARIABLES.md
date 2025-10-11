@@ -25,10 +25,12 @@ TABBY_MERCHANT_CODE=default
 ```
 
 **⚠️ Important:** 
-- Tabby is currently enabled for **Saudi Arabia**, **Kuwait**, and **UAE** customers (all production)
+- Tabby is currently enabled for **Saudi Arabia**, **Kuwait**, and **UAE** customers
 - Each country requires its own Tabby merchant account with region-specific credentials
 - All countries use production URL: `https://api.tabby.ai`
 - Each Tabby account only supports its local currency (SA=SAR, UAE=AED, KW=KWD)
+- **Minimum amounts:** ~100 SAR, ~30 KWD, ~30 AED (varies by country)
+- Kuwait/UAE currently use test credentials (with `sk_test_` prefix) but work with production API
 - The backend automatically selects the correct credentials based on the selected country
 
 ## General Configuration
@@ -49,8 +51,9 @@ TABBY_AE_BASE_URL=https://api.tabby.ai
 TABBY_AE_MERCHANT_CODE=oii
 ```
 
-**Status:** ✅ **ACTIVE** - UAE customers can use Tabby in production  
-**Note:** These credentials are hardcoded in the backend as fallbacks. To override, set the environment variables above in Netlify.
+**Status:** ✅ **ACTIVE** - UAE customers can use Tabby (test credentials with production URL)  
+**Minimum Amount:** ~30 AED  
+**Note:** Credentials have `sk_test_` prefix. To override, set the environment variables above in Netlify.
 
 ### Tabby Kuwait (Production - ACTIVE)
 ```bash
@@ -60,8 +63,9 @@ TABBY_KW_BASE_URL=https://api.tabby.ai
 TABBY_KW_MERCHANT_CODE=lll
 ```
 
-**Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby in production  
-**Note:** These credentials are hardcoded in the backend as fallbacks. To override, set the environment variables above in Netlify.
+**Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby (test credentials with production URL)  
+**Minimum Amount:** ~30 KWD (product price set to 35 KWD)  
+**Note:** Credentials have `sk_test_` prefix. To override, set the environment variables above in Netlify.
 
 ---
 
