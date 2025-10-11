@@ -32,8 +32,8 @@ export async function POST() {
         amount: PRICE.toString(),
         currency: "SAR",
         buyer: {
-          phone: "500000000",
-          email: "customer@vegapower.sa",
+          phone: "512345678",
+          email: "order@vegapower.sa",
         },
       },
       merchant_code: TABBY_MERCHANT_CODE,
@@ -82,14 +82,14 @@ export async function POST() {
         currency: "SAR",
         description: "Vega Power Training Program",
         buyer: {
-          phone: "500000000",
-          email: "customer@vegapower.sa",
-          name: "Customer Test",
+          phone: "512345678",
+          email: "order@vegapower.sa",
+          name: "Guest Customer",
         },
         shipping_address: {
           city: "Riyadh",
-          address: "King Fahd Road",
-          zip: "12345",
+          address: "To be provided",
+          zip: "11564",
         },
         order: {
           tax_amount: "0.00",

@@ -96,26 +96,26 @@ export async function POST() {
         }
       ],
       consumer: {
-        first_name: "Customer",
-        last_name: "Test",
-        phone_number: "500000000", // Without country code as per docs
-        email: "customer@vegapower.sa"
+        first_name: "Guest",
+        last_name: "Customer",
+        phone_number: "512345678", // Minimal placeholder - customer will provide real info
+        email: "order@vegapower.sa"
       },
       billing_address: {
-        first_name: "Customer",
-        last_name: "Test",
-        line1: "King Fahd Road",
+        first_name: "Guest",
+        last_name: "Customer",
+        line1: "To be provided",
         city: "Riyadh",
         country_code: "SA",
-        phone_number: "500000000"
+        phone_number: "512345678"
       },
       shipping_address: {
-        first_name: "Customer",
-        last_name: "Test",
-        line1: "King Fahd Road",
+        first_name: "Guest",
+        last_name: "Customer",
+        line1: "To be provided",
         city: "Riyadh",
         country_code: "SA",
-        phone_number: "500000000"
+        phone_number: "512345678"
       },
       merchant_url: {
         success: `${PUBLIC_URL}/success?payment=tamara&order_id=${orderRef}`,
