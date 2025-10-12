@@ -494,25 +494,22 @@ export default function Page() {
               </div>
             </div>
 
-            {/* Country/Currency Selector - Mobile Optimized */}
-            <div className="bg-white border border-gray-200 rounded-lg p-4 md:p-6 mb-4 md:mb-6">
-              <h3 className="text-sm md:text-base font-semibold text-gray-900 mb-3 md:mb-4 text-center">
-                اختر بلدك
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
+            {/* Country/Currency Selector - Compact Design */}
+            <div className="mb-4 md:mb-6">
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                <span className="text-xs text-gray-500">البلد:</span>
                 {(Object.keys(countryConfig) as Array<keyof typeof countryConfig>).map((country) => (
                   <button
                     key={country}
                     onClick={() => setSelectedCountry(country)}
-                    className={`p-3 md:p-4 rounded-lg border transition-all active:scale-95 ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all active:scale-95 ${
                       selectedCountry === country
-                        ? 'border-gray-900 bg-gray-50 shadow-sm'
-                        : 'border-gray-200 hover:border-gray-300 active:bg-gray-50'
+                        ? 'border-pink-500 bg-pink-50 text-pink-700 shadow-sm'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
                     }`}
                   >
-                    <div className="text-xl md:text-2xl mb-1 md:mb-2">{countryConfig[country].flag}</div>
-                    <div className="font-medium text-xs md:text-sm text-gray-900">{countryConfig[country].name}</div>
-                    <div className="text-[10px] md:text-xs text-gray-500">{countryConfig[country].currency}</div>
+                    <span className="text-sm">{countryConfig[country].flag}</span>
+                    <span>{countryConfig[country].currency}</span>
                   </button>
                 ))}
               </div>
