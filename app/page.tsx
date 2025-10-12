@@ -25,7 +25,7 @@ export default function Page() {
   const [selectedCountry, setSelectedCountry] = useState<'SA' | 'KW' | 'AE' | 'QA'>('SA');
   const [selectedProduct, setSelectedProduct] = useState<'weight-loss-gym' | 'weight-loss-home' | 'bulking-gym' | 'bulking-home'>('weight-loss-gym');
   
-  // Products configuration
+  // Products configuration with pricing
   const products = {
     'weight-loss-gym': {
       id: 'weight-loss-gym',
@@ -34,6 +34,8 @@ export default function Page() {
       description: 'برنامج شامل لخسارة الوزن وشد الجسم مع تمارين النادي',
       icon: '🏋️‍♀️',
       image: '/7.png',
+      type: 'gym', // Gym program
+      basePriceSAR: 188,
       features: [
         { title: 'برنامج تدريب للنادي', desc: '8 أسابيع من تمارين المقاومة والكارديو' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
@@ -48,6 +50,8 @@ export default function Page() {
       description: 'برنامج شامل لخسارة الوزن وشد الجسم بدون معدات',
       icon: '🏠',
       image: '/8.png',
+      type: 'home', // Home program
+      basePriceSAR: 98,
       features: [
         { title: 'تمارين منزلية', desc: '8 أسابيع من تمارين وزن الجسم' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات سهلة التحضير' },
@@ -62,6 +66,8 @@ export default function Page() {
       description: 'برنامج متقدم لبناء العضلات ورسم الجسم في النادي',
       icon: '💪',
       image: '/10.png',
+      type: 'gym', // Gym program
+      basePriceSAR: 188,
       features: [
         { title: 'برنامج تضخيم متقدم', desc: '8 أسابيع من تمارين بناء العضلات' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات لزيادة الكتلة العضلية' },
@@ -76,6 +82,8 @@ export default function Page() {
       description: 'برنامج بناء العضلات باستخدام معدات منزلية بسيطة',
       icon: '🏡',
       image: '/9.png',
+      type: 'home', // Home program
+      basePriceSAR: 98,
       features: [
         { title: 'تمارين منزلية متقدمة', desc: '8 أسابيع من تمارين مكثفة' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات سهلة لبناء العضلات' },
@@ -85,20 +93,23 @@ export default function Page() {
     }
   };
 
-  // Country configurations
+  // Country configurations with conversion ratios
   const countryConfig = {
-    SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', price: 110 },
-    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', price: 35 },
-    AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', price: 110 },
-    QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', price: 110 },
+    SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', conversionRate: 1.0 },
+    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', conversionRate: 0.32 },
+    AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', conversionRate: 1.0 },
+    QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', conversionRate: 1.0 },
   };
   
   const currentConfig = countryConfig[selectedCountry];
   const currentProduct = products[selectedProduct];
-  const PRODUCT_PRICE = currentConfig.price;
+  
+  // Calculate price based on product base price (SAR) and country conversion rate
+  const PRODUCT_PRICE = Math.round(currentProduct.basePriceSAR * currentConfig.conversionRate);
+  
   const TAMARA_MIN_AMOUNT = 100; // Will be in local currency
   // Tamara is now enabled with live production token
-  const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT;
+  const isTamaraAvailable = PRODUCT_PRICE >= TAMARA_MIN_AMOUNT && selectedCountry === 'SA';
   // Tabby is available for Saudi Arabia, Kuwait, and UAE
   const isTabbyAvailable = selectedCountry === 'SA' || selectedCountry === 'KW' || selectedCountry === 'AE';
   
@@ -497,7 +508,7 @@ export default function Page() {
             {/* Country/Currency Selector - Compact Design */}
             <div className="mb-4 md:mb-6">
               <div className="flex items-center justify-center gap-2 flex-wrap">
-                <span className="text-xs text-gray-500">البلد:</span>
+                <span className="text-xs text-gray-500">العملة:</span>
                 {(Object.keys(countryConfig) as Array<keyof typeof countryConfig>).map((country) => (
                   <button
                     key={country}
