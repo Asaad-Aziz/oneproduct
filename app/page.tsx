@@ -442,9 +442,6 @@ export default function Page() {
                           ? 'bg-gradient-to-br from-pink-50 to-rose-50'
                           : 'bg-white group-hover:bg-gray-50'
                       }`}>
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                          <span className="text-xl md:text-2xl">{product.icon}</span>
-                        </div>
                         <h3 className={`font-bold text-xs md:text-sm lg:text-base mb-1 leading-tight ${
                           selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'
                         }`}>
