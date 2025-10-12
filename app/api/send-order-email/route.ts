@@ -6,7 +6,8 @@ const PRODUCTS = {
   'weight-loss-gym': {
     name: 'بكج خسارة الوزن وشد الجسم المتكامل للنادي',
     description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم باستخدام أجهزة النادي',
-    downloadLink: 'https://drive.google.com/file/d/YOUR_WEIGHT_LOSS_GYM_FILE_ID/view', // Update with real link
+    downloadLink: 'https://drive.google.com/drive/folders/1U4H2vRT0u_-Xy2IRjzPJj3Ai2dMCGUNI?usp=sharing',
+    image: 'https://vegapowerfitness.com/7.png',
     features: [
       '✓ 8 أسابيع من تمارين المقاومة والكارديو',
       '✓ نظام غذائي متوازن لحرق الدهون',
@@ -17,7 +18,8 @@ const PRODUCTS = {
   'weight-loss-home': {
     name: 'بكج خسارة الوزن وشد الجسم المتكامل للمنزل',
     description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم في المنزل بدون معدات',
-    downloadLink: 'https://drive.google.com/file/d/YOUR_WEIGHT_LOSS_HOME_FILE_ID/view', // Update with real link
+    downloadLink: 'https://drive.google.com/drive/folders/1izxygEyZCaDlJYEvlF1lo5rFot_PztJ8?usp=sharing',
+    image: 'https://vegapowerfitness.com/8.png',
     features: [
       '✓ 8 أسابيع من تمارين وزن الجسم',
       '✓ نظام غذائي سهل التحضير',
@@ -28,7 +30,8 @@ const PRODUCTS = {
   'bulking-gym': {
     name: 'بكج التضخيم ورسم الجسم المتكامل للنادي',
     description: 'برنامج متقدم لبناء العضلات ورسم الجسم باستخدام أجهزة النادي',
-    downloadLink: 'https://drive.google.com/file/d/YOUR_BULKING_GYM_FILE_ID/view', // Update with real link
+    downloadLink: 'https://drive.google.com/drive/folders/1WxGJKn9qBS_tWzNlvbHLFx-8onEIvGZe?usp=sharing',
+    image: 'https://vegapowerfitness.com/10.png',
     features: [
       '✓ 8 أسابيع من تمارين بناء العضلات',
       '✓ نظام غذائي عالي البروتين',
@@ -39,7 +42,8 @@ const PRODUCTS = {
   'bulking-home': {
     name: 'بكج التضخيم ورسم الجسم المتكامل للمنزل',
     description: 'برنامج بناء العضلات باستخدام معدات منزلية بسيطة',
-    downloadLink: 'https://drive.google.com/file/d/YOUR_BULKING_HOME_FILE_ID/view', // Update with real link
+    downloadLink: 'https://drive.google.com/drive/folders/1_44Axmy9AF3_nGJ2QOUUezZEoAHkokIf?usp=sharing',
+    image: 'https://vegapowerfitness.com/9.png',
     features: [
       '✓ 8 أسابيع من تمارين منزلية مكثفة',
       '✓ نظام غذائي لبناء العضلات',
@@ -195,6 +199,11 @@ export async function POST(req: NextRequest) {
               <p style="text-align: center; color: #6b7280; font-size: 16px;">
                 شكراً لك على طلبك. سنرسل لك البرنامج التدريبي عبر واتساب خلال دقائق.
               </p>
+
+              <!-- Product Image -->
+              <div style="text-align: center; margin: 25px 0;">
+                <img src="${product.image}" alt="${product.name}" style="max-width: 300px; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);" />
+              </div>
 
               <div class="order-details">
                 <h3 style="margin-top: 0; color: #111827;">تفاصيل الطلب</h3>

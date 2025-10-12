@@ -33,6 +33,7 @@ export default function Page() {
       shortName: 'خسارة وزن - نادي',
       description: 'برنامج شامل لخسارة الوزن وشد الجسم مع تمارين النادي',
       icon: '🏋️‍♀️',
+      image: '/7.png',
       features: [
         { title: 'برنامج تدريب للنادي', desc: '8 أسابيع من تمارين المقاومة والكارديو' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
@@ -46,6 +47,7 @@ export default function Page() {
       shortName: 'خسارة وزن - منزل',
       description: 'برنامج شامل لخسارة الوزن وشد الجسم بدون معدات',
       icon: '🏠',
+      image: '/8.png',
       features: [
         { title: 'تمارين منزلية', desc: '8 أسابيع من تمارين وزن الجسم' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات سهلة التحضير' },
@@ -59,6 +61,7 @@ export default function Page() {
       shortName: 'تضخيم - نادي',
       description: 'برنامج متقدم لبناء العضلات ورسم الجسم في النادي',
       icon: '💪',
+      image: '/10.png',
       features: [
         { title: 'برنامج تضخيم متقدم', desc: '8 أسابيع من تمارين بناء العضلات' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات لزيادة الكتلة العضلية' },
@@ -72,6 +75,7 @@ export default function Page() {
       shortName: 'تضخيم - منزل',
       description: 'برنامج بناء العضلات باستخدام معدات منزلية بسيطة',
       icon: '🏡',
+      image: '/9.png',
       features: [
         { title: 'تمارين منزلية متقدمة', desc: '8 أسابيع من تمارين مكثفة' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات سهلة لبناء العضلات' },
@@ -402,15 +406,21 @@ export default function Page() {
                     <button
                       key={product.id}
                       onClick={() => setSelectedProduct(productKey)}
-                      className={`p-4 md:p-5 lg:p-6 rounded-lg border-2 transition-all text-right active:scale-98 ${
+                      className={`p-4 md:p-5 lg:p-6 rounded-lg border-2 transition-all text-right active:scale-98 overflow-hidden ${
                         selectedProduct === productKey
                           ? 'border-pink-500 bg-gradient-to-br from-pink-50 to-rose-50 shadow-md'
                           : 'border-gray-200 hover:border-gray-300 bg-white active:bg-gray-50'
                       }`}
                     >
                       <div className="flex items-start gap-3 md:gap-4">
-                        <div className={`text-2xl md:text-3xl lg:text-4xl flex-shrink-0 ${selectedProduct === productKey ? 'scale-110' : ''} transition-transform`}>
-                          {product.icon}
+                        <div className={`w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden ${selectedProduct === productKey ? 'ring-2 ring-pink-500 ring-offset-2' : ''} transition-all`}>
+                          <Image 
+                            src={product.image} 
+                            alt={product.name}
+                            width={80}
+                            height={80}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className={`font-bold text-sm md:text-base mb-1 md:mb-2 leading-tight ${selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'}`}>
