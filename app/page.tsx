@@ -398,44 +398,61 @@ export default function Page() {
               <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 md:mb-4 px-2">اختر البرنامج المناسب لك</h2>
               <p className="text-sm md:text-base lg:text-lg text-gray-600 mb-6 md:mb-8">جميع البرامج بنفس السعر الخاص</p>
 
-              {/* Product Selector - Mobile Optimized */}
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 max-w-4xl mx-auto mb-6 md:mb-8">
+              {/* Product Selector - Visual Grid Layout */}
+              <div className="grid grid-cols-2 gap-3 md:gap-5 max-w-5xl mx-auto mb-6 md:mb-8">
                 {(Object.keys(products) as Array<keyof typeof products>).map((productKey) => {
                   const product = products[productKey];
                   return (
                     <button
                       key={product.id}
                       onClick={() => setSelectedProduct(productKey)}
-                      className={`p-4 md:p-5 lg:p-6 rounded-lg border-2 transition-all text-right active:scale-98 overflow-hidden ${
+                      className={`group relative rounded-xl border-3 transition-all active:scale-98 overflow-hidden ${
                         selectedProduct === productKey
-                          ? 'border-pink-500 bg-gradient-to-br from-pink-50 to-rose-50 shadow-md'
-                          : 'border-gray-200 hover:border-gray-300 bg-white active:bg-gray-50'
+                          ? 'border-pink-500 shadow-lg shadow-pink-200'
+                          : 'border-gray-200 hover:border-pink-300 hover:shadow-md'
                       }`}
                     >
-                      <div className="flex items-start gap-3 md:gap-4">
-                        <div className={`w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden ${selectedProduct === productKey ? 'ring-2 ring-pink-500 ring-offset-2' : ''} transition-all`}>
-                          <Image 
-                            src={product.image} 
-                            alt={product.name}
-                            width={80}
-                            height={80}
-                            className="w-full h-full object-cover"
-                          />
+                      {/* Selected Badge */}
+                      {selectedProduct === productKey && (
+                        <div className="absolute top-2 right-2 z-10 bg-pink-500 text-white px-2.5 py-1 rounded-full text-xs md:text-sm font-semibold flex items-center gap-1 shadow-lg">
+                          <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                          </svg>
+                          <span className="hidden sm:inline">محدد</span>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className={`font-bold text-sm md:text-base mb-1 md:mb-2 leading-tight ${selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'}`}>
-                            {product.name}
-                          </h3>
-                          <p className="text-xs md:text-sm text-gray-600 leading-snug">{product.description}</p>
-                          {selectedProduct === productKey && (
-                            <div className="mt-2 md:mt-3 flex items-center gap-1.5 md:gap-2">
-                              <svg className="w-4 h-4 md:w-5 md:h-5 text-pink-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-xs md:text-sm font-medium text-pink-700">محدد</span>
-                            </div>
-                          )}
+                      )}
+
+                      {/* Product Image - Large and Prominent */}
+                      <div className="relative aspect-square w-full overflow-hidden bg-gray-100">
+                        <Image 
+                          src={product.image} 
+                          alt={product.name}
+                          width={400}
+                          height={400}
+                          className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                          priority
+                        />
+                        {/* Gradient Overlay on Hover */}
+                        <div className={`absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity ${selectedProduct === productKey ? 'opacity-100' : ''}`}></div>
+                      </div>
+
+                      {/* Product Info */}
+                      <div className={`p-3 md:p-4 text-center transition-colors ${
+                        selectedProduct === productKey
+                          ? 'bg-gradient-to-br from-pink-50 to-rose-50'
+                          : 'bg-white group-hover:bg-gray-50'
+                      }`}>
+                        <div className="flex items-center justify-center gap-2 mb-2">
+                          <span className="text-xl md:text-2xl">{product.icon}</span>
                         </div>
+                        <h3 className={`font-bold text-xs md:text-sm lg:text-base mb-1 leading-tight ${
+                          selectedProduct === productKey ? 'text-pink-700' : 'text-gray-900'
+                        }`}>
+                          {product.name}
+                        </h3>
+                        <p className="text-[10px] md:text-xs text-gray-600 leading-snug line-clamp-2">
+                          {product.description}
+                        </p>
                       </div>
                     </button>
                   );
