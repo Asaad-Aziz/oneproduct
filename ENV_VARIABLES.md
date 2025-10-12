@@ -45,10 +45,10 @@ PRODUCT_PRICE_SAR=110
 
 ### Tabby UAE (Test/Sandbox - ACTIVE)
 ```bash
-TABBY_AE_API_KEY=sk_test_0190589c-b195-a2cb-257b-432e1d918890
-TABBY_AE_PUBLIC_KEY=pk_test_0190589c-b195-a2cb-257b-432d447bd4d1
-TABBY_AE_BASE_URL=https://api.tabby.dev
-TABBY_AE_MERCHANT_CODE=oii
+TABBY_AE_API_KEY=sk_5c33b116-91d9-488a-ad30-5c838853f68b
+TABBY_AE_PUBLIC_KEY=pk_4bdc923d-5c37-4501-bf43-b4e43378bc62
+TABBY_AE_BASE_URL=https://api.tabby.ai
+TABBY_AE_MERCHANT_CODE=default
 ```
 
 **Status:** ✅ **ACTIVE** - UAE customers can use Tabby (test/sandbox mode)  
@@ -57,10 +57,10 @@ TABBY_AE_MERCHANT_CODE=oii
 
 ### Tabby Kuwait (Test/Sandbox - ACTIVE)
 ```bash
-TABBY_KW_API_KEY=sk_test_01904486-a42b-789f-08fe-02734c1a2789
-TABBY_KW_PUBLIC_KEY=pk_test_01904486-a42b-789f-08fe-02727557b81c
-TABBY_KW_BASE_URL=https://api.tabby.dev
-TABBY_KW_MERCHANT_CODE=lll
+TABBY_KW_API_KEY=sk_5c33b116-91d9-488a-ad30-5c838853f68b
+TABBY_KW_PUBLIC_KEY=pk_4bdc923d-5c37-4501-bf43-b4e43378bc62
+TABBY_KW_BASE_URL=https://api.tabby.ai
+TABBY_KW_MERCHANT_CODE=default
 ```
 
 **Status:** ✅ **ACTIVE** - Kuwait customers can use Tabby (test/sandbox mode)  
