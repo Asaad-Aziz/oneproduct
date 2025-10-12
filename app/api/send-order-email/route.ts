@@ -1,6 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
+// Product configurations with download links
+const PRODUCTS = {
+  'weight-loss-gym': {
+    name: 'بكج خسارة الوزن وشد الجسم المتكامل للنادي',
+    description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم باستخدام أجهزة النادي',
+    downloadLink: 'https://drive.google.com/file/d/YOUR_WEIGHT_LOSS_GYM_FILE_ID/view', // Update with real link
+    features: [
+      '✓ 8 أسابيع من تمارين المقاومة والكارديو',
+      '✓ نظام غذائي متوازن لحرق الدهون',
+      '✓ جداول تمارين مفصلة بالأجهزة والأوزان',
+      '✓ شرح مصور لكل تمرين',
+    ]
+  },
+  'weight-loss-home': {
+    name: 'بكج خسارة الوزن وشد الجسم المتكامل للمنزل',
+    description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم في المنزل بدون معدات',
+    downloadLink: 'https://drive.google.com/file/d/YOUR_WEIGHT_LOSS_HOME_FILE_ID/view', // Update with real link
+    features: [
+      '✓ 8 أسابيع من تمارين وزن الجسم',
+      '✓ نظام غذائي سهل التحضير',
+      '✓ تمارين فعالة بدون معدات',
+      '✓ مناسب لجميع المستويات',
+    ]
+  },
+  'bulking-gym': {
+    name: 'بكج التضخيم ورسم الجسم المتكامل للنادي',
+    description: 'برنامج متقدم لبناء العضلات ورسم الجسم باستخدام أجهزة النادي',
+    downloadLink: 'https://drive.google.com/file/d/YOUR_BULKING_GYM_FILE_ID/view', // Update with real link
+    features: [
+      '✓ 8 أسابيع من تمارين بناء العضلات',
+      '✓ نظام غذائي عالي البروتين',
+      '✓ تقنيات متقدمة بالأوزان الحرة',
+      '✓ برنامج مكثف للتضخيم',
+    ]
+  },
+  'bulking-home': {
+    name: 'بكج التضخيم ورسم الجسم المتكامل للمنزل',
+    description: 'برنامج بناء العضلات باستخدام معدات منزلية بسيطة',
+    downloadLink: 'https://drive.google.com/file/d/YOUR_BULKING_HOME_FILE_ID/view', // Update with real link
+    features: [
+      '✓ 8 أسابيع من تمارين منزلية مكثفة',
+      '✓ نظام غذائي لبناء العضلات',
+      '✓ تمارين بالدمبلز والبار',
+      '✓ بدائل منزلية للأجهزة',
+    ]
+  }
+};
+
 export async function POST(req: NextRequest) {
   // Initialize Resend with API key check
   if (!process.env.RESEND_API_KEY) {
@@ -18,18 +66,32 @@ export async function POST(req: NextRequest) {
       customerName, 
       orderId, 
       productName, 
+      productId,
       amount, 
       currency,
       paymentMethod 
     } = body;
 
     console.log("[Email] Sending order confirmation to:", customerEmail);
+    console.log("[Email] Product ID:", productId);
+
+    // Get product details
+    const product = PRODUCTS[productId as keyof typeof PRODUCTS] || {
+      name: productName,
+      description: 'برنامج Vega Power التدريبي',
+      downloadLink: 'https://vegapower.sa/download', // Default link
+      features: [
+        '✓ برنامج تدريبي شامل',
+        '✓ نظام غذائي متكامل',
+        '✓ دعم عبر واتساب',
+      ]
+    };
 
     // Send email using Resend
     const { data, error } = await resend.emails.send({
       from: "Vega Power <orders@vegapower.sa>", // Update this to your verified domain
       to: [customerEmail],
-      subject: `✅ تأكيد طلبك - Vega Power #${orderId}`,
+      subject: `✅ تأكيد طلبك - ${product.name} #${orderId}`,
       html: `
         <!DOCTYPE html>
         <html dir="rtl" lang="ar">
@@ -144,7 +206,7 @@ export async function POST(req: NextRequest) {
                 
                 <div class="order-row">
                   <span class="order-label">البرنامج:</span>
-                  <span class="order-value">${productName}</span>
+                  <span class="order-value">${product.name}</span>
                 </div>
                 
                 <div class="order-row">
@@ -158,7 +220,24 @@ export async function POST(req: NextRequest) {
                 </div>
               </div>
 
+              <!-- Product Features -->
+              <div style="background-color: #f0fdf4; border: 2px solid #22c55e; border-radius: 8px; padding: 20px; margin: 25px 0; text-align: right;">
+                <h3 style="margin-top: 0; color: #166534; font-size: 18px; margin-bottom: 15px;">📦 محتويات البرنامج</h3>
+                <p style="color: #166534; font-size: 14px; margin-bottom: 12px;">${product.description}</p>
+                ${product.features.map(feature => `
+                  <p style="margin: 8px 0; color: #166534; font-size: 14px;">${feature}</p>
+                `).join('')}
+              </div>
+
+              <!-- Download Button -->
               <div style="text-align: center; margin: 30px 0;">
+                <a href="${product.downloadLink}" style="display: inline-block; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-weight: 600; margin-bottom: 15px; font-size: 16px;">
+                  📥 تحميل البرنامج الآن
+                </a>
+                <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 12px;">انقر على الزر أعلاه لتحميل برنامجك التدريبي</p>
+              </div>
+
+              <div style="text-align: center; margin: 20px 0;">
                 <a href="https://wa.me/9665XXXXXXXX?text=${encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`)}" class="whatsapp-button">
                   📱 تواصل معنا عبر واتساب
                 </a>

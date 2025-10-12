@@ -289,6 +289,7 @@ export default function Page() {
           localStorage.setItem('customerName', customerName.trim());
         }
         localStorage.setItem('productName', currentProduct.name);
+        localStorage.setItem('productId', currentProduct.id);
         localStorage.setItem('amount', PRODUCT_PRICE.toString());
         localStorage.setItem('currency', currentConfig.symbol);
 

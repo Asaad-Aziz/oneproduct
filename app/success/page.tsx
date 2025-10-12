@@ -31,6 +31,7 @@ function SuccessContent() {
       const customerEmail = localStorage.getItem('customerEmail') || '';
       const customerName = localStorage.getItem('customerName') || 'عميل Vega Power';
       const productName = localStorage.getItem('productName') || 'برنامج Vega Power التدريبي';
+      const productId = localStorage.getItem('productId') || 'weight-loss-gym';
       const amount = localStorage.getItem('amount') || '110';
       const currency = localStorage.getItem('currency') || 'SAR';
       
@@ -50,6 +51,7 @@ function SuccessContent() {
           customerName,
           orderId,
           productName,
+          productId,
           amount,
           currency,
           paymentMethod: payment || 'myfatoorah',
