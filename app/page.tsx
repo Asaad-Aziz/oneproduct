@@ -283,6 +283,15 @@ export default function Page() {
           orderId: data.orderId || data.invoiceId
         });
 
+        // Save customer data to localStorage for email sending on success page
+        if (method === 'tamara' || method === 'tabby') {
+          localStorage.setItem('customerEmail', customerEmail.trim());
+          localStorage.setItem('customerName', customerName.trim());
+        }
+        localStorage.setItem('productName', currentProduct.name);
+        localStorage.setItem('amount', PRODUCT_PRICE.toString());
+        localStorage.setItem('currency', currentConfig.symbol);
+
         // Open payment in popup
         const width = 600;
         const height = 700;

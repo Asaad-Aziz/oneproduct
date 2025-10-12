@@ -33,6 +33,13 @@ TABBY_MERCHANT_CODE=default
 - **Minimum amounts:** ~100 SAR, ~30 KWD, ~30 AED (varies by country)
 - The backend automatically selects the correct credentials and URL based on the selected country
 
+## Resend Email Service
+```bash
+RESEND_API_KEY=re_NECCP4m7_7wYwKCF9C7jsm77hU5rChUnQ
+```
+
+**Note:** Resend is used to send order confirmation emails to customers after successful payment.
+
 ## General Configuration
 ```bash
 PUBLIC_URL=http://localhost:3000
