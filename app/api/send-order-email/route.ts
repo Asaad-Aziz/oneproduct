@@ -246,21 +246,28 @@ export async function POST(req: NextRequest) {
                 <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 12px;">انقر على الزر أعلاه لتحميل برنامجك التدريبي</p>
               </div>
 
-              <div style="text-align: center; margin: 20px 0;">
-                <a href="https://wa.me/9665XXXXXXXX?text=${encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`)}" class="whatsapp-button">
-                  📱 تواصل معنا عبر واتساب
-                </a>
-              </div>
+                  <div style="text-align: center; margin: 20px 0;">
+                    <a href="https://wa.me/966580959739?text=${encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`)}" class="whatsapp-button">
+                      📱 تواصل معنا عبر واتساب
+                    </a>
+                  </div>
 
-              <div style="background-color: #fef3c7; border-radius: 8px; padding: 15px; margin: 20px 0; text-align: center;">
-                <p style="margin: 0; color: #92400e; font-size: 14px;">
-                  💡 <strong>نصيحة:</strong> احفظ رقم طلبك للرجوع إليه عند التواصل معنا
-                </p>
-              </div>
+                  <div style="background-color: #fef3c7; border-radius: 8px; padding: 15px; margin: 20px 0; text-align: center;">
+                    <p style="margin: 0; color: #92400e; font-size: 14px;">
+                      💡 <strong>نصيحة:</strong> احفظ رقم طلبك للرجوع إليه عند التواصل معنا
+                    </p>
+                  </div>
 
-              <p style="text-align: center; color: #6b7280; font-size: 14px; margin-top: 30px;">
-                في حال وجود أي استفسار، لا تتردد في التواصل معنا عبر واتساب
-              </p>
+                  <div style="background-color: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 15px; margin: 20px 0; text-align: center;">
+                    <p style="margin: 0; color: #856404; font-size: 14px;">
+                      <strong>⚠️ ملاحظة مهمة:</strong><br>
+                      إذا لم تجد هذا الإيميل في صندوق الوارد، يرجى التحقق من <strong>مجلد الرسائل غير المرغوب فيها (Spam)</strong>
+                    </p>
+                  </div>
+
+                  <p style="text-align: center; color: #6b7280; font-size: 14px; margin-top: 30px;">
+                    في حال وجود أي استفسار، لا تتردد في التواصل معنا عبر واتساب
+                  </p>
             </div>
 
             <div class="footer">

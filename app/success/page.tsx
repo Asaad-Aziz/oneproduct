@@ -13,8 +13,8 @@ function SuccessContent() {
   const orderId = searchParams.get('Id') || searchParams.get('order_id') || paymentId || `VP-${Date.now()}`;
   const payment = searchParams.get('payment'); // 'tamara', 'tabby', or null (myfatoorah)
 
-  const waText = encodeURIComponent(`ارسل_لي_البرنامج رقم الطلب: ${orderId}`);
-  const waUrl  = `https://wa.me/9665XXXXXXXX?text=${waText}`; // TODO: put your WhatsApp phone in E.164
+  const waText = encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`);
+  const waUrl  = `https://wa.me/966580959739?text=${waText}`;
 
   // Send email on success
   useEffect(() => {
@@ -72,29 +72,81 @@ function SuccessContent() {
   };
 
   return (
-    <main className="mx-auto max-w-xl p-8 text-center">
-      <h1 className="text-2xl font-semibold mb-2">
-        {error ? "فشل الدفع ❌" : "تم الدفع بنجاح ✅"}
-      </h1>
-      <p className="mb-6">
-        {error ? "حدث خطأ أثناء عملية الدفع. يرجى المحاولة مرة أخرى." : "اضغطي الزر لطلب استلام البرنامج عبر واتساب."}
-      </p>
-      {!error && (
-        <>
-          <div className="mb-4 text-sm text-gray-600">
-            رقم الطلب: <span className="font-semibold">{orderId}</span>
-          </div>
-          {emailSent && (
-            <div className="mb-4 text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg p-3">
-              ✅ تم إرسال تأكيد الطلب إلى بريدك الإلكتروني
+    <main className="mx-auto max-w-2xl p-6 md:p-8" dir="rtl">
+      <div className="bg-white rounded-2xl shadow-lg p-8 text-center border-t-4 border-pink-500">
+        {error ? (
+          <>
+            <div className="text-6xl mb-4">❌</div>
+            <h1 className="text-3xl font-bold mb-3 text-gray-800">فشل الدفع</h1>
+            <p className="text-gray-600 mb-6">
+              حدث خطأ أثناء عملية الدفع. يرجى المحاولة مرة أخرى.
+            </p>
+            <a 
+              href="/" 
+              className="inline-block rounded-xl px-6 py-3 bg-pink-500 text-white hover:bg-pink-600 transition font-semibold"
+            >
+              العودة للصفحة الرئيسية
+            </a>
+          </>
+        ) : (
+          <>
+            <div className="text-6xl mb-4 animate-bounce">✅</div>
+            <h1 className="text-3xl font-bold mb-3 text-gray-800">تم الدفع بنجاح!</h1>
+            
+            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+              <p className="text-sm text-gray-600 mb-1">رقم الطلب</p>
+              <p className="text-2xl font-bold text-pink-600">{orderId}</p>
             </div>
-          )}
-          <a href={waUrl} className="inline-block rounded-xl px-5 py-3 bg-green-600 text-white hover:bg-green-700 transition">
-            اطلب البرنامج على واتساب 📱
-          </a>
-        </>
-      )}
-      <p className="mt-4 text-sm opacity-70">لأي مساعدة، تواصلي معنا عبر واتساب أو الإيميل.</p>
+
+            {/* Email Sent Notification */}
+            {emailSending && (
+              <div className="mb-6 text-sm text-blue-600 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div className="animate-pulse">⏳ جاري إرسال البريد الإلكتروني...</div>
+              </div>
+            )}
+            
+            {emailSent && (
+              <div className="mb-6 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 rounded-xl p-5 shadow-sm">
+                <div className="text-3xl mb-2">📧</div>
+                <p className="text-lg font-semibold text-green-800 mb-2">
+                  تم إرسال البرنامج إلى بريدك الإلكتروني!
+                </p>
+                <p className="text-sm text-green-700 mb-3">
+                  يحتوي الإيميل على رابط تحميل البرنامج التدريبي الكامل
+                </p>
+                <div className="bg-yellow-100 border border-yellow-300 rounded-lg p-3 text-sm">
+                  <p className="font-semibold text-yellow-800 mb-1">⚠️ تنبيه مهم:</p>
+                  <p className="text-yellow-700">
+                    إذا لم تجد الإيميل في صندوق الوارد، <strong>تفقد مجلد الرسائل غير المرغوب فيها (Spam)</strong>
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* WhatsApp Button */}
+            <div className="mb-6">
+              <a 
+                href={waUrl} 
+                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 transition font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              >
+                <span className="text-2xl">📱</span>
+                <span>تواصل معنا على واتساب</span>
+              </a>
+              <p className="text-xs text-gray-500 mt-2">للدعم الفوري وأي استفسار</p>
+            </div>
+
+            {/* Additional Info */}
+            <div className="bg-pink-50 border border-pink-200 rounded-lg p-4 text-sm text-gray-700">
+              <p className="font-semibold mb-2">✨ ماذا بعد؟</p>
+              <ul className="text-right space-y-1">
+                <li>✓ تحميل البرنامج من الإيميل</li>
+                <li>✓ تواصل معنا على واتساب لأي استفسار</li>
+                <li>✓ ابدأ رحلتك نحو جسم أفضل اليوم!</li>
+              </ul>
+            </div>
+          </>
+        )}
+      </div>
     </main>
   );
 }
