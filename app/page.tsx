@@ -236,20 +236,18 @@ export default function Page() {
   const handlePayment = async (method: 'myfatoorah' | 'tamara' | 'tabby') => {
     setError(null);
     
-    // Validate customer info for Tabby and Tamara
-    if (method === 'tamara' || method === 'tabby') {
-      if (!customerName.trim()) {
-        setError("يرجى إدخال الاسم الكامل");
-        return;
-      }
-      if (!customerPhone.trim() || customerPhone.length < 9) {
-        setError("يرجى إدخال رقم جوال صحيح (9 أرقام)");
-        return;
-      }
-      if (!customerEmail.trim() || !customerEmail.includes('@')) {
-        setError("يرجى إدخال بريد إلكتروني صحيح");
-        return;
-      }
+    // Validate customer info for ALL payment methods (required for email confirmation)
+    if (!customerName.trim()) {
+      setError("يرجى إدخال الاسم الكامل");
+      return;
+    }
+    if (!customerPhone.trim() || customerPhone.length < 9) {
+      setError("يرجى إدخال رقم جوال صحيح (9 أرقام)");
+      return;
+    }
+    if (!customerEmail.trim() || !customerEmail.includes('@')) {
+      setError("يرجى إدخال بريد إلكتروني صحيح");
+      return;
     }
     
     setIsLoading(true);
@@ -262,20 +260,14 @@ export default function Page() {
                           '/api/mf/create-invoice';
       addDebugLog(`🔄 استدعاء ${apiEndpoint}...`);
       
-      // Prepare request body with customer data and pricing
-      const requestBody = (method === 'tamara' || method === 'tabby') ? {
+      // Prepare request body with customer data and pricing for ALL payment methods
+      const requestBody = {
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim(),
         customerEmail: customerEmail.trim(),
         country: selectedCountry,
         currency: currentConfig.currency,
         amount: PRODUCT_PRICE,
-        productName: currentProduct.name,
-        productId: currentProduct.id,
-      } : {
-        // MyFatoorah also needs amount and currency
-        amount: PRODUCT_PRICE,
-        currency: currentConfig.currency,
         productName: currentProduct.name,
         productId: currentProduct.id,
       };
@@ -308,9 +300,9 @@ export default function Page() {
           const orderData = {
             order_id: data.orderId || data.invoiceId || `ORDER-${Date.now()}`,
             invoice_id: data.invoiceId?.toString(),
-            customer_name: (method === 'tamara' || method === 'tabby') ? customerName.trim() : 'Guest',
-            customer_email: (method === 'tamara' || method === 'tabby') ? customerEmail.trim() : 'guest@vegapower.sa',
-            customer_phone: (method === 'tamara' || method === 'tabby') ? customerPhone.trim() : '',
+            customer_name: customerName.trim(),
+            customer_email: customerEmail.trim(),
+            customer_phone: customerPhone.trim(),
             product_id: currentProduct.id,
             product_name: currentProduct.name,
             amount: PRODUCT_PRICE,
@@ -341,11 +333,9 @@ export default function Page() {
           addDebugLog("⚠️ خطأ في حفظ الطلب (سيستمر الدفع)", orderError);
         }
 
-        // Save customer data to localStorage for email sending on success page
-        if (method === 'tamara' || method === 'tabby') {
-          localStorage.setItem('customerEmail', customerEmail.trim());
-          localStorage.setItem('customerName', customerName.trim());
-        }
+        // Save customer data to localStorage for email sending on success page (ALL payment methods)
+        localStorage.setItem('customerEmail', customerEmail.trim());
+        localStorage.setItem('customerName', customerName.trim());
         localStorage.setItem('productName', currentProduct.name);
         localStorage.setItem('productId', currentProduct.id);
         localStorage.setItem('amount', PRODUCT_PRICE.toString());

@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    // Get amount and currency from request body
+    // Get amount, currency, and customer info from request body
     const body = await req.json();
     const { 
       amount, 
       currency = "SAR",
+      customerName = "Vega Customer",
+      customerEmail = "customer@vegapower.sa",
+      customerPhone = "",
       productName = "Vega Power Training Program",
       productId = "VEGA-PROGRAM-001"
     } = body;
@@ -33,13 +36,15 @@ export async function POST(req: Request) {
     // It automatically shows all enabled payment methods including Apple Pay
     const payload = {
       InvoiceValue: PRICE,
-      CustomerName: "Vega Customer",
+      CustomerName: customerName,
+      CustomerEmail: customerEmail,
+      CustomerMobile: customerPhone,
       NotificationOption: "LNK", // Just return the link, don't send notifications
       CallBackUrl: `${PUBLIC_URL}/success`,
       ErrorUrl: `${PUBLIC_URL}/success?error=1`,
       Language: "ar",
       DisplayCurrencyIso: currency,
-      UserDefinedField: JSON.stringify({ productId, productName }),
+      UserDefinedField: JSON.stringify({ productId, productName, customerEmail }),
     };
 
     console.log("[CreateInvoice] SendPayment Payload:", JSON.stringify(payload, null, 2));
