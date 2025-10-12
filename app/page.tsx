@@ -559,35 +559,35 @@ export default function Page() {
                 طرق الدفع
               </h3>
               
-              {/* Tamara Official Widget - Mobile Optimized */}
-              {isTamaraAvailable ? (
-                <div 
-                  id="tamara-checkout-widget"
-                  onClick={() => handlePayment('tamara')}
-                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-4 md:p-5 active:border-gray-400 active:bg-gray-50"
-                >
-                  <div className="flex items-center justify-between gap-3 md:gap-4">
-                    <div className="flex-1 text-right min-w-0">
-                      <div className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 leading-tight">
-                        قسّط على 4 دفعات × {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol}
-                      </div>
-                      <div className="text-xs md:text-sm text-gray-600">
-                        بدون فوائد • متوافق مع الشريعة
-                      </div>
-                    </div>
-                    <div className="flex-shrink-0">
-                      <Image 
-                        src="/tamara-logo.svg" 
-                        alt="Tamara" 
-                        width={70} 
-                        height={22}
-                        className="object-contain md:w-[80px] md:h-[25px]"
-                        priority
-                      />
+              {/* MyFatoorah - Pay Now - Mobile Optimized (TOP BUTTON) */}
+              <button
+                onClick={() => handlePayment('myfatoorah')}
+                disabled={isLoading}
+                className="w-full bg-gray-900 active:bg-gray-800 text-white font-semibold py-3.5 md:py-4 px-5 md:px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base min-h-[48px]"
+              >
+                {isLoading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <svg className="animate-spin h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>جاري المعالجة</span>
+                  </span>
+                ) : (
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span>ادفع الآن - {PRODUCT_PRICE} {currentConfig.symbol}</span>
+                    <div className="flex items-center gap-2 text-xs text-gray-300">
+                      <span>💳 Visa</span>
+                      <span>•</span>
+                      <span>Mastercard</span>
+                      <span>•</span>
+                      <span>Mada</span>
+                      <span>•</span>
+                      <span>🍎 Apple Pay</span>
                     </div>
                   </div>
-                </div>
-              ) : null}
+                )}
+              </button>
               
               {/* Tabby - Mobile Optimized */}
               {isTabbyAvailable && (
@@ -618,24 +618,35 @@ export default function Page() {
                 </div>
               )}
 
-              {/* MyFatoorah - Pay Now - Mobile Optimized */}
-              <button
-                onClick={() => handlePayment('myfatoorah')}
-                disabled={isLoading}
-                className="w-full bg-gray-900 active:bg-gray-800 text-white font-semibold py-3.5 md:py-4 px-5 md:px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base min-h-[48px]"
-              >
-                {isLoading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    <span>جاري المعالجة</span>
-                  </span>
-                ) : (
-                  `ادفع الآن - ${PRODUCT_PRICE} ${currentConfig.symbol}`
-                )}
-              </button>
+              {/* Tamara Official Widget - Mobile Optimized */}
+              {isTamaraAvailable ? (
+                <div 
+                  id="tamara-checkout-widget"
+                  onClick={() => handlePayment('tamara')}
+                  className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-4 md:p-5 active:border-gray-400 active:bg-gray-50"
+                >
+                  <div className="flex items-center justify-between gap-3 md:gap-4">
+                    <div className="flex-1 text-right min-w-0">
+                      <div className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 leading-tight">
+                        قسّط على 4 دفعات × {Math.round(PRODUCT_PRICE / 4)} {currentConfig.symbol}
+                      </div>
+                      <div className="text-xs md:text-sm text-gray-600">
+                        بدون فوائد • متوافق مع الشريعة
+                      </div>
+                    </div>
+                    <div className="flex-shrink-0">
+                      <Image 
+                        src="/tamara-logo.svg" 
+                        alt="Tamara" 
+                        width={70} 
+                        height={22}
+                        className="object-contain md:w-[80px] md:h-[25px]"
+                        priority
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <div className="text-center space-y-2 md:space-y-3 pt-3 md:pt-4 border-t border-gray-200">
@@ -652,13 +663,10 @@ export default function Page() {
                 </div>
               </div>
               <p className="text-xs md:text-sm text-gray-600">
-                دفع آمن ومشفر
-              </p>
-              <p className="text-[10px] md:text-xs text-gray-500">
-                Visa • Mastercard • Mada • Apple Pay
+                🔒 دفع آمن ومشفر
               </p>
               <p className="text-xs md:text-sm text-gray-900 font-medium">
-                استلام فوري عبر واتساب
+                ✅ استلام فوري عبر واتساب
               </p>
             </div>
           </div>
