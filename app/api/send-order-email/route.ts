@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
 
     // Send email using Resend
     const { data, error } = await resend.emails.send({
-      from: "Vega Power <orders@vegapower.sa>", // Update this to your verified domain
+      from: "Vega Power <orders@vegapowerfitness.com>", // Updated to match new domain
       to: [customerEmail],
       subject: `✅ تأكيد طلبك - ${product.name} #${orderId}`,
       html: `
@@ -257,7 +257,7 @@ export async function POST(req: NextRequest) {
             <div class="footer">
               <p>© 2024 Vega Power. جميع الحقوق محفوظة</p>
               <p style="margin-top: 10px;">
-                <a href="https://oneproducta.netlify.app">زيارة الموقع</a>
+                <a href="https://vegapowerfitness.com">زيارة الموقع</a>
               </p>
             </div>
           </div>

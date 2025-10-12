@@ -40,9 +40,19 @@ RESEND_API_KEY=re_NECCP4m7_7wYwKCF9C7jsm77hU5rChUnQ
 
 **Note:** Resend is used to send order confirmation emails to customers after successful payment.
 
+**Email Domain Setup:**
+- Default sender: `orders@vegapowerfitness.com`
+- You need to verify this domain in your Resend dashboard
+- Or use Resend's default testing domain for development
+
 ## General Configuration
 ```bash
-PUBLIC_URL=http://localhost:3000
+# Production
+PUBLIC_URL=https://vegapowerfitness.com
+
+# Local Development
+# PUBLIC_URL=http://localhost:3000
+
 PRODUCT_PRICE_SAR=110
 ```
 
@@ -93,6 +103,40 @@ TABBY_KW_MERCHANT_CODE=default
 7. Save and redeploy your site
 
 **Note:** If Kuwait or UAE environment variables are not set, the system will use the hardcoded production credentials as fallbacks.
+
+## Webhook Configuration in Payment Gateways
+
+After deploying to production, you need to configure webhook URLs in each payment gateway dashboard:
+
+### Tamara Webhooks
+**Dashboard:** [https://merchant.tamara.co/](https://merchant.tamara.co/)
+
+Set webhook/notification URL to:
+```
+https://vegapowerfitness.com/api/tamara/webhook
+```
+
+**Note:** Add the `tamaraToken` parameter if required by your Tamara account
+
+### Tabby Webhooks
+**Dashboard:** [https://dashboard.tabby.ai/](https://dashboard.tabby.ai/)
+
+Set webhook URL to:
+```
+https://vegapowerfitness.com/api/tabby/webhook
+```
+
+**Note:** Configure separate webhooks for each region (SA, KW, AE) if using multiple accounts
+
+### MyFatoorah Webhooks (Optional)
+**Dashboard:** MyFatoorah Merchant Portal
+
+Set webhook URL to:
+```
+https://vegapowerfitness.com/api/mf/webhook
+```
+
+---
 
 ## Local Development
 
