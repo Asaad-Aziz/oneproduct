@@ -395,9 +395,16 @@ export default function Page() {
       {/* Header - Mobile Optimized */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
         <div className="mx-auto max-w-6xl px-3 py-3 md:px-4 md:py-4">
-          <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight text-center">
-            VEGA POWER
-          </h1>
+          <div className="flex justify-center">
+            <Image 
+              src="/LOGO.png" 
+              alt="Vega Power" 
+              width={180} 
+              height={60}
+              className="h-10 md:h-12 w-auto"
+              priority
+            />
+          </div>
         </div>
       </header>
 
