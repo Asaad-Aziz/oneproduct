@@ -302,6 +302,45 @@ export default function Page() {
           orderId: data.orderId || data.invoiceId
         });
 
+        // Save order to Supabase
+        try {
+          addDebugLog("💾 حفظ بيانات الطلب في قاعدة البيانات...");
+          const orderData = {
+            order_id: data.orderId || data.invoiceId || `ORDER-${Date.now()}`,
+            invoice_id: data.invoiceId?.toString(),
+            customer_name: (method === 'tamara' || method === 'tabby') ? customerName.trim() : 'Guest',
+            customer_email: (method === 'tamara' || method === 'tabby') ? customerEmail.trim() : 'guest@vegapower.sa',
+            customer_phone: (method === 'tamara' || method === 'tabby') ? customerPhone.trim() : '',
+            product_id: currentProduct.id,
+            product_name: currentProduct.name,
+            amount: PRODUCT_PRICE,
+            currency: currentConfig.currency,
+            country: selectedCountry,
+            payment_method: method,
+            payment_status: 'pending',
+            payment_url: data.paymentUrl,
+            metadata: {
+              product_type: currentProduct.type,
+              base_price_sar: currentProduct.basePriceSAR
+            }
+          };
+
+          const orderResponse = await fetch('/api/orders/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData),
+          });
+
+          if (orderResponse.ok) {
+            const orderResult = await orderResponse.json();
+            addDebugLog("✅ تم حفظ الطلب بنجاح", { orderId: orderResult.order?.id });
+          } else {
+            addDebugLog("⚠️ فشل حفظ الطلب (سيستمر الدفع)", await orderResponse.text());
+          }
+        } catch (orderError) {
+          addDebugLog("⚠️ خطأ في حفظ الطلب (سيستمر الدفع)", orderError);
+        }
+
         // Save customer data to localStorage for email sending on success page
         if (method === 'tamara' || method === 'tabby') {
           localStorage.setItem('customerEmail', customerEmail.trim());

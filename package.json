@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.75.0",
     "autoprefixer": "^10.4.0",
     "next": "^14.2.0",
     "postcss": "^8.4.0",

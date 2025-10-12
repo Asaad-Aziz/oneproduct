@@ -33,6 +33,18 @@ TABBY_MERCHANT_CODE=default
 - **Minimum amounts:** ~100 SAR, ~30 KWD, ~30 AED (varies by country)
 - The backend automatically selects the correct credentials and URL based on the selected country
 
+## Supabase Database (Order Tracking)
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://scyazbrgutrccnxbdnxv.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjeWF6YnJndXRyY2NueGJkbnh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyODU2ODIsImV4cCI6MjA3NTg2MTY4Mn0.UQFLyvv3zUdZ0mMbtWvf6TrezPyA79nAeVjPPHjR4cU
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjeWF6YnJndXRyY2NueGJkbnh2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MDI4NTY4MiwiZXhwIjoyMDc1ODYxNjgyfQ.-3MtyKTaqCjhLnfOFjFg1Fc3uyUWDZw4mn3u3HLtoEc
+```
+
+**Note:** Supabase is used to store all orders and customer data for tracking and analytics.
+- Project ID: `scyazbrgutrccnxbdnxv`
+- The `orders` table automatically tracks all transactions
+- See `SUPABASE_SCHEMA.sql` for database setup
+
 ## Resend Email Service
 ```bash
 RESEND_API_KEY=re_NECCP4m7_7wYwKCF9C7jsm77hU5rChUnQ
