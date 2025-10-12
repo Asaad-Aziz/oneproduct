@@ -93,12 +93,13 @@ export default function Page() {
     }
   };
 
-  // Country configurations with conversion ratios
+  // Country configurations with accurate conversion rates
+  // Based on current exchange rates (as of October 2024)
   const countryConfig = {
     SA: { currency: 'SAR', symbol: 'ر.س', name: 'السعودية', flag: '🇸🇦', code: '+966', conversionRate: 1.0 },
-    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', conversionRate: 0.32 },
-    AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', conversionRate: 1.0 },
-    QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', conversionRate: 1.0 },
+    KW: { currency: 'KWD', symbol: 'د.ك', name: 'الكويت', flag: '🇰🇼', code: '+965', conversionRate: 0.083 }, // 1 SAR ≈ 0.083 KWD
+    AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', conversionRate: 0.98 }, // 1 SAR ≈ 0.98 AED
+    QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', conversionRate: 0.98 }, // 1 SAR ≈ 0.98 QAR
   };
   
   const currentConfig = countryConfig[selectedCountry];
