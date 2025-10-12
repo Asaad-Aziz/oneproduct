@@ -261,7 +261,7 @@ export default function Page() {
                           '/api/mf/create-invoice';
       addDebugLog(`🔄 استدعاء ${apiEndpoint}...`);
       
-      // Prepare request body with customer data for Tabby/Tamara
+      // Prepare request body with customer data and pricing
       const requestBody = (method === 'tamara' || method === 'tabby') ? {
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim(),
@@ -272,6 +272,9 @@ export default function Page() {
         productName: currentProduct.name,
         productId: currentProduct.id,
       } : {
+        // MyFatoorah also needs amount and currency
+        amount: PRODUCT_PRICE,
+        currency: currentConfig.currency,
         productName: currentProduct.name,
         productId: currentProduct.id,
       };

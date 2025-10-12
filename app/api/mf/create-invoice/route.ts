@@ -1,18 +1,33 @@
 import { NextResponse } from "next/server";
 
-export async function POST() {
+export async function POST(req: Request) {
   try {
+    // Get amount and currency from request body
+    const body = await req.json();
+    const { 
+      amount, 
+      currency = "SAR",
+      productName = "Vega Power Training Program",
+      productId = "VEGA-PROGRAM-001"
+    } = body;
+
     const BASE = process.env.MF_BASE || "https://api-sa.myfatoorah.com";
     const TOKEN = process.env.MF_TOKEN;
-    const PUBLIC_URL = process.env.PUBLIC_URL || "https://oneproducta.netlify.app/";
-    const PRICE = Number(process.env.PRODUCT_PRICE_SAR || "110");
+    const PUBLIC_URL = process.env.PUBLIC_URL || "https://vegapowerfitness.com";
+    const PRICE = Number(amount);
 
     if (!TOKEN) {
       console.error("[CreateInvoice] MF_TOKEN not set");
       return NextResponse.json({ error: "Payment configuration error" }, { status: 500 });
     }
 
-    console.log("[CreateInvoice] Creating invoice with amount:", PRICE, "SAR - using", process.env.PRODUCT_PRICE_SAR ? "env var" : "code default");
+    if (!amount || isNaN(PRICE)) {
+      console.error("[CreateInvoice] Invalid amount:", amount);
+      return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
+    }
+
+    console.log("[CreateInvoice] Creating invoice with amount:", PRICE, currency);
+    console.log("[CreateInvoice] Product:", productName, "ID:", productId);
 
     // Use SendPayment endpoint - this is the correct endpoint for creating invoice links
     // It automatically shows all enabled payment methods including Apple Pay
@@ -23,7 +38,8 @@ export async function POST() {
       CallBackUrl: `${PUBLIC_URL}/success`,
       ErrorUrl: `${PUBLIC_URL}/success?error=1`,
       Language: "ar",
-      DisplayCurrencyIso: "SAR",
+      DisplayCurrencyIso: currency,
+      UserDefinedField: JSON.stringify({ productId, productName }),
     };
 
     console.log("[CreateInvoice] SendPayment Payload:", JSON.stringify(payload, null, 2));
