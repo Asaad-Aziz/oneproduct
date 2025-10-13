@@ -927,6 +927,20 @@ export default function Page() {
               </p>
             </div>
 
+            <div className="border border-amber-200 bg-amber-50 rounded-lg p-4 md:p-5 lg:p-6">
+              <h3 className="font-semibold text-amber-900 mb-2 md:mb-3 text-sm md:text-base">⚠️ إخلاء مسؤولية</h3>
+              <div className="text-amber-800 leading-relaxed text-xs md:text-sm space-y-2">
+                <p className="flex items-start gap-2">
+                  <span className="text-amber-600">🔹</span>
+                  <span>الجدول بدون متابعة</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <span className="text-amber-600">🔹</span>
+                  <span>في حالة وجود أعراض طبية، الرجاء المراجعة مع طبيب صحي لمعرفة التمارين المناسبة لك. جدول التمارين مصمم للأشخاص بدون أعراض طبية ويعتبر جدول عام</span>
+                </p>
+              </div>
+            </div>
+
             <div className="border border-gray-200 rounded-lg p-4 md:p-5 lg:p-6">
               <p className="text-gray-600 text-xs md:text-sm">
                 للاستفسارات والدعم: تواصل معنا عبر واتساب
