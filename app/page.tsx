@@ -450,7 +450,7 @@ export default function Page() {
               <p className="text-sm md:text-base lg:text-lg text-gray-600 mb-6 md:mb-8">جميع البرامج بنفس السعر الخاص</p>
 
               {/* Product Selector - Visual Grid Layout */}
-              <div className="grid grid-cols-2 gap-3 md:gap-5 max-w-5xl mx-auto mb-6 md:mb-8">
+              <div className="grid grid-cols-1 gap-3 md:gap-5 max-w-2xl mx-auto mb-6 md:mb-8">
                 {(Object.keys(products) as Array<keyof typeof products>).map((productKey) => {
                   const product = products[productKey];
                   return (
