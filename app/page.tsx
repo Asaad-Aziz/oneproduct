@@ -12,7 +12,6 @@ declare global {
 
 export default function Page() {
   const [error, setError] = useState<string | null>(null);
-  const [debugLogs, setDebugLogs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [paymentPopup, setPaymentPopup] = useState<Window | null>(null);
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
@@ -117,16 +116,6 @@ export default function Page() {
   // Tamara Public Key (from env or hardcoded for production)
   const TAMARA_PUBLIC_KEY = "2ed370b2-a630-4f0e-93a5-69a0ff82c32d";
 
-  // Helper function to add debug log
-  const addDebugLog = (message: string, data?: any) => {
-    const timestamp = new Date().toLocaleTimeString('ar-SA');
-    const logMessage = data 
-      ? `[${timestamp}] ${message}\n${JSON.stringify(data, null, 2)}`
-      : `[${timestamp}] ${message}`;
-    console.log(logMessage);
-    setDebugLogs(prev => [...prev, logMessage]);
-  };
-
   // Load Tamara Widget Script
   useEffect(() => {
     const script = document.createElement('script');
@@ -221,7 +210,7 @@ export default function Page() {
     const checkPopup = setInterval(() => {
       if (paymentPopup.closed) {
         clearInterval(checkPopup);
-        addDebugLog("🔄 تم إغلاق نافذة الدفع");
+        console.log("🔄 تم إغلاق نافذة الدفع");
         setPaymentPopup(null);
         setIsLoading(false);
         // Check URL parameters to see if payment succeeded
@@ -297,7 +286,7 @@ export default function Page() {
     
     setIsLoading(true);
     const methodName = method === 'tamara' ? 'Tamara' : method === 'tabby' ? 'Tabby' : 'MyFatoorah';
-    addDebugLog(`💳 بدء عملية الدفع عبر ${methodName}...`);
+    console.log(`💳 بدء عملية الدفع عبر ${methodName}...`);
 
     // Track InitiateCheckout with Meta, TikTok & Snapchat Pixels
     try {
@@ -344,7 +333,6 @@ export default function Page() {
       const apiEndpoint = method === 'tamara' ? '/api/tamara/checkout' : 
                           method === 'tabby' ? '/api/tabby/checkout' : 
                           '/api/mf/create-invoice';
-      addDebugLog(`🔄 استدعاء ${apiEndpoint}...`);
       
       // Prepare request body with customer data and pricing for ALL payment methods
       const requestBody = {
@@ -365,24 +353,17 @@ export default function Page() {
       });
 
       const data = await r.json();
-      addDebugLog("📥 استجابة API", { status: r.status, data });
 
       if (data.error) {
-        addDebugLog("❌ خطأ في إنشاء الفاتورة", data);
+        console.error("❌ خطأ في إنشاء الفاتورة", data);
         setError(`حدث خطأ: ${data.details || data.error}`);
         setIsLoading(false);
         return;
       }
 
       if (data.paymentUrl) {
-        addDebugLog("✅ تم الحصول على رابط الدفع", {
-          paymentUrl: data.paymentUrl.substring(0, 50) + "...",
-          orderId: data.orderId || data.invoiceId
-        });
-
         // Save order to Supabase
         try {
-          addDebugLog("💾 حفظ بيانات الطلب في قاعدة البيانات...");
           const orderData = {
             order_id: data.orderId || data.invoiceId || `ORDER-${Date.now()}`,
             invoice_id: data.invoiceId?.toString(),
@@ -411,12 +392,12 @@ export default function Page() {
 
           if (orderResponse.ok) {
             const orderResult = await orderResponse.json();
-            addDebugLog("✅ تم حفظ الطلب بنجاح", { orderId: orderResult.order?.id });
+            console.log("✅ تم حفظ الطلب بنجاح", { orderId: orderResult.order?.id });
           } else {
-            addDebugLog("⚠️ فشل حفظ الطلب (سيستمر الدفع)", await orderResponse.text());
+            console.warn("⚠️ فشل حفظ الطلب (سيستمر الدفع)", await orderResponse.text());
           }
         } catch (orderError) {
-          addDebugLog("⚠️ خطأ في حفظ الطلب (سيستمر الدفع)", orderError);
+          console.warn("⚠️ خطأ في حفظ الطلب (سيستمر الدفع)", orderError);
         }
 
         // Save customer data to localStorage for email sending on success page (ALL payment methods)
@@ -443,24 +424,19 @@ export default function Page() {
         );
 
         if (popup) {
-          addDebugLog("✅ تم فتح نافذة الدفع المنبثقة");
           setPaymentPopup(popup);
           popup.focus();
         } else {
-          addDebugLog("⚠️ تم حظر النافذة المنبثقة، إعادة التوجيه...");
           // Popup was blocked, redirect instead
           window.location.href = data.paymentUrl;
         }
       } else {
-        addDebugLog("❌ لم يتم الحصول على رابط الدفع", data);
+        console.error("❌ لم يتم الحصول على رابط الدفع", data);
         setError("تعذر الحصول على رابط الدفع");
         setIsLoading(false);
       }
     } catch (e: any) {
-      addDebugLog("❌ خطأ في معالجة الدفع", {
-        message: e.message,
-        stack: e.stack
-      });
+      console.error("❌ خطأ في معالجة الدفع", e);
       setError(`حدث خطأ: ${e.message}`);
       setIsLoading(false);
     }
@@ -524,6 +500,34 @@ export default function Page() {
       </header>
 
       <main className="mx-auto max-w-6xl px-3 py-4 md:p-6 lg:p-8">
+        {/* Reviews Section */}
+        <div className="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
+          {/* Rating Card */}
+          <div className="bg-white border border-gray-200 rounded-lg px-4 md:px-6 py-3 md:py-4 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl md:text-3xl font-bold text-gray-900">4.8</span>
+              <div>
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-4 h-4 md:w-5 md:h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-[10px] md:text-xs text-gray-500 mt-0.5">تقييم العملاء</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Customers Count Card */}
+          <div className="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-lg px-4 md:px-6 py-3 md:py-4 shadow-sm hover:shadow-md transition-shadow">
+            <div className="text-center">
+              <div className="text-2xl md:text-3xl font-bold">+32,000</div>
+              <p className="text-[10px] md:text-xs text-pink-100 mt-0.5">عميل سعيد</p>
+            </div>
+          </div>
+        </div>
+
         {/* Main Product Card - Mobile Optimized */}
         <div className="bg-white rounded-lg shadow-sm p-4 md:p-8 lg:p-12 mb-4 md:mb-6 border-t-4 border-pink-500">
           <div className="max-w-3xl mx-auto">
@@ -715,9 +719,7 @@ export default function Page() {
                 </div>
               </div>
               
-              <p className="text-[10px] md:text-xs text-gray-500 mt-3 md:mt-4 text-center">
-                مطلوبة للدفع بالتقسيط
-              </p>
+              
             </div>
 
             {/* Payment Options - Mobile Optimized */}
@@ -833,7 +835,7 @@ export default function Page() {
                 🔒 دفع آمن ومشفر
               </p>
               <p className="text-xs md:text-sm text-gray-900 font-medium">
-                ✅ استلام فوري عبر واتساب
+                ✅ استلام فوري عبر الإيميل
               </p>
             </div>
           </div>
@@ -876,37 +878,6 @@ export default function Page() {
             <p className="text-red-600 text-xs md:text-sm whitespace-pre-wrap">{error}</p>
           </div>
         )}
-
-        {/* Debug Panel - Collapsible - Mobile Optimized */}
-        <details className="bg-white border border-gray-200 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
-          <summary className="cursor-pointer font-medium text-sm text-gray-700">
-            سجل التشخيص
-          </summary>
-          <div className="mt-4">
-            <button 
-              onClick={() => setDebugLogs([])}
-              className="text-xs px-3 py-1.5 bg-gray-900 text-white rounded-lg hover:bg-gray-800 mb-3"
-            >
-              مسح
-            </button>
-            <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 max-h-64 overflow-y-auto">
-              {debugLogs.length === 0 ? (
-                <p className="text-gray-500 text-xs">لا توجد سجلات</p>
-              ) : (
-                <div className="space-y-2">
-                  {debugLogs.map((log, index) => (
-                    <div 
-                      key={index} 
-                      className="text-xs font-mono bg-white p-2 rounded border border-gray-200 whitespace-pre-wrap break-words"
-                    >
-                      {log}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </details>
       </main>
 
       {/* Footer - Mobile Optimized */}
