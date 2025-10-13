@@ -108,6 +108,7 @@ function SuccessContent() {
       const productName = localStorage.getItem('productName') || 'Vega Power Program';
       const amount = localStorage.getItem('amount') || '0';
       const currency = localStorage.getItem('currency') || 'SAR';
+      const customerEmail = localStorage.getItem('customerEmail') || '';
       const numericAmount = parseFloat(amount);
 
       console.log('[Pixel] Tracking Purchase event:', {
@@ -143,6 +144,27 @@ function SuccessContent() {
         console.log('[TikTok Pixel] CompletePayment event tracked successfully');
       } else {
         console.warn('[TikTok Pixel] ttq not available');
+      }
+
+      // Track purchase event with Snapchat Pixel
+      if (typeof window !== 'undefined' && (window as any).snaptr) {
+        const snapData: any = {
+          item_ids: [productId],
+          price: amount,
+          currency: currency,
+          number_items: '1',
+          transaction_id: orderId,
+        };
+        
+        // Include email if available (hashed by Snapchat automatically)
+        if (customerEmail && customerEmail.includes('@')) {
+          snapData.user_email = customerEmail;
+        }
+
+        (window as any).snaptr('track', 'PURCHASE', snapData);
+        console.log('[Snapchat Pixel] PURCHASE event tracked successfully');
+      } else {
+        console.warn('[Snapchat Pixel] snaptr not available');
       }
     } catch (err) {
       console.error('[Pixel] Error tracking purchase:', err);

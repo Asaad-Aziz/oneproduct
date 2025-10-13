@@ -232,7 +232,7 @@ export default function Page() {
     return () => clearInterval(checkPopup);
   }, [paymentPopup]);
 
-  // Track ViewContent with Meta Pixel & TikTok Pixel when product changes
+  // Track ViewContent with Meta, TikTok & Snapchat Pixels when product changes
   useEffect(() => {
     try {
       const currentProduct = products[selectedProduct];
@@ -261,6 +261,17 @@ export default function Page() {
         });
         console.log('[TikTok Pixel] ViewContent tracked for:', currentProduct.name);
       }
+
+      // Snapchat Pixel
+      if (typeof window !== 'undefined' && (window as any).snaptr) {
+        (window as any).snaptr('track', 'VIEW_CONTENT', {
+          item_ids: [currentProduct.id],
+          item_category: currentProduct.type,
+          price: productValue.toString(),
+          currency: currentConfig.currency,
+        });
+        console.log('[Snapchat Pixel] VIEW_CONTENT tracked for:', currentProduct.name);
+      }
     } catch (pixelErr) {
       console.error('[Pixel] Error tracking ViewContent:', pixelErr);
     }
@@ -288,7 +299,7 @@ export default function Page() {
     const methodName = method === 'tamara' ? 'Tamara' : method === 'tabby' ? 'Tabby' : 'MyFatoorah';
     addDebugLog(`💳 بدء عملية الدفع عبر ${methodName}...`);
 
-    // Track InitiateCheckout with Meta Pixel & TikTok Pixel
+    // Track InitiateCheckout with Meta, TikTok & Snapchat Pixels
     try {
       // Meta Pixel
       if (typeof window !== 'undefined' && (window as any).fbq) {
@@ -312,6 +323,18 @@ export default function Page() {
           content_type: 'product',
         });
         console.log('[TikTok Pixel] InitiateCheckout tracked');
+      }
+
+      // Snapchat Pixel
+      if (typeof window !== 'undefined' && (window as any).snaptr) {
+        (window as any).snaptr('track', 'START_CHECKOUT', {
+          item_ids: [currentProduct.id],
+          item_category: currentProduct.type,
+          price: PRODUCT_PRICE.toString(),
+          currency: currentConfig.currency,
+          number_items: '1',
+        });
+        console.log('[Snapchat Pixel] START_CHECKOUT tracked');
       }
     } catch (pixelErr) {
       console.error('[Pixel] Error tracking InitiateCheckout:', pixelErr);
