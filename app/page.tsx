@@ -37,7 +37,7 @@ export default function Page() {
       type: 'gym', // Gym program
       basePriceSAR: 188,
       features: [
-        { title: 'برنامج تدريب للنادي', desc: '6 أشهر ن تمارين المقاومة والكارديو' },
+        { title: 'برنامج تدريب للنادي', desc: '6 أسابيع من تمارين المقاومة والكارديو' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
         { title: 'جداول تمارين مفصلة', desc: 'برنامج يومي بالأجهزة والأوزان' },
         { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
@@ -232,13 +232,16 @@ export default function Page() {
     return () => clearInterval(checkPopup);
   }, [paymentPopup]);
 
-  // Track ViewContent with Meta Pixel when product changes
+  // Track ViewContent with Meta Pixel & TikTok Pixel when product changes
   useEffect(() => {
     try {
       const currentProduct = products[selectedProduct];
+      const productValue = currentProduct.basePriceSAR * currentConfig.conversionRate;
+      
+      // Meta Pixel
       if (typeof window !== 'undefined' && (window as any).fbq) {
         (window as any).fbq('track', 'ViewContent', {
-          value: currentProduct.basePriceSAR * currentConfig.conversionRate,
+          value: productValue,
           currency: currentConfig.currency,
           content_ids: [currentProduct.id],
           content_name: currentProduct.name,
@@ -246,8 +249,20 @@ export default function Page() {
         });
         console.log('[Meta Pixel] ViewContent tracked for:', currentProduct.name);
       }
+
+      // TikTok Pixel
+      if (typeof window !== 'undefined' && (window as any).ttq) {
+        (window as any).ttq.track('ViewContent', {
+          value: productValue,
+          currency: currentConfig.currency,
+          content_id: currentProduct.id,
+          content_name: currentProduct.name,
+          content_type: 'product',
+        });
+        console.log('[TikTok Pixel] ViewContent tracked for:', currentProduct.name);
+      }
     } catch (pixelErr) {
-      console.error('[Meta Pixel] Error tracking ViewContent:', pixelErr);
+      console.error('[Pixel] Error tracking ViewContent:', pixelErr);
     }
   }, [selectedProduct, selectedCountry]);
 
@@ -273,8 +288,9 @@ export default function Page() {
     const methodName = method === 'tamara' ? 'Tamara' : method === 'tabby' ? 'Tabby' : 'MyFatoorah';
     addDebugLog(`💳 بدء عملية الدفع عبر ${methodName}...`);
 
-    // Track InitiateCheckout with Meta Pixel
+    // Track InitiateCheckout with Meta Pixel & TikTok Pixel
     try {
+      // Meta Pixel
       if (typeof window !== 'undefined' && (window as any).fbq) {
         (window as any).fbq('track', 'InitiateCheckout', {
           value: PRODUCT_PRICE,
@@ -285,8 +301,20 @@ export default function Page() {
         });
         console.log('[Meta Pixel] InitiateCheckout tracked');
       }
+
+      // TikTok Pixel
+      if (typeof window !== 'undefined' && (window as any).ttq) {
+        (window as any).ttq.track('InitiateCheckout', {
+          value: PRODUCT_PRICE,
+          currency: currentConfig.currency,
+          content_id: currentProduct.id,
+          content_name: currentProduct.name,
+          content_type: 'product',
+        });
+        console.log('[TikTok Pixel] InitiateCheckout tracked');
+      }
     } catch (pixelErr) {
-      console.error('[Meta Pixel] Error tracking InitiateCheckout:', pixelErr);
+      console.error('[Pixel] Error tracking InitiateCheckout:', pixelErr);
     }
 
     try {

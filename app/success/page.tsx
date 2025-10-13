@@ -108,19 +108,19 @@ function SuccessContent() {
       const productName = localStorage.getItem('productName') || 'Vega Power Program';
       const amount = localStorage.getItem('amount') || '0';
       const currency = localStorage.getItem('currency') || 'SAR';
+      const numericAmount = parseFloat(amount);
 
-      console.log('[Meta Pixel] Tracking Purchase event:', {
-        value: amount,
+      console.log('[Pixel] Tracking Purchase event:', {
+        value: numericAmount,
         currency: currency,
-        content_ids: [productId],
+        content_id: productId,
         content_name: productName,
-        content_type: 'product',
       });
 
       // Track purchase event with Meta Pixel
       if (typeof window !== 'undefined' && (window as any).fbq) {
         (window as any).fbq('track', 'Purchase', {
-          value: parseFloat(amount),
+          value: numericAmount,
           currency: currency,
           content_ids: [productId],
           content_name: productName,
@@ -130,8 +130,22 @@ function SuccessContent() {
       } else {
         console.warn('[Meta Pixel] fbq not available');
       }
+
+      // Track purchase event with TikTok Pixel
+      if (typeof window !== 'undefined' && (window as any).ttq) {
+        (window as any).ttq.track('CompletePayment', {
+          value: numericAmount,
+          currency: currency,
+          content_id: productId,
+          content_name: productName,
+          content_type: 'product',
+        });
+        console.log('[TikTok Pixel] CompletePayment event tracked successfully');
+      } else {
+        console.warn('[TikTok Pixel] ttq not available');
+      }
     } catch (err) {
-      console.error('[Meta Pixel] Error tracking purchase:', err);
+      console.error('[Pixel] Error tracking purchase:', err);
     }
   };
 
