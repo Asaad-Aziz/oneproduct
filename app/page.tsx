@@ -37,26 +37,26 @@ export default function Page() {
       type: 'gym', // Gym program
       basePriceSAR: 188,
       features: [
-        { title: 'برنامج تدريب للنادي', desc: '6 أسابيع من تمارين المقاومة والكارديو' },
+        { title: 'برنامج تدريب 6 شهور', desc: 'خطة متكاملة للمقاومة والكارديو' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
         { title: 'جداول تمارين مفصلة', desc: 'برنامج يومي بالأجهزة والأوزان' },
-        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+        { title: 'ملفات PDF مدى الحياة', desc: 'احتفظ بالبرنامج للأبد' },
       ]
     },
     'weight-loss-home': {
       id: 'weight-loss-home',
       name: 'بكج خسارة الوزن وشد الجسم المتكامل للمنزل',
       shortName: 'خسارة وزن - منزل',
-      description: 'برنامج شامل لخسارة الوزن وشد الجسم بدون معدات',
+      description: 'برنامج شامل لخسارة الوزن وشد الجسم بأدوات منزلية بسيطة',
       icon: '🏠',
       image: '/8.png',
       type: 'home', // Home program
       basePriceSAR: 98,
       features: [
-        { title: 'تمارين منزلية', desc: '8 أسابيع من تمارين وزن الجسم' },
+        { title: 'تمارين منزلية متنوعة', desc: 'وزن الجسم والدمبلز' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات سهلة التحضير' },
-        { title: 'بدون معدات', desc: 'تمارين فعالة باستخدام وزن الجسم' },
-        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+        { title: 'معدات بسيطة فقط', desc: 'دمبلز أو بدائل منزلية' },
+        { title: 'ملفات PDF مدى الحياة', desc: 'احتفظ بالبرنامج للأبد' },
       ]
     },
     'bulking-gym': {
@@ -69,10 +69,10 @@ export default function Page() {
       type: 'gym', // Gym program
       basePriceSAR: 188,
       features: [
-        { title: 'برنامج تضخيم متقدم', desc: '8 أسابيع من تمارين بناء العضلات' },
+        { title: 'برنامج تضخيم 6 شهور', desc: 'خطة متكاملة لبناء العضلات' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات لزيادة الكتلة العضلية' },
         { title: 'تقنيات متقدمة', desc: 'برنامج مكثف بالأوزان الحرة' },
-        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+        { title: 'ملفات PDF مدى الحياة', desc: 'احتفظ بالبرنامج للأبد' },
       ]
     },
     'bulking-home': {
@@ -85,10 +85,10 @@ export default function Page() {
       type: 'home', // Home program
       basePriceSAR: 98,
       features: [
-        { title: 'تمارين منزلية متقدمة', desc: '8 أسابيع من تمارين مكثفة' },
+        { title: 'تمارين منزلية متقدمة', desc: 'وزن الجسم والدمبلز' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات سهلة لبناء العضلات' },
-        { title: 'معدات بسيطة', desc: 'دمبلز وبار فقط أو بدائل منزلية' },
-        { title: 'دعم مباشر', desc: 'متابعة يومية عبر واتساب' },
+        { title: 'معدات بسيطة فقط', desc: 'دمبلز أو بدائل منزلية' },
+        { title: 'ملفات PDF مدى الحياة', desc: 'احتفظ بالبرنامج للأبد' },
       ]
     }
   };
@@ -533,7 +533,6 @@ export default function Page() {
                 <span>عرض أكتوبر الوردي</span>
               </div>
               <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 md:mb-4 px-2">اختر البرنامج المناسب لك</h2>
-              <p className="text-sm md:text-base lg:text-lg text-gray-600 mb-6 md:mb-8">جميع البرامج بنفس السعر الخاص</p>
 
               {/* Product Selector - Visual Grid Layout */}
               <div className="grid grid-cols-1 gap-3 md:gap-5 max-w-2xl mx-auto mb-6 md:mb-8">

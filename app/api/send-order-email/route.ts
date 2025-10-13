@@ -9,22 +9,22 @@ const PRODUCTS = {
     downloadLink: 'https://drive.google.com/drive/folders/1U4H2vRT0u_-Xy2IRjzPJj3Ai2dMCGUNI?usp=sharing',
     image: 'https://vegapowerfitness.com/7.png',
     features: [
-      '✓ 8 أسابيع من تمارين المقاومة والكارديو',
+      '✓ برنامج تدريب 6 شهور كامل',
       '✓ نظام غذائي متوازن لحرق الدهون',
       '✓ جداول تمارين مفصلة بالأجهزة والأوزان',
-      '✓ شرح مصور لكل تمرين',
+      '✓ ملفات PDF تحتفظ بها للأبد',
     ]
   },
   'weight-loss-home': {
     name: 'بكج خسارة الوزن وشد الجسم المتكامل للمنزل',
-    description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم في المنزل بدون معدات',
+    description: 'برنامج تدريبي شامل لخسارة الوزن وشد الجسم في المنزل بأدوات بسيطة',
     downloadLink: 'https://drive.google.com/drive/folders/1izxygEyZCaDlJYEvlF1lo5rFot_PztJ8?usp=sharing',
     image: 'https://vegapowerfitness.com/8.png',
     features: [
-      '✓ 8 أسابيع من تمارين وزن الجسم',
+      '✓ تمارين وزن الجسم والدمبلز',
       '✓ نظام غذائي سهل التحضير',
-      '✓ تمارين فعالة بدون معدات',
-      '✓ مناسب لجميع المستويات',
+      '✓ معدات بسيطة فقط (دمبلز)',
+      '✓ ملفات PDF تحتفظ بها للأبد',
     ]
   },
   'bulking-gym': {
@@ -33,10 +33,10 @@ const PRODUCTS = {
     downloadLink: 'https://drive.google.com/drive/folders/1WxGJKn9qBS_tWzNlvbHLFx-8onEIvGZe?usp=sharing',
     image: 'https://vegapowerfitness.com/10.png',
     features: [
-      '✓ 8 أسابيع من تمارين بناء العضلات',
+      '✓ برنامج تضخيم 6 شهور كامل',
       '✓ نظام غذائي عالي البروتين',
       '✓ تقنيات متقدمة بالأوزان الحرة',
-      '✓ برنامج مكثف للتضخيم',
+      '✓ ملفات PDF تحتفظ بها للأبد',
     ]
   },
   'bulking-home': {
@@ -45,10 +45,10 @@ const PRODUCTS = {
     downloadLink: 'https://drive.google.com/drive/folders/1_44Axmy9AF3_nGJ2QOUUezZEoAHkokIf?usp=sharing',
     image: 'https://vegapowerfitness.com/9.png',
     features: [
-      '✓ 8 أسابيع من تمارين منزلية مكثفة',
+      '✓ تمارين وزن الجسم والدمبلز',
       '✓ نظام غذائي لبناء العضلات',
-      '✓ تمارين بالدمبلز والبار',
-      '✓ بدائل منزلية للأجهزة',
+      '✓ معدات بسيطة فقط (دمبلز)',
+      '✓ ملفات PDF تحتفظ بها للأبد',
     ]
   }
 };
