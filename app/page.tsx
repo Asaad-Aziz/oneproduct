@@ -445,13 +445,6 @@ export default function Page() {
     }
   };
 
-  const reviews = [
-    { name: "سارة أحمد", rating: 5, text: "برنامج رائع! نتائج ملحوظة في أسبوعين فقط", date: "منذ 3 أيام" },
-    { name: "منى خالد", rating: 5, text: "التمارين واضحة والنظام الغذائي سهل التطبيق. أنصح به", date: "منذ 5 أيام" },
-    { name: "ريم عبدالله", rating: 5, text: "أفضل استثمار! الدعم عبر واتساب ممتاز", date: "منذ أسبوع" },
-    { name: "نورة محمد", rating: 5, text: "خسرت 4 كيلو في شهر. شكراً فيغا باور", date: "منذ أسبوعين" },
-  ];
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Pink October Sale Banner - Mobile Optimized */}
@@ -503,79 +496,6 @@ export default function Page() {
       </header>
 
       <main className="mx-auto max-w-6xl px-3 py-4 md:p-6 lg:p-8">
-        {/* Customer Reviews Section - Real Reviews */}
-        <div className="mb-6 md:mb-8">
-          {/* Stats Cards */}
-          <div className="flex items-stretch justify-center gap-2 md:gap-3 mb-4 max-w-md mx-auto">
-            <div className="flex-1 bg-white border border-gray-200 rounded-lg px-3 md:px-4 py-2 md:py-3 shadow-sm">
-              <div className="flex flex-col items-center justify-center h-full gap-1">
-                <span className="text-xl md:text-2xl font-bold text-gray-900">4.8</span>
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-[9px] md:text-[10px] text-gray-500 mt-0.5">تقييم العملاء</p>
-              </div>
-            </div>
-            <div className="flex-1 bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-lg px-3 md:px-4 py-2 md:py-3 shadow-sm">
-              <div className="flex flex-col items-center justify-center h-full gap-1">
-                <div className="text-xl md:text-2xl font-bold">+32,000</div>
-                <p className="text-[9px] md:text-[10px] text-pink-100 mt-0.5">طلب</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Reviews Carousel */}
-          <div className="relative">
-            <h3 className="text-center text-sm md:text-base font-semibold text-gray-900 mb-3">⭐ آراء عملائنا</h3>
-            <div className="overflow-x-auto scrollbar-hide pb-2">
-              <div className="flex gap-3 md:gap-4 px-1" style={{ width: 'max-content' }}>
-                {[
-                  { name: "ام ليان الحربي", text: "هذا الحدول وجدول المبتدئات كمان احلى شي صار بحياتي فعلا تروحي النادي وانتي عارفه ايش بتسوي م تضيعي ابدا والاحلى من ذا كله نتيجته خرافيه بنزول الوزن انصح فيه وبقوه" },
-                  { name: "Rawaa Kokandy", text: "برنامج رائع ومفيد وانصح فيه كمجرب" },
-                  { name: "إسراء الحمادي", text: "جربته فتره قصيره جدا وصراحه فيه كل شي من اكل وجداول حتى جدول طوارئ كله موجود" },
-                  { name: "فرح الخضر", text: "أشتريت المنتج منذ سنة تقريباً وكنت أوقف وأرجع. لين ماعرفت أغلاطي وألتزمت أكثر. جدول واضح و منظم و مفهوم وأروح الجيم وأنا واثقة ومتحمسة" },
-                  { name: "لينا عبدالله خليف", text: "رهيييب منظم وفيه كل شيء تحتاجونه من تمارين وشرح وجدول غذائي واشياء ثانيه مره ساعدتني انصحكم👌🏻👌🏻" },
-                  { name: "نوف العمري", text: "ماشاء الله الملف مرتب وكل شي واضح ، اجيكم بعد شهور اقولكم النتيجة ادعولي 😂💪🏻" },
-                  { name: "س م", text: "حياتي صارت حلوة بعد ما شريت الجدول، تعلقت بالنادي، وأول مرة في حياتي أصمل على النادي أساساً. شكراً لكل شخص بذل جهد 🩷" },
-                  { name: "Khadija Hubani", text: "واضح ولله ريحني كنت ضايعه من وين ابدأ و تحمست اروح 😍" },
-                  { name: "ريم المسعري", text: "مايحتاج اقول اذا اعجبني البرنامج او لا لأنه ذي رابع مره اشتري منكم برنامج صراحه متنوع وشرح كافي وتمارين قوية ومختصره يعطيكم العافية 🌺" },
-                  { name: "Ahlam Ali", text: "منظم وواضح وشامل حسب خطتك الرياضيه حمسني أكثر 🫶اتمنالكم التوفيق ✨" },
-                  { name: "عبدالاله الاحمدي", text: "الملف حلو ومرتب وواضح والتمارين متدرجه ومرتبه لمدة ٣ شهور عجبتني صراحه الترتيب والوضوح وفي افكار للوجبات حلوه" },
-                  { name: "حنان الصيدلاني", text: "شاامل لكل شي والتمارين واضحه معايا خطوه خطوه ،، استفدت منه جدا 🤩،، انصح فيه جدا" },
-                  { name: "حنين السلمي", text: "برنامج جميل وساعدني كثير الحمد لله صرت استمتع بالنادي واركز في التمارين وافهم عضلاتي وجسمي بشكل افضل😍" },
-                  { name: "سماح العولقي", text: "صراحة برنامج ممتاز، أول ما بدأت النادي كنت ضايعة وما أعرف التمارين الرياضية ولا عندي فكرة عن لعبها وتقسيم الأيام ، انصح فيه جدا للي ما عنده أي فكرة💜" },
-                  { name: "ليلى العتيبي", text: "الملف حلو ومرتب وواضح يستاهل كل ريال فيه صدق يفتح النفس وغير كذا الحمدالله إلى الحين انا نقصت 7 كيلو ومكمله بإذن الله" },
-                  { name: "حور الشهري", text: "كنت ضايعه بالتمارين الي اسويها والنظام الغذائي وهالجدول مره فادني ورتب لي كل شي 👌🏻" },
-                  { name: "Ranem Alahmadi", text: "والله ماشاءالله تبارك الله جسمي مرا تحسن يوم استخدمت برنامج التضخيم والحين برضو اشتركت بالمتقدمات مرا مبسوطه من النتيجة مرا شكرا لكم❤️" },
-                  { name: "بيان العنزي", text: "حقيقة جدًا استفدت منه و ربي يعطيهم العافية و الصحة كل من قام في هالملف و كان بعد الله أفضل قرار اتخذته بعد اشتراكي بالنادي" },
-                  { name: "روان النعمي", text: "كثيييررر حبيته حرفيا كأن معك مدربه نصائح وتوجيهات وسعرات ووصفات صحيه حقيقي فيه كل شي من احماء واطاله وتمارين" },
-                  { name: "اسرار حشان", text: "خذيته السنه الي راحت يجننن و واضح و لاحظت بقياساتي و غيري واضح بعد بس الالتزام الالتزام يا بنات 👌🏻" },
-                  { name: "ريناد الحربي", text: "جداا رائع ومفيد مراا يريحك من التفكير في تمرين اليوم 😂 والاستمرار عليه يعطي نتايج جبااره" },
-                  { name: "Ghadeer Husaain", text: "جدد كنت ضايعه في النادي وكرهته بسبب كذا واشتريت الملف صرت استمتع في النادي واعرف ايش بسوي بالضبط شكرًا لكم ❤️" },
-                  { name: "عميلة سعيدة", text: "افضل شي سويته في سنة 2023 جدا ساعدني في اني انزل وزني وارتبه كان وزني 77 في شهرين ونص وصل وزني 69 👍🏻" },
-                  { name: "M .", text: "كملت سنتين على الجدول خورافي بما تعنيه الكلمه👏🏻" },
-                ].map((review, idx) => (
-                  <div key={idx} className="bg-white border border-gray-200 rounded-lg p-3 md:p-4 shadow-sm hover:shadow-md transition-shadow w-[280px] md:w-[320px] flex-shrink-0">
-                    <div className="flex gap-0.5 mb-2">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-3.5 h-3.5 md:w-4 md:h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-xs md:text-sm text-gray-700 mb-2 line-clamp-4 leading-relaxed text-right">{review.text}</p>
-                    <p className="text-xs font-semibold text-pink-600 text-right">- {review.name}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="text-center text-[10px] md:text-xs text-gray-500 mt-2">← اسحب لرؤية المزيد من التقييمات</p>
-          </div>
-        </div>
 
         {/* Main Product Card - Mobile Optimized */}
         <div className="bg-white rounded-lg shadow-sm p-4 md:p-8 lg:p-12 mb-4 md:mb-6 border-t-4 border-pink-500">
@@ -903,33 +823,77 @@ export default function Page() {
           </div>
         </div>
 
-        {/* Reviews Section - Mobile Optimized */}
+        {/* Customer Reviews Section - Real Reviews Carousel */}
         <div className="bg-white rounded-lg shadow-sm p-4 md:p-6 lg:p-8 mb-4 md:mb-6">
-          <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-center text-gray-900 mb-4 md:mb-6 lg:mb-8">
-            آراء العملاء
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
-            {reviews.map((review, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 md:p-5">
-                <div className="flex items-start gap-2 md:gap-3 mb-2 md:mb-3">
-                  <div className="w-8 h-8 md:w-10 md:h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-semibold flex-shrink-0 text-sm md:text-base">
-                    {review.name.charAt(0)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-gray-900 text-sm md:text-base">{review.name}</h4>
-                    <div className="flex gap-0.5 md:gap-1 mt-0.5 md:mt-1">
-                      {[...Array(review.rating)].map((_, i) => (
-                        <svg key={i} className="w-3 h-3 md:w-4 md:h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          {/* Stats Cards */}
+          <div className="flex items-stretch justify-center gap-2 md:gap-3 mb-6 max-w-md mx-auto">
+            <div className="flex-1 bg-white border border-gray-200 rounded-lg px-3 md:px-4 py-2 md:py-3 shadow-sm">
+              <div className="flex flex-col items-center justify-center h-full gap-1">
+                <span className="text-xl md:text-2xl font-bold text-gray-900">4.8</span>
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-[9px] md:text-[10px] text-gray-500 mt-0.5">تقييم العملاء</p>
+              </div>
+            </div>
+            <div className="flex-1 bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-lg px-3 md:px-4 py-2 md:py-3 shadow-sm">
+              <div className="flex flex-col items-center justify-center h-full gap-1">
+                <div className="text-xl md:text-2xl font-bold">+32,000</div>
+                <p className="text-[9px] md:text-[10px] text-pink-100 mt-0.5">طلب</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Reviews Carousel */}
+          <div className="relative">
+            <h3 className="text-center text-lg md:text-xl font-bold text-gray-900 mb-4">⭐ آراء عملائنا</h3>
+            <div className="overflow-x-auto scrollbar-hide pb-2">
+              <div className="flex gap-3 md:gap-4 px-1" style={{ width: 'max-content' }}>
+                {[
+                  { name: "ام ليان الحربي", text: "هذا الحدول وجدول المبتدئات كمان احلى شي صار بحياتي فعلا تروحي النادي وانتي عارفه ايش بتسوي م تضيعي ابدا والاحلى من ذا كله نتيجته خرافيه بنزول الوزن انصح فيه وبقوه" },
+                  { name: "Rawaa Kokandy", text: "برنامج رائع ومفيد وانصح فيه كمجرب" },
+                  { name: "إسراء الحمادي", text: "جربته فتره قصيره جدا وصراحه فيه كل شي من اكل وجداول حتى جدول طوارئ كله موجود" },
+                  { name: "فرح الخضر", text: "أشتريت المنتج منذ سنة تقريباً وكنت أوقف وأرجع. لين ماعرفت أغلاطي وألتزمت أكثر. جدول واضح و منظم و مفهوم وأروح الجيم وأنا واثقة ومتحمسة" },
+                  { name: "لينا عبدالله خليف", text: "رهيييب منظم وفيه كل شيء تحتاجونه من تمارين وشرح وجدول غذائي واشياء ثانيه مره ساعدتني انصحكم👌🏻👌🏻" },
+                  { name: "نوف العمري", text: "ماشاء الله الملف مرتب وكل شي واضح ، اجيكم بعد شهور اقولكم النتيجة ادعولي 😂💪🏻" },
+                  { name: "س م", text: "حياتي صارت حلوة بعد ما شريت الجدول، تعلقت بالنادي، وأول مرة في حياتي أصمل على النادي أساساً. شكراً لكل شخص بذل جهد 🩷" },
+                  { name: "Khadija Hubani", text: "واضح ولله ريحني كنت ضايعه من وين ابدأ و تحمست اروح 😍" },
+                  { name: "ريم المسعري", text: "مايحتاج اقول اذا اعجبني البرنامج او لا لأنه ذي رابع مره اشتري منكم برنامج صراحه متنوع وشرح كافي وتمارين قوية ومختصره يعطيكم العافية 🌺" },
+                  { name: "Ahlam Ali", text: "منظم وواضح وشامل حسب خطتك الرياضيه حمسني أكثر 🫶اتمنالكم التوفيق ✨" },
+                  { name: "عبدالاله الاحمدي", text: "الملف حلو ومرتب وواضح والتمارين متدرجه ومرتبه لمدة ٣ شهور عجبتني صراحه الترتيب والوضوح وفي افكار للوجبات حلوه" },
+                  { name: "حنان الصيدلاني", text: "شاامل لكل شي والتمارين واضحه معايا خطوه خطوه ،، استفدت منه جدا 🤩،، انصح فيه جدا" },
+                  { name: "حنين السلمي", text: "برنامج جميل وساعدني كثير الحمد لله صرت استمتع بالنادي واركز في التمارين وافهم عضلاتي وجسمي بشكل افضل😍" },
+                  { name: "سماح العولقي", text: "صراحة برنامج ممتاز، أول ما بدأت النادي كنت ضايعة وما أعرف التمارين الرياضية ولا عندي فكرة عن لعبها وتقسيم الأيام ، انصح فيه جدا للي ما عنده أي فكرة💜" },
+                  { name: "ليلى العتيبي", text: "الملف حلو ومرتب وواضح يستاهل كل ريال فيه صدق يفتح النفس وغير كذا الحمدالله إلى الحين انا نقصت 7 كيلو ومكمله بإذن الله" },
+                  { name: "حور الشهري", text: "كنت ضايعه بالتمارين الي اسويها والنظام الغذائي وهالجدول مره فادني ورتب لي كل شي 👌🏻" },
+                  { name: "Ranem Alahmadi", text: "والله ماشاءالله تبارك الله جسمي مرا تحسن يوم استخدمت برنامج التضخيم والحين برضو اشتركت بالمتقدمات مرا مبسوطه من النتيجة مرا شكرا لكم❤️" },
+                  { name: "بيان العنزي", text: "حقيقة جدًا استفدت منه و ربي يعطيهم العافية و الصحة كل من قام في هالملف و كان بعد الله أفضل قرار اتخذته بعد اشتراكي بالنادي" },
+                  { name: "روان النعمي", text: "كثيييررر حبيته حرفيا كأن معك مدربه نصائح وتوجيهات وسعرات ووصفات صحيه حقيقي فيه كل شي من احماء واطاله وتمارين" },
+                  { name: "اسرار حشان", text: "خذيته السنه الي راحت يجننن و واضح و لاحظت بقياساتي و غيري واضح بعد بس الالتزام الالتزام يا بنات 👌🏻" },
+                  { name: "ريناد الحربي", text: "جداا رائع ومفيد مراا يريحك من التفكير في تمرين اليوم 😂 والاستمرار عليه يعطي نتايج جبااره" },
+                  { name: "Ghadeer Husaain", text: "جدد كنت ضايعه في النادي وكرهته بسبب كذا واشتريت الملف صرت استمتع في النادي واعرف ايش بسوي بالضبط شكرًا لكم ❤️" },
+                  { name: "عميلة سعيدة", text: "افضل شي سويته في سنة 2023 جدا ساعدني في اني انزل وزني وارتبه كان وزني 77 في شهرين ونص وصل وزني 69 👍🏻" },
+                  { name: "M .", text: "كملت سنتين على الجدول خورافي بما تعنيه الكلمه👏🏻" },
+                ].map((review, idx) => (
+                  <div key={idx} className="bg-white border border-gray-200 rounded-lg p-3 md:p-4 shadow-sm hover:shadow-md transition-shadow w-[280px] md:w-[320px] flex-shrink-0">
+                    <div className="flex gap-0.5 mb-2">
+                      {[...Array(5)].map((_, i) => (
+                        <svg key={i} className="w-3.5 h-3.5 md:w-4 md:h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                         </svg>
                       ))}
                     </div>
+                    <p className="text-xs md:text-sm text-gray-700 mb-2 line-clamp-4 leading-relaxed text-right">{review.text}</p>
+                    <p className="text-xs font-semibold text-pink-600 text-right">- {review.name}</p>
                   </div>
-                  <span className="text-[10px] md:text-xs text-gray-500 flex-shrink-0">{review.date}</span>
-                </div>
-                <p className="text-gray-700 text-xs md:text-sm leading-relaxed">{review.text}</p>
+                ))}
               </div>
-            ))}
+            </div>
+            <p className="text-center text-[10px] md:text-xs text-gray-500 mt-2">← اسحب لرؤية المزيد من التقييمات</p>
           </div>
         </div>
 
