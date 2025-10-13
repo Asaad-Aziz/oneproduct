@@ -620,6 +620,19 @@ export default function Page() {
             {/* Pricing - Mobile Optimized */}
             <div className="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-200 rounded-lg p-5 md:p-8 mb-6 md:mb-8">
               <div className="text-center">
+                {/* Product Image */}
+                <div className="mb-4">
+                  <div className="inline-block rounded-lg overflow-hidden shadow-md border-2 border-pink-200">
+                    <Image 
+                      src={currentProduct.image} 
+                      alt={currentProduct.name}
+                      width={120}
+                      height={120}
+                      className="w-20 h-20 md:w-24 md:h-24 object-cover"
+                    />
+                  </div>
+                </div>
+                
                 <p className="text-xs md:text-sm text-gray-600 mb-2">سعر أكتوبر الخاص</p>
                 <div className="flex items-center justify-center gap-2 md:gap-3 mb-3 md:mb-4">
                   <p className="text-lg md:text-2xl font-medium text-gray-400 line-through">{Math.round(PRODUCT_PRICE * 1.4)} {currentConfig.symbol}</p>
