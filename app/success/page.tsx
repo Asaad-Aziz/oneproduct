@@ -16,11 +16,12 @@ function SuccessContent() {
   const waText = encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`);
   const waUrl  = `https://wa.me/966580959739?text=${waText}`;
 
-  // Send email and update order status on success
+  // Send email, update order status, and track purchase on success
   useEffect(() => {
     if (!error && !emailSent && !emailSending) {
       sendOrderEmail();
       updateOrderStatus();
+      trackPurchase();
     }
   }, [error, emailSent, emailSending]);
 
@@ -97,6 +98,40 @@ function SuccessContent() {
       }
     } catch (err) {
       console.error('[Success] Error updating order status:', err);
+    }
+  };
+
+  const trackPurchase = () => {
+    try {
+      // Get order details from localStorage
+      const productId = localStorage.getItem('productId') || 'unknown';
+      const productName = localStorage.getItem('productName') || 'Vega Power Program';
+      const amount = localStorage.getItem('amount') || '0';
+      const currency = localStorage.getItem('currency') || 'SAR';
+
+      console.log('[Meta Pixel] Tracking Purchase event:', {
+        value: amount,
+        currency: currency,
+        content_ids: [productId],
+        content_name: productName,
+        content_type: 'product',
+      });
+
+      // Track purchase event with Meta Pixel
+      if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'Purchase', {
+          value: parseFloat(amount),
+          currency: currency,
+          content_ids: [productId],
+          content_name: productName,
+          content_type: 'product',
+        });
+        console.log('[Meta Pixel] Purchase event tracked successfully');
+      } else {
+        console.warn('[Meta Pixel] fbq not available');
+      }
+    } catch (err) {
+      console.error('[Meta Pixel] Error tracking purchase:', err);
     }
   };
 
