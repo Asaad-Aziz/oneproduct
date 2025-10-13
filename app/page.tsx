@@ -100,6 +100,9 @@ export default function Page() {
     AE: { currency: 'AED', symbol: 'د.إ', name: 'الإمارات', flag: '🇦🇪', code: '+971', conversionRate: 0.98 }, // 1 SAR ≈ 0.98 AED
     QA: { currency: 'QAR', symbol: 'ر.ق', name: 'قطر', flag: '🇶🇦', code: '+974', conversionRate: 0.98 }, // 1 SAR ≈ 0.98 QAR
   };
+
+  // Feature flags
+  const TABBY_ENABLED = false; // Set to true when API keys are ready
   
   const currentConfig = countryConfig[selectedCountry];
   const currentProduct = products[selectedProduct];
@@ -769,8 +772,8 @@ export default function Page() {
                 )}
               </button>
               
-              {/* Tabby - Mobile Optimized */}
-              {isTabbyAvailable && (
+              {/* Tabby - Mobile Optimized (Hidden until API keys are ready) */}
+              {TABBY_ENABLED && isTabbyAvailable && (
                 <div 
                   onClick={() => handlePayment('tabby')}
                   className="w-full cursor-pointer transition-all rounded-lg overflow-hidden bg-white border border-gray-300 p-4 md:p-5 active:border-gray-400 active:bg-gray-50"
