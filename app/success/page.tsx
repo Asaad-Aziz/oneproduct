@@ -16,10 +16,11 @@ function SuccessContent() {
   const waText = encodeURIComponent(`مرحباً، رقم طلبي: ${orderId}`);
   const waUrl  = `https://wa.me/966580959739?text=${waText}`;
 
-  // Send email on success
+  // Send email and update order status on success
   useEffect(() => {
     if (!error && !emailSent && !emailSending) {
       sendOrderEmail();
+      updateOrderStatus();
     }
   }, [error, emailSent, emailSending]);
 
@@ -68,6 +69,34 @@ function SuccessContent() {
       console.error('[Success] Error sending email:', err);
     } finally {
       setEmailSending(false);
+    }
+  };
+
+  const updateOrderStatus = async () => {
+    try {
+      if (!orderId) {
+        console.log('[Success] No order ID found, skipping status update');
+        return;
+      }
+
+      console.log('[Success] Updating order status to completed for:', orderId);
+
+      const response = await fetch('/api/orders/update-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: orderId,
+          paymentStatus: 'completed',
+        }),
+      });
+
+      if (response.ok) {
+        console.log('[Success] Order status updated to completed');
+      } else {
+        console.error('[Success] Failed to update order status:', await response.text());
+      }
+    } catch (err) {
+      console.error('[Success] Error updating order status:', err);
     }
   };
 
