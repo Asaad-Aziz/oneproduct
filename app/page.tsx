@@ -30,12 +30,14 @@ export default function Page() {
       id: 'weight-loss-gym',
       name: 'بكج خسارة الوزن وشد الجسم المتكامل للنادي',
       shortName: 'خسارة وزن - نادي',
-      description: 'برنامج شامل لخسارة الوزن وشد الجسم مع تمارين النادي',
+      description: 'برنامج شامل لخسارة الوزن وشد الجسم مع تمارين النادي - 3 ملفات شاملة',
       icon: '🏋️‍♀️',
       image: '/7.png',
       type: 'gym', // Gym program
       basePriceSAR: 188,
+      originalPriceSAR: 300, // Regular price for 3 files bundle
       features: [
+        { title: '3 ملفات تدريبية متكاملة', desc: 'بدلاً من 300 ر.س - الآن 188 ر.س' },
         { title: 'برنامج تدريب 6 شهور', desc: 'خطة متكاملة للمقاومة والكارديو' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات متوازنة لحرق الدهون' },
         { title: 'جداول تمارين مفصلة', desc: 'برنامج يومي بالأجهزة والأوزان' },
@@ -51,6 +53,7 @@ export default function Page() {
       image: '/8.png',
       type: 'home', // Home program
       basePriceSAR: 98,
+      originalPriceSAR: undefined, // No special offer
       features: [
         { title: 'تمارين منزلية متنوعة', desc: 'وزن الجسم والدمبلز' },
         { title: 'نظام غذائي لخسارة الوزن', desc: 'وجبات سهلة التحضير' },
@@ -67,6 +70,7 @@ export default function Page() {
       image: '/10.png',
       type: 'gym', // Gym program
       basePriceSAR: 188,
+      originalPriceSAR: undefined, // No special offer
       features: [
         { title: 'برنامج تضخيم 6 شهور', desc: 'خطة متكاملة لبناء العضلات' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات لزيادة الكتلة العضلية' },
@@ -83,6 +87,7 @@ export default function Page() {
       image: '/9.png',
       type: 'home', // Home program
       basePriceSAR: 98,
+      originalPriceSAR: undefined, // No special offer
       features: [
         { title: 'تمارين منزلية متقدمة', desc: 'وزن الجسم والدمبلز' },
         { title: 'نظام غذائي عالي البروتين', desc: 'وجبات سهلة لبناء العضلات' },
@@ -606,12 +611,25 @@ export default function Page() {
                 
                 <p className="text-xs md:text-sm text-gray-600 mb-2">سعر أكتوبر الخاص</p>
                 <div className="flex items-center justify-center gap-2 md:gap-3 mb-3 md:mb-4">
-                  <p className="text-lg md:text-2xl font-medium text-gray-400 line-through">{Math.round(PRODUCT_PRICE * 1.4)} {currentConfig.symbol}</p>
+                  {/* Show original price if available, otherwise calculate 40% increase */}
+                  <p className="text-lg md:text-2xl font-medium text-gray-400 line-through">
+                    {currentProduct.originalPriceSAR 
+                      ? Math.round(currentProduct.originalPriceSAR * currentConfig.conversionRate)
+                      : Math.round(PRODUCT_PRICE * 1.4)} {currentConfig.symbol}
+                  </p>
                   <div className="bg-pink-500 text-white text-[10px] md:text-xs font-semibold px-2 py-1 rounded">
-                    خصم 30%
+                    {/* Calculate discount percentage based on original price if available */}
+                    خصم {currentProduct.originalPriceSAR 
+                      ? Math.round(((currentProduct.originalPriceSAR - currentProduct.basePriceSAR) / currentProduct.originalPriceSAR) * 100)
+                      : 30}%
                   </div>
                 </div>
                 <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-pink-600 mb-3 md:mb-6">{PRODUCT_PRICE} {currentConfig.symbol}</p>
+                {currentProduct.originalPriceSAR && (
+                  <p className="text-xs md:text-sm text-pink-700 font-medium mb-2">
+                    🎁 وفّر {Math.round((currentProduct.originalPriceSAR - currentProduct.basePriceSAR) * currentConfig.conversionRate)} {currentConfig.symbol}
+                  </p>
+                )}
                 <p className="text-xs md:text-sm text-gray-600">دفع لمرة واحدة • وصول مدى الحياة</p>
               </div>
             </div>
